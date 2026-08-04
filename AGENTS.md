@@ -117,3 +117,49 @@ Persistent project knowledge belongs in:
 - `/evals` for AI quality cases.
 
 Do not rely on chat history as the source of truth.
+
+## 15. Context reset / fresh session protocol
+
+Chat context is temporary and disposable. The repository must contain enough durable state that a fresh session can continue work safely after `/clear`, context exhaustion, or a new terminal.
+
+### Starting in a fresh context
+
+Before modifying code:
+1. Read `AGENTS.md`.
+2. Read `docs/PRODUCT_VISION.md` for long-term direction.
+3. Read `backlog/BACKLOG.md` for current project status.
+4. Identify the current/next task and read its task file in `backlog/`.
+5. Read the relevant feature spec and learning spec in `specs/`.
+6. Read only the `skills/*.md` files relevant to the current work.
+7. Inspect the implementation related to the task.
+8. Run `git status` and review recent commits when useful.
+9. Trust repository state and committed evidence over assumptions from previous conversations.
+
+Do not redo PASS tasks unless evidence is missing, repository state contradicts the status, or the user explicitly asks.
+If documentation and implementation disagree, stop and report the discrepancy.
+
+### During work
+
+Work only on the currently approved task. Do not infer permission to continue into the next task.
+Keep important decisions in durable repository files, not chat context.
+If a decision changes architecture or product behavior, record it in the appropriate spec, task file, or ADR.
+
+### Before ending a task
+
+1. Run required checks.
+2. Update the task file with concrete evidence.
+3. Update `backlog/BACKLOG.md`.
+4. Ensure important decisions are persisted in the repository.
+5. Verify `git status` is understood.
+6. Provide a concise handoff: task ID, status, files changed, checks/evidence, risks, recommended next task.
+
+The next session must be able to reconstruct project state from the repository without the previous conversation.
+
+### After `/clear`
+
+Recover context from the repository using the protocol above. Do not ask the user to reconstruct previous chat if the repository already contains the information. Only ask when a genuinely unresolved decision is not documented anywhere.
+
+### What to persist
+
+Persist only durable engineering/product state: decisions, specs, task status, acceptance criteria, evidence, risks, architecture, rationale.
+Do not dump chat summaries or conversation transcripts into the repository.

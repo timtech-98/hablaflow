@@ -11,8 +11,8 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 | VOC-001-T3 | Initialize project repository (Next.js + TS + Tailwind + tests) | PASS | T1, T2 | [VOC-001-T3.md](VOC-001-T3.md) | tsc OK, vitest 1/1 pass, dev server starts, harness at root |
 | VOC-001-T4 | Data model types + seed vocabulary data (10 A1 items) | PASS | T3 | [VOC-001-T4.md](VOC-001-T4.md) | tsc OK, 8/8 tests pass (unique IDs, count, A1, fields, no prompt leaks) |
 | VOC-001-T5 | Review state logic + scheduling + unit tests (pure TS) | PASS | T4 | [VOC-001-T5.md](VOC-001-T5.md) | tsc OK, 55/55 tests pass (session + scheduling + seed) |
-| VOC-001-T6 | Minimal vocabulary review UI (React component) | FAIL | T5 | [VOC-001-T6.md](VOC-001-T6.md) | — |
-| VOC-001-T7 | localStorage persistence for attempts + schedule | FAIL | T5, T6 | [VOC-001-T7.md](VOC-001-T7.md) | — |
+| VOC-001-T6 | Minimal vocabulary review UI (React component) | PASS | T5 | [VOC-001-T6.md](VOC-001-T6.md) | tsc OK, 59/59 vitest pass, 2/2 Playwright pass, 4 UI tests + 1 E2E |
+| VOC-001-T7 | localStorage persistence for attempts + schedule | PASS | T5, T6 | [VOC-001-T7.md](VOC-001-T7.md) | tsc OK, 66/66 vitest pass, lint clean, 3/3 Playwright pass, 7 unit + 1 E2E persistence tests |
 | VOC-001-T8 | Integration + E2E test coverage (Playwright) | FAIL | T7 | [VOC-001-T8.md](VOC-001-T8.md) | — |
 | VOC-001-T9 | Mobile layout, accessibility, error/empty/loading states | FAIL | T6, T7 | [VOC-001-T9.md](VOC-001-T9.md) | — |
 | VOC-001-T10 | Fresh-agent review + human smoke test + close slice | FAIL | T8, T9 | [VOC-001-T10.md](VOC-001-T10.md) | — |
