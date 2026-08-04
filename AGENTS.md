@@ -7,3 +7,113 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# AGENTS.md — SprachApp
+
+## 1. Mission
+Build HablaFlow / SprachApp as a high-quality Spanish learning application that prioritizes measurable real-world language competence over feature volume.
+
+`docs/PRODUCT_VISION.md` is the long-term product vision and product-requirements source. Read it before planning meaningful product work. It defines direction and constraints, but it is not permission to implement the whole roadmap at once.
+
+The application must help users actively retrieve, produce, understand and retain Spanish. Beautiful UI is important, but learning effectiveness and reliability come first.
+
+## 2. Core engineering rule
+Never optimize for the amount of generated code. Optimize for small, understandable, verifiable changes.
+
+## 3. Required workflow
+For non-trivial changes:
+1. Read the relevant feature and learning specs.
+2. Confirm acceptance criteria.
+3. Work on one atomic task at a time.
+4. Prefer tests/evals before or alongside implementation.
+5. Run deterministic checks.
+6. Record evidence.
+7. Request fresh review for meaningful changes.
+
+## 4. Definition of "done"
+A feature is NOT done because:
+- the UI renders,
+- the agent says it works,
+- a happy-path manual test passed,
+- code was generated successfully.
+
+A feature is done only when its acceptance criteria and Definition of Done are satisfied with evidence.
+
+## 5. Default status
+All new tasks start as `FAIL`.
+Only change to `PASS` when required evidence exists.
+
+## 6. Scope discipline
+- `docs/PRODUCT_VISION.md` defines long-term scope; the currently approved feature/task defines current implementation scope.
+- Do not implement future vision items merely because they appear in PRODUCT_VISION.md.
+- Do not add unrelated features.
+- Do not redesign adjacent areas without a spec.
+- Do not introduce abstractions for hypothetical future needs.
+- Do not add a dependency when a small local implementation is sufficient.
+- Do not change architecture casually.
+
+## 7. Architecture changes
+Any meaningful architecture, database-model, auth, security, framework or dependency decision requires an ADR in `docs/decisions/`.
+
+## 8. Learning-product rules
+Every learning feature must state:
+- what skill it trains,
+- whether recall is active or passive,
+- how difficulty changes,
+- how errors are reused,
+- when repetition occurs,
+- how success is measured.
+
+## 9. AI features
+Any non-deterministic AI feature must have eval cases before being treated as production-ready.
+
+AI output must never be evaluated only by "looks good" review.
+
+## 10. Spanish content quality
+Distinguish between:
+- grammatical errors,
+- unnatural phrasing,
+- regional variation,
+- stylistic preference.
+
+Do not overcorrect learners. Explanations must fit the learner's level.
+
+## 11. Testing priorities
+Use the smallest useful testing layer:
+- unit tests for pure logic,
+- integration tests for persistence and boundaries,
+- E2E tests for critical user flows,
+- evals for AI behavior.
+
+Avoid tests that merely reproduce implementation details.
+
+## 12. UI quality
+All user-facing work must consider:
+- mobile layout,
+- loading states,
+- empty states,
+- error states,
+- keyboard interaction where relevant,
+- accessibility,
+- clear primary action.
+
+## 13. Agent handoff
+After completing a task, leave a concise handoff containing:
+- task ID,
+- files changed,
+- tests/checks run,
+- evidence,
+- unresolved risks,
+- recommended next task.
+
+## 14. Repository knowledge
+Persistent project knowledge belongs in:
+- `docs/PRODUCT_VISION.md` for long-term product vision and requirements,
+- `AGENTS.md` for durable working rules,
+- `/specs` for intended behavior,
+- `/docs/decisions` for architecture decisions,
+- `/skills` for repeatable working methods,
+- `/backlog` for execution status,
+- `/evals` for AI quality cases.
+
+Do not rely on chat history as the source of truth.
