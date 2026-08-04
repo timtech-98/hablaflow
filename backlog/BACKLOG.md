@@ -9,7 +9,7 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 | VOC-001-T1 | Repository inspection + planning | PASS | — | Planning session | Repo fully inspected, assessment produced, slice defined, all harness files reviewed |
 | VOC-001-T2 | Finalize VOC-001 feature + learning specs | PASS | T1 | Planning session | Specs refined for active production (DE intent → ES output), ADR-001 created + approved, 8 task files with AC |
 | VOC-001-T3 | Initialize project repository (Next.js + TS + Tailwind + tests) | PASS | T1, T2 | [VOC-001-T3.md](VOC-001-T3.md) | tsc OK, vitest 1/1 pass, dev server starts, harness at root |
-| VOC-001-T4 | Data model types + seed vocabulary data (8-10 A1 items) | FAIL | T3 | [VOC-001-T4.md](VOC-001-T4.md) | — |
+| VOC-001-T4 | Data model types + seed vocabulary data (10 A1 items) | PASS | T3 | [VOC-001-T4.md](VOC-001-T4.md) | tsc OK, 8/8 tests pass (unique IDs, count, A1, fields, no prompt leaks) |
 | VOC-001-T5 | Review state logic + unit tests (pure TS, no React) | FAIL | T4 | [VOC-001-T5.md](VOC-001-T5.md) | — |
 | VOC-001-T6 | Minimal vocabulary review UI (React component) | FAIL | T5 | [VOC-001-T6.md](VOC-001-T6.md) | — |
 | VOC-001-T7 | localStorage persistence for attempts + schedule | FAIL | T5, T6 | [VOC-001-T7.md](VOC-001-T7.md) | — |
