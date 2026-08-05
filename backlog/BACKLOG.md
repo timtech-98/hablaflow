@@ -15,7 +15,7 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 | VOC-001-T7 | localStorage persistence for attempts + schedule | PASS | T5, T6 | [VOC-001-T7.md](VOC-001-T7.md) | tsc OK, 66/66 vitest pass, lint clean, 3/3 Playwright pass, 7 unit + 1 E2E persistence tests |
 | VOC-001-T8 | Integration + E2E test coverage (Playwright) | PASS | T7 | [VOC-001-T8.md](VOC-001-T8.md) | Existing evidence satisfies all implementable criteria; 0 new tests needed; due-item filtering deferred |
 | VOC-001-T9 | Mobile layout, accessibility, error/empty/loading states | PASS | T6, T7 | [VOC-001-T9.md](VOC-001-T9.md) | tsc OK, 68/68 vitest, lint clean, 3/3 Playwright, viewport verified 320-1024px, keyboard walkthrough, contrast AA, 2 new tests |
-| VOC-001-T10 | Fresh-agent review + human smoke test + close slice | FAIL | T8, T9 | [VOC-001-T10.md](VOC-001-T10.md) | — |
+| VOC-001-T10 | Fresh-agent review + human smoke test + close slice | PASS | T8, T9 | [VOC-001-T10.md](VOC-001-T10.md) | Automated review PASS, human ACCEPT (2026-08-05) |
 
 ## Decisions
 
