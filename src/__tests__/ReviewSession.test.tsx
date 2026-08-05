@@ -1,8 +1,12 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ReviewSession from "@/components/ReviewSession";
 import type { ReviewItem } from "@/lib/types";
+
+beforeEach(() => {
+  localStorage.clear();
+});
 
 const testItems: ReviewItem[] = [
   {
@@ -124,5 +128,43 @@ describe("ReviewSession", () => {
     // Both counts are "1" — verify both rendered
     const countElements = screen.getAllByText("1");
     expect(countElements).toHaveLength(2);
+  });
+
+  it("empty state: shows honest message instead of fake completion", () => {
+    render(<ReviewSession items={[]} />);
+
+    expect(
+      screen.getByText("Gerade gibt es nichts zu wiederholen."),
+    ).toBeInTheDocument();
+
+    // Must NOT show completion screen
+    expect(screen.queryByText("Geschafft")).not.toBeInTheDocument();
+    expect(screen.queryByText("0 Ausdrücke")).not.toBeInTheDocument();
+  });
+
+  it("persistence failure: shows warning and session continues", async () => {
+    // Make localStorage.setItem throw
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = vi.fn(() => {
+      throw new Error("QuotaExceededError");
+    });
+
+    const user = userEvent.setup();
+    render(<ReviewSession items={testItems} />);
+
+    await user.click(screen.getByRole("button", { name: "Antwort anzeigen" }));
+    await user.click(screen.getByRole("button", { name: "Gewusst" }));
+
+    // Warning shown
+    expect(
+      screen.getByText(
+        "Dein Lernfortschritt konnte gerade nicht gespeichert werden.",
+      ),
+    ).toBeInTheDocument();
+
+    // Session continues — now on second item
+    expect(screen.getByText("2 von 2")).toBeInTheDocument();
+
+    Storage.prototype.setItem = original;
   });
 });

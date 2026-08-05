@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { ReviewItem } from "@/lib/types";
 import {
   createSession,
@@ -27,29 +27,50 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
   const [session, setSession] = useState<ReviewSessionState>(() =>
     createSession(items),
   );
+  const [persistError, setPersistError] = useState(false);
+
+  // Focus management
+  const revealBtnRef = useRef<HTMLButtonElement>(null);
+  const firstRatingBtnRef = useRef<HTMLButtonElement>(null);
+  const hasInteracted = useRef(false);
 
   const complete = isComplete(session);
   const currentItem = getCurrentItem(session);
 
+  // Focus first rating button after reveal
+  useEffect(() => {
+    if (hasInteracted.current && session.revealed) {
+      firstRatingBtnRef.current?.focus();
+    }
+  }, [session.revealed]);
+
+  // Focus reveal button after advancing to next item
+  useEffect(() => {
+    if (hasInteracted.current && !complete) {
+      revealBtnRef.current?.focus();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.currentIndex]);
+
   function handleReveal() {
+    hasInteracted.current = true;
     setSession((s) => revealAnswer(s));
   }
 
   function handleRate(rating: "correct" | "incorrect") {
+    hasInteracted.current = true;
     const now = Date.now();
-
-    // Compute new session state from current snapshot
     const result = rateItem(session, rating, now);
 
-    // Persist attempt + schedule (outside setState to avoid StrictMode double-call)
     try {
       const existing = loadSchedule(result.attempt.itemId);
-      const schedule = existing ?? createInitialSchedule(result.attempt.itemId, now);
+      const schedule =
+        existing ?? createInitialSchedule(result.attempt.itemId, now);
       const updated = updateSchedule(schedule, rating, now);
       persistAttemptAndSchedule(result.attempt, updated);
+      setPersistError(false);
     } catch {
-      // T9 will handle learner-facing error UX.
-      // For now, session continues even if persistence fails.
+      setPersistError(true);
     }
 
     setSession(result.session);
@@ -57,8 +78,28 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
 
   function handleRestart() {
     setSession(createSession(items));
+    setPersistError(false);
   }
 
+  // Empty state — no items available
+  if (items.length === 0) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-stone-50 px-4">
+        <div className="w-full max-w-md text-center">
+          <div className="rounded-2xl bg-white p-8 shadow-sm">
+            <h1 className="text-lg font-semibold text-stone-900">
+              Gerade gibt es nichts zu wiederholen.
+            </h1>
+            <p className="mt-2 text-sm text-stone-500">
+              Neue Ausdrücke werden bald verfügbar sein.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Completion state
   if (complete) {
     const correctCount = session.attempts.filter(
       (a) => a.rating === "correct",
@@ -71,7 +112,7 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
       <div className="flex min-h-screen flex-col items-center justify-center bg-stone-50 px-4">
         <div className="w-full max-w-md text-center">
           <div className="rounded-2xl bg-white p-8 shadow-sm">
-            <p className="text-sm font-medium tracking-wide text-stone-400 uppercase">
+            <p className="text-sm font-medium tracking-wide text-stone-500 uppercase">
               Geschafft
             </p>
             <p className="mt-4 text-4xl font-semibold text-stone-900">
@@ -106,14 +147,14 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
     );
   }
 
-  // Active review — currentItem is guaranteed non-null when not complete
+  // Active review
   const item = currentItem!;
 
   return (
     <div className="flex min-h-screen flex-col bg-stone-50">
       {/* Header with progress */}
       <header className="flex items-center justify-between px-5 py-4">
-        <p className="text-sm font-medium text-stone-400">HablaFlow</p>
+        <p className="text-sm font-medium text-stone-500">HablaFlow</p>
         <p className="text-sm font-medium text-stone-500">
           {session.currentIndex + 1} von {session.items.length}
         </p>
@@ -129,13 +170,14 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
               {item.promptDe}
             </p>
 
-            <p className="mt-4 text-sm text-stone-400">
+            <p className="mt-4 text-sm text-stone-500">
               Formuliere die Antwort auf Spanisch.
             </p>
 
             {!session.revealed ? (
               /* Reveal button */
               <button
+                ref={revealBtnRef}
                 onClick={handleReveal}
                 className="mt-6 w-full rounded-xl bg-amber-600 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-amber-500 active:bg-amber-700"
               >
@@ -145,7 +187,10 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
               /* Revealed answer + rating */
               <div className="mt-6">
                 <div className="rounded-xl bg-stone-50 p-4">
-                  <p className="text-lg font-medium leading-relaxed text-stone-900">
+                  <p
+                    className="text-lg font-medium leading-relaxed text-stone-900"
+                    lang="es"
+                  >
                     {item.targetEs}
                   </p>
                   {item.explanation && (
@@ -157,6 +202,7 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
 
                 <div className="mt-4 flex gap-3">
                   <button
+                    ref={firstRatingBtnRef}
                     onClick={() => handleRate("incorrect")}
                     className="flex-1 rounded-xl border-2 border-rose-200 bg-white px-4 py-3.5 text-sm font-medium text-rose-700 transition-colors hover:bg-rose-50 active:bg-rose-100"
                   >
@@ -169,9 +215,19 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
                     Gewusst
                   </button>
                 </div>
+
               </div>
             )}
           </div>
+
+          {persistError && (
+            <p
+              className="mt-3 text-center text-sm text-stone-500"
+              role="alert"
+            >
+              Dein Lernfortschritt konnte gerade nicht gespeichert werden.
+            </p>
+          )}
         </div>
       </main>
     </div>
