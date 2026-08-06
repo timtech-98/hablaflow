@@ -1,0 +1,42 @@
+import type { ReviewItem } from "@/lib/types";
+import { basicsItems } from "./basics";
+import { restaurantItems } from "./restaurant";
+import { navigationItems } from "./navigation";
+import { timeItems } from "./time";
+import { personalItems } from "./personal";
+
+/**
+ * All review items, in deterministic order.
+ *
+ * Order matters: unseen items are introduced to the learner in this
+ * array order (VOC-002 queue semantics). Existing items preserve
+ * their original seed-items.ts sequence. New items follow.
+ */
+
+// Reconstruct original seed order for backward compatibility.
+// The topic-file spread (basics, restaurant, navigation) does not naturally
+// reproduce the original sequence (01,02,...,10), so we sort explicitly.
+const ORIGINAL_SEED_ORDER = [
+  "voc-001-01",
+  "voc-001-02",
+  "voc-001-03",
+  "voc-001-04",
+  "voc-001-05",
+  "voc-001-06",
+  "voc-001-07",
+  "voc-001-08",
+  "voc-001-09",
+  "voc-001-10",
+];
+
+const existingItems: ReviewItem[] = [
+  ...basicsItems,
+  ...restaurantItems,
+  ...navigationItems,
+].sort((a, b) => ORIGINAL_SEED_ORDER.indexOf(a.id) - ORIGINAL_SEED_ORDER.indexOf(b.id));
+
+export const allItems: ReviewItem[] = [
+  ...existingItems,
+  ...timeItems,
+  ...personalItems,
+];

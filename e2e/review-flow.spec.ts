@@ -4,7 +4,8 @@ test("review flow: prompt → reveal → rate → next item", async ({ page }) =
   await page.goto("/review");
 
   // First prompt visible, Spanish hidden
-  await expect(page.getByText("1 von 10")).toBeVisible();
+  // Fresh learner: queue contains MAX_NEW_ITEMS (3) unseen items
+  await expect(page.getByText("1 von 3")).toBeVisible();
   await expect(page.getByRole("button", { name: "Antwort anzeigen" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Gewusst", exact: true })).not.toBeVisible();
 
@@ -20,6 +21,6 @@ test("review flow: prompt → reveal → rate → next item", async ({ page }) =
   await page.getByRole("button", { name: "Gewusst", exact: true }).click();
 
   // Now on second item
-  await expect(page.getByText("2 von 10")).toBeVisible();
+  await expect(page.getByText("2 von 3")).toBeVisible();
   await expect(page.getByRole("button", { name: "Antwort anzeigen" })).toBeVisible();
 });
