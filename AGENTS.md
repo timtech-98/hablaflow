@@ -97,6 +97,8 @@ All user-facing work must consider:
 - accessibility,
 - clear primary action.
 
+Any implementation unit that creates or materially changes user-facing UI/UX must use the project-local Impeccable skill (`.claude/skills/impeccable/`) as part of the implementation and review process. This applies to new or substantially changed screens, routes, components, layout/responsive work, visual hierarchy, interaction design, accessibility-relevant UI changes, and major styling changes. The task contract must state that the `hablaflow-implementer` shall use Impeccable. Impeccable findings that exceed the accepted task contract are subject to the existing escalation rule (§6, §13). Units that only affect content, curriculum, scheduler/queue logic, persistence, domain logic, tests, documentation, or internal refactoring without visible UI impact are exempt.
+
 ## 13. Agent handoff
 After completing a task, leave a concise handoff containing:
 - task ID,
