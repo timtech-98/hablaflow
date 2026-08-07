@@ -80,7 +80,7 @@ export default function Home() {
             {today.total === 1 ? "Ausdruck bereit" : "Ausdrücke bereit"}
           </p>
           {breakdownParts.length > 0 && (
-            <p className="mt-3 text-sm text-stone-400">
+            <p className="mt-3 text-sm text-stone-500">
               {breakdownParts.join(" · ")}
             </p>
           )}
@@ -96,7 +96,7 @@ export default function Home() {
         <div className="mt-4">
           <Link
             href="/learn"
-            className="text-sm text-stone-400 hover:text-stone-600 transition-colors"
+            className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
           >
             Lernpfad ansehen →
           </Link>

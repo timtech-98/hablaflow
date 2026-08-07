@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import type { ReviewItem } from "@/lib/types";
 import {
   createSession,
@@ -94,6 +95,12 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
               Neue Ausdrücke werden bald verfügbar sein.
             </p>
           </div>
+          <Link
+            href="/"
+            className="mt-4 inline-flex items-center text-sm text-stone-500 hover:text-stone-700 transition-colors py-3 -my-3"
+          >
+            ← Heute
+          </Link>
         </div>
       </div>
     );
@@ -141,6 +148,12 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
             >
               Nochmal üben
             </button>
+            <Link
+              href="/"
+              className="mt-3 inline-block w-full text-center text-sm text-stone-500 hover:text-stone-700 transition-colors py-3"
+            >
+              ← Heute
+            </Link>
           </div>
         </div>
       </div>
@@ -154,7 +167,13 @@ export default function ReviewSession({ items }: ReviewSessionProps) {
     <div className="flex min-h-screen flex-col bg-stone-50">
       {/* Header with progress */}
       <header className="flex items-center justify-between px-5 py-4">
-        <p className="text-sm font-medium text-stone-500">HablaFlow</p>
+        <Link
+          href="/"
+          className="text-sm font-medium text-stone-500 hover:text-stone-700 transition-colors py-3 -my-3"
+          aria-label="Übung beenden"
+        >
+          ×
+        </Link>
         <p className="text-sm font-medium text-stone-500">
           {session.currentIndex + 1} von {session.items.length}
         </p>

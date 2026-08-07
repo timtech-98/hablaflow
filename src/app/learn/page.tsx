@@ -58,7 +58,14 @@ function StageCard({ progress }: { progress: StageProgress }) {
               {seen} von {total} kennengelernt
             </span>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden">
+          <div
+            className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden"
+            role="progressbar"
+            aria-valuenow={seen}
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-label={`${stage.name}: ${seen} von ${total} kennengelernt`}
+          >
             <div
               className={[
                 "h-full rounded-full transition-all",
@@ -116,7 +123,7 @@ export default function LearnPage() {
       <main className="w-full max-w-md">
         <Link
           href="/"
-          className="inline-flex items-center text-sm text-stone-400 hover:text-stone-600 transition-colors"
+          className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
         >
           ← Heute
         </Link>

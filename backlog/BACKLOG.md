@@ -79,6 +79,12 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 
 **VOC-006 Status: COMPLETE — HUMAN ACCEPTED (2026-08-06)**
 
+## UI-001 — UI Hygiene: Accessibility & Usability
+
+| ID | Task | Status | Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| UI-001-T1 | Contrast, exit control, touch targets, ARIA | PASS | SONNET | VOC-006 | [UI-001-T1.md](UI-001-T1.md) | tsc OK, 119/119 vitest, 19/19 Playwright (+2 new), Impeccable 19/20 |
+
 ## Rules
 - Only one implementation task should normally be active per builder agent.
 - All tasks start FAIL. Only mark PASS when required evidence exists.

@@ -177,6 +177,28 @@ test.describe("VOC-005: Learning Path", () => {
     ).not.toBeVisible();
   });
 
+  test("progress bars have role=progressbar with correct aria attributes", async ({
+    page,
+  }) => {
+    await page.goto("/learn");
+
+    // Stage 1 is current (fresh learner), so its progress bar is rendered
+    const progressBars = page.locator('[role="progressbar"]');
+    await expect(progressBars.first()).toBeVisible();
+
+    // Every visible progressbar must have required ARIA attributes
+    const count = await progressBars.count();
+    expect(count).toBeGreaterThan(0);
+
+    for (let i = 0; i < count; i++) {
+      const bar = progressBars.nth(i);
+      await expect(bar).toHaveAttribute("aria-valuemin", "0");
+      await expect(bar).toHaveAttribute("aria-valuemax");
+      await expect(bar).toHaveAttribute("aria-valuenow");
+      await expect(bar).toHaveAttribute("aria-label");
+    }
+  });
+
   test("all content seen with due items: shows Wiederholen CTA", async ({
     page,
   }) => {
