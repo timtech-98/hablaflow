@@ -85,7 +85,7 @@ describe("Today entry point", () => {
   it("nothing available: shows finished message, no CTA", async () => {
     const futureTime = Date.now() + 86_400_000;
     const schedules: Record<string, unknown> = {};
-    // Schedule all 16 items (10 original voc-001-XX + 6 new es-011..es-016) as future-due.
+    // Schedule all 60 items (10 original voc-001-XX + 50 new es-011..es-060) as future-due.
     for (let i = 1; i <= 10; i++) {
       const id = `voc-001-${String(i).padStart(2, "0")}`;
       schedules[id] = {
@@ -97,7 +97,7 @@ describe("Today entry point", () => {
         intervalDays: 2,
       };
     }
-    for (let i = 11; i <= 16; i++) {
+    for (let i = 11; i <= 60; i++) {
       const id = `es-0${i}`;
       schedules[id] = {
         itemId: id,

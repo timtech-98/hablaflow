@@ -37,12 +37,12 @@ test.describe("VOC-005: Learning Path", () => {
 
     // Stage 2 is locked
     await expect(page.getByText("Im Alltag")).toBeVisible();
-    // "Noch nicht freigeschaltet" appears for locked stages
+    // "Noch nicht freigeschaltet" appears for all locked stages (stages 2-10)
     const lockedTexts = page.getByText("Noch nicht freigeschaltet");
-    await expect(lockedTexts).toHaveCount(2);
+    await expect(lockedTexts).toHaveCount(9);
 
     // Stage 3 is locked
-    await expect(page.getByText("Unterwegs")).toBeVisible();
+    await expect(page.getByText("Unterwegs", { exact: true })).toBeVisible();
 
     // CTA: "Weiterlernen" (unseen Stage 1 items available)
     await expect(
@@ -124,9 +124,9 @@ test.describe("VOC-005: Learning Path", () => {
     await expect(page.getByText("Aktuell")).toBeVisible();
     await expect(page.getByText("0 von 5 kennengelernt")).toBeVisible();
 
-    // Stage 3 is still locked
-    await expect(page.getByText("Unterwegs")).toBeVisible();
-    await expect(page.getByText("Noch nicht freigeschaltet")).toHaveCount(1);
+    // Stages 3-10 are still locked
+    await expect(page.getByText("Unterwegs", { exact: true })).toBeVisible();
+    await expect(page.getByText("Noch nicht freigeschaltet")).toHaveCount(8);
 
     // CTA: "Weiterlernen"
     await expect(
@@ -139,12 +139,12 @@ test.describe("VOC-005: Learning Path", () => {
   }) => {
     const futureTime = Date.now() + 86_400_000;
     const schedules: Record<string, unknown> = {};
-    // All 16 items seen and future-scheduled
+    // All 60 items seen and future-scheduled (10 original voc-001-XX + 50 new es-011..es-060)
     for (let i = 1; i <= 10; i++) {
       const id = `voc-001-${String(i).padStart(2, "0")}`;
       schedules[id] = makeSchedule(id, futureTime);
     }
-    for (let i = 11; i <= 16; i++) {
+    for (let i = 11; i <= 60; i++) {
       const id = `es-0${i}`;
       schedules[id] = makeSchedule(id, futureTime);
     }
@@ -182,12 +182,12 @@ test.describe("VOC-005: Learning Path", () => {
   }) => {
     const now = Date.now();
     const schedules: Record<string, unknown> = {};
-    // All items seen; first item is due, rest are future
+    // All 60 items seen; first item is due, rest are future
     for (let i = 1; i <= 10; i++) {
       const id = `voc-001-${String(i).padStart(2, "0")}`;
       schedules[id] = makeSchedule(id, i === 1 ? now - 1000 : now + 86_400_000);
     }
-    for (let i = 11; i <= 16; i++) {
+    for (let i = 11; i <= 60; i++) {
       const id = `es-0${i}`;
       schedules[id] = makeSchedule(id, now + 86_400_000);
     }
@@ -204,8 +204,8 @@ test.describe("VOC-005: Learning Path", () => {
 
     await page.goto("/learn");
 
-    // All stages completed
-    await expect(page.getByText("6 von 6 kennengelernt")).toBeVisible();
+    // All stages completed (multiple stages with 6 items; use first match)
+    await expect(page.getByText("6 von 6 kennengelernt").first()).toBeVisible();
 
     // CTA: "Wiederholen" (items due)
     await expect(

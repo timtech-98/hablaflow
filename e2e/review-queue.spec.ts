@@ -43,7 +43,7 @@ test.describe("VOC-002: review queue reflects learning history", () => {
   test("empty state when all items are future-scheduled and none unseen", async ({
     page,
   }) => {
-    // Pre-populate: all 16 items have future schedules (10 original + 6 new es-011..es-016)
+    // Pre-populate: all 60 items have future schedules (10 original voc-001-XX + 50 new es-011..es-060)
     const futureTime = Date.now() + 86_400_000;
     const schedules: Record<string, unknown> = {};
     for (let i = 1; i <= 10; i++) {
@@ -57,7 +57,7 @@ test.describe("VOC-002: review queue reflects learning history", () => {
         intervalDays: 2,
       };
     }
-    for (let i = 11; i <= 16; i++) {
+    for (let i = 11; i <= 60; i++) {
       const id = `es-0${i}`;
       schedules[id] = {
         itemId: id,

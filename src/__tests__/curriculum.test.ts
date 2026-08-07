@@ -119,7 +119,7 @@ describe("getEligibleItems", () => {
   });
 
   it("all stages seen: all items returned", () => {
-    const allIds = [...stage1Ids, ...stage2Ids, ...stage3Ids];
+    const allIds = stages.flatMap((s) => s.itemIds);
     const schedules = schedulesFor(allIds);
     const result = getEligibleItems(allItems, stages, schedules);
     const resultIds = new Set(result.map((i) => i.id));

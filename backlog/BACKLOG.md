@@ -68,6 +68,17 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 |---|---|---|
 | ADR-003: Curriculum Progression — Stage-based with derived state | Approved | [docs/decisions/ADR-003.md](../docs/decisions/ADR-003.md) |
 
+## VOC-006 — A1 Core Content v1
+
+| ID | Task | Status | Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| VOC-006-T1 | A1 core content planning | PASS | OPUS | VOC-005 | Planning session | Decisions A–L resolved, feature spec + learning spec + content plan + task files created |
+| VOC-006-T2 | Content Batch A: Stages 4–6 (21 items) | PASS | SONNET | T1 + HUMAN ACCEPT | [VOC-006-T2.md](VOC-006-T2.md) | tsc OK, 110/110 vitest, 17/17 Playwright, allItems=37, curriculum 6 stages |
+| VOC-006-T3 | Content Batch B: Stages 7–10 (23 items) + validation | PASS | SONNET | T2 | [VOC-006-T3.md](VOC-006-T3.md) | tsc OK, 119/119 vitest, 17/17 Playwright, allItems=60, curriculum 10 stages |
+| VOC-006-T4 | Integration verification + human gate | PASS | SONNET | T3 | [VOC-006-T4.md](VOC-006-T4.md) | tsc OK, 119/119 vitest, 17/17 Playwright, allItems=60, 10 stages; HUMAN ACCEPTED (2026-08-06) |
+
+**VOC-006 Status: COMPLETE — HUMAN ACCEPTED (2026-08-06)**
+
 ## Rules
 - Only one implementation task should normally be active per builder agent.
 - All tasks start FAIL. Only mark PASS when required evidence exists.

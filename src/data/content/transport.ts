@@ -1,0 +1,58 @@
+import type { ReviewItem } from "@/lib/types";
+
+export const transportItems: ReviewItem[] = [
+  {
+    id: "es-044",
+    promptDe: "Du möchtest eine Fahrkarte nach Barcelona kaufen.",
+    targetEs: "Un billete a Barcelona, por favor.",
+    acceptedVariants: ["Quiero un billete a Barcelona.", "Un boleto a Barcelona, por favor."],
+    explanation: "'Billete' = Fahrkarte (Spanien). 'Boleto' (Lateinamerika). 'A' = nach.",
+    cefrLevel: "A1",
+    tags: ["transport", "request"],
+  },
+  {
+    id: "es-045",
+    promptDe: "Du möchtest wissen, von welchem Gleis dein Zug abfährt.",
+    targetEs: "¿De qué andén sale el tren?",
+    acceptedVariants: ["¿De qué vía sale?", "¿Cuál es el andén?"],
+    explanation: "'Andén' = Bahnsteig. 'Salir' = abfahren/losgehen. 'Vía' = Gleis.",
+    cefrLevel: "A1",
+    tags: ["transport", "question"],
+  },
+  {
+    id: "es-046",
+    promptDe: "Du steigst in ein Taxi und möchtest zum Flughafen fahren.",
+    targetEs: "Al aeropuerto, por favor.",
+    acceptedVariants: ["¿Me puede llevar al aeropuerto?", "Lléveme al aeropuerto, por favor."],
+    explanation: "'Aeropuerto' = Flughafen. 'Llevar' = bringen/fahren.",
+    cefrLevel: "A1",
+    tags: ["transport", "request"],
+  },
+  {
+    id: "es-047",
+    promptDe: "Du möchtest wissen, wie lange die Fahrt dauert.",
+    targetEs: "¿Cuánto se tarda?",
+    acceptedVariants: ["¿Cuánto tiempo tarda?", "¿Cuánto tarda?"],
+    explanation: "'Tardar' = dauern. '¿Cuánto se tarda?' = Wie lange dauert es?",
+    cefrLevel: "A1",
+    tags: ["transport", "question", "time"],
+  },
+  {
+    id: "es-048",
+    promptDe: "Du suchst die Metro und möchtest fragen, wo sie ist.",
+    targetEs: "¿Dónde está el metro?",
+    acceptedVariants: ["¿Dónde está la estación de metro?", "¿Hay una estación de metro cerca?"],
+    explanation: "'Metro' = U-Bahn. 'Cerca' = in der Nähe.",
+    cefrLevel: "A1",
+    tags: ["transport", "question", "navigation"],
+  },
+  {
+    id: "es-049",
+    promptDe: "Du möchtest wissen, wie du zum Stadtzentrum kommst.",
+    targetEs: "¿Cómo llego al centro?",
+    acceptedVariants: ["¿Cómo puedo llegar al centro?", "¿Cómo se llega al centro?"],
+    explanation: "'Llegar' = ankommen. 'Al centro' = zum Zentrum. Nützliches Muster für jedes Ziel.",
+    cefrLevel: "A1",
+    tags: ["transport", "question", "navigation"],
+  },
+];

@@ -4,6 +4,12 @@ import { restaurantItems } from "./restaurant";
 import { navigationItems } from "./navigation";
 import { timeItems } from "./time";
 import { personalItems } from "./personal";
+import { politenessItems } from "./politeness";
+import { foodItems } from "./food";
+import { shoppingItems } from "./shopping";
+import { hotelItems } from "./hotel";
+import { transportItems } from "./transport";
+import { socialItems } from "./social";
 
 /**
  * All review items, in deterministic order.
@@ -39,4 +45,10 @@ export const allItems: ReviewItem[] = [
   ...existingItems,
   ...timeItems,
   ...personalItems,
+  ...politenessItems,
+  ...foodItems,
+  ...shoppingItems,
+  ...hotelItems,
+  ...transportItems,
+  ...socialItems,
 ];

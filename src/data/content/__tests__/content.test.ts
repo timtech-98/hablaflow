@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { allItems } from "@/data/content";
+import { stages } from "@/data/curriculum";
 
 const ORIGINAL_SEED_IDS = [
   "voc-001-01",
@@ -17,8 +18,8 @@ const ORIGINAL_SEED_IDS = [
 const NEW_IDS = ["es-011", "es-012", "es-013", "es-014", "es-015", "es-016"];
 
 describe("content registry", () => {
-  it("contains exactly 16 items", () => {
-    expect(allItems).toHaveLength(16);
+  it("contains exactly 60 items", () => {
+    expect(allItems).toHaveLength(60);
   });
 
   it("all IDs are unique", () => {
@@ -60,5 +61,79 @@ describe("content registry", () => {
       expect(item.id).toBe(item.id.trim());
       expect(item.id).not.toMatch(/\s/);
     }
+  });
+
+  it("all new IDs (es-017 through es-060) match es-{nnn} pattern", () => {
+    const esPattern = /^es-\d{3}$/;
+    const newEsIds = allItems
+      .map((item) => item.id)
+      .filter((id) => id.startsWith("es-"));
+    for (const id of newEsIds) {
+      expect(id).toMatch(esPattern);
+    }
+  });
+
+  it("every item has non-empty promptDe, targetEs, and tags", () => {
+    for (const item of allItems) {
+      expect(item.promptDe.trim().length).toBeGreaterThan(0);
+      expect(item.targetEs.trim().length).toBeGreaterThan(0);
+      expect(item.tags.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("curriculum structural validation", () => {
+  it("has exactly 10 stages", () => {
+    expect(stages).toHaveLength(10);
+  });
+
+  it("stage IDs are stage-1 through stage-10 in order", () => {
+    for (let i = 0; i < stages.length; i++) {
+      expect(stages[i].id).toBe(`stage-${i + 1}`);
+    }
+  });
+
+  it("every item in allItems belongs to exactly one stage", () => {
+    const allItemIds = allItems.map((item) => item.id);
+    const stageItemIds = stages.flatMap((stage) => stage.itemIds);
+    for (const id of allItemIds) {
+      const count = stageItemIds.filter((sid) => sid === id).length;
+      expect(count).toBe(1);
+    }
+  });
+
+  it("every ID in every stage exists in allItems", () => {
+    const allItemIds = new Set(allItems.map((item) => item.id));
+    for (const stage of stages) {
+      for (const id of stage.itemIds) {
+        expect(allItemIds.has(id)).toBe(true);
+      }
+    }
+  });
+
+  it("no item ID appears in more than one stage (no cross-stage duplicates)", () => {
+    const seen = new Map<string, string>();
+    for (const stage of stages) {
+      for (const id of stage.itemIds) {
+        if (seen.has(id)) {
+          throw new Error(
+            `ID "${id}" appears in both "${seen.get(id)}" and "${stage.id}"`
+          );
+        }
+        seen.set(id, stage.id);
+      }
+    }
+  });
+
+  it("no orphan items (every item in allItems appears in some stage)", () => {
+    const stageItemIds = new Set(stages.flatMap((stage) => stage.itemIds));
+    for (const item of allItems) {
+      expect(stageItemIds.has(item.id)).toBe(true);
+    }
+  });
+
+  it("total item IDs across all stages equals 60", () => {
+    const total = stages.reduce((sum, stage) => sum + stage.itemIds.length, 0);
+    expect(total).toBe(60);
   });
 });
