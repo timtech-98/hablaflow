@@ -85,6 +85,25 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 |---|---|---|---|---|---|---|
 | UI-001-T1 | Contrast, exit control, touch targets, ARIA | PASS | SONNET | VOC-006 | [UI-001-T1.md](UI-001-T1.md) | tsc OK, 119/119 vitest, 19/19 Playwright (+2 new), Impeccable 19/20 |
 
+## VOC-007 — Listening Foundation v1
+
+| ID | Task | Status | Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| VOC-007-T1 | Listening Foundation planning | PASS | OPUS | VOC-006, UI-001 | Planning session | Decisions A–Q resolved, feature spec + learning spec + ADR-004 + task files created |
+| VOC-007-T2 | TTS utility + Listening domain logic + tests | PASS | SONNET | T1 + HUMAN ACCEPT | [VOC-007-T2.md](VOC-007-T2.md) | tsc OK, 149/149 vitest (30 new), no UI code |
+| VOC-007-T3 | Listening UI + route + Today integration + Impeccable | PASS | SONNET | T2 | [VOC-007-T3.md](VOC-007-T3.md) | tsc OK, 179/179 vitest, 28/28 Playwright, Impeccable 19/20 |
+| VOC-007-T4 | Integration verification + human gate | PASS | SONNET | T3 | [VOC-007-T4.md](VOC-007-T4.md) | tsc OK, 179/179 vitest, 28/28 Playwright, all AC verified; human ACCEPT (2026-08-20) |
+
+**VOC-007 Status: COMPLETE — HUMAN ACCEPTED (2026-08-20)**
+
+Human-gate follow-up: Shared content correction for `voc-001-10`; 53/53 focused content and renderer tests pass.
+
+## Decisions
+
+| Decision | Status | File |
+|---|---|---|
+| ADR-004: Modality Architecture — Route-per-modality, no shared abstraction | Approved | [docs/decisions/ADR-004.md](../docs/decisions/ADR-004.md) |
+
 ## Rules
 - Only one implementation task should normally be active per builder agent.
 - All tasks start FAIL. Only mark PASS when required evidence exists.

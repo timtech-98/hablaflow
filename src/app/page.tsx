@@ -12,6 +12,7 @@ interface TodayState {
   total: number;
   dueCount: number;
   newCount: number;
+  hasSchedules: boolean;
 }
 
 export default function Home() {
@@ -26,7 +27,9 @@ export default function Home() {
       (item) => data.schedules[item.id] != null,
     ).length;
 
-    setToday({ total: queue.length, dueCount, newCount: queue.length - dueCount });
+    const hasSchedules = Object.keys(data.schedules).length > 0;
+
+    setToday({ total: queue.length, dueCount, newCount: queue.length - dueCount, hasSchedules });
   }, []);
 
   // Loading — consistent background, no false content
@@ -48,6 +51,16 @@ export default function Home() {
               Für jetzt bist du fertig.
             </p>
           </div>
+          {today.hasSchedules && (
+            <div className="mt-4">
+              <Link
+                href="/listen"
+                className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
+              >
+                Hörübung →
+              </Link>
+            </div>
+          )}
         </main>
       </div>
     );
@@ -101,6 +114,17 @@ export default function Home() {
             Lernpfad ansehen →
           </Link>
         </div>
+
+        {today.hasSchedules && (
+          <div className="mt-2">
+            <Link
+              href="/listen"
+              className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
+            >
+              Hörübung →
+            </Link>
+          </div>
+        )}
       </main>
     </div>
   );

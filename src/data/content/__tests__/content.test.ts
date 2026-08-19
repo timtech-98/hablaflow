@@ -80,6 +80,16 @@ describe("content registry", () => {
       expect(item.tags.length).toBeGreaterThan(0);
     }
   });
+
+  it("explains the target phrase for voc-001-10 without unrelated vocabulary", () => {
+    const item = allItems.find(({ id }) => id === "voc-001-10");
+
+    expect(item?.targetEs).toBe("¿Me puede ayudar, por favor?");
+    expect(item?.explanation).toBe(
+      "'Ayudar' = helfen. '¿Me puede ...?' = höfliche Form von 'Können Sie mir ...?'. 'Por favor' = bitte.",
+    );
+    expect(item?.explanation?.toLowerCase()).not.toContain("necesitar");
+  });
 });
 
 describe("curriculum structural validation", () => {

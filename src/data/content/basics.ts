@@ -40,7 +40,7 @@ export const basicsItems: ReviewItem[] = [
     targetEs: "¿Me puede ayudar, por favor?",
     acceptedVariants: ["Necesito ayuda, por favor."],
     explanation:
-      "'Ayudar' = helfen. 'Necesitar' = brauchen.",
+      "'Ayudar' = helfen. '¿Me puede ...?' = höfliche Form von 'Können Sie mir ...?'. 'Por favor' = bitte.",
     cefrLevel: "A1",
     tags: ["request", "communication"],
   },
