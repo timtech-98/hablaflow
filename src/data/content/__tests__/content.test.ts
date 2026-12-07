@@ -17,6 +17,30 @@ const ORIGINAL_SEED_IDS = [
 
 const NEW_IDS = ["es-011", "es-012", "es-013", "es-014", "es-015", "es-016"];
 
+const TYPED_VARIANT_SETS: Record<string, string[]> = {
+  "voc-001-01": [
+    "No he entendido. ¿Puede repetir?",
+    "No entiendo. ¿Puedes repetir, por favor?",
+  ],
+  "voc-001-08": [
+    "Más despacio, por favor.",
+    "¿Puedes hablar más despacio, por favor?",
+  ],
+  "voc-001-10": [
+    "Necesito ayuda, por favor.",
+    "¿Me puedes ayudar, por favor?",
+  ],
+  "es-054": [
+    "¿Dónde vive usted?",
+    "¿Dónde vive?",
+  ],
+  "es-055": [
+    "¿A qué se dedica?",
+    "¿En qué trabajas?",
+    "¿En qué trabaja?",
+  ],
+};
+
 describe("content registry", () => {
   it("contains exactly 60 items", () => {
     expect(allItems).toHaveLength(60);
@@ -78,6 +102,23 @@ describe("content registry", () => {
       expect(item.promptDe.trim().length).toBeGreaterThan(0);
       expect(item.targetEs.trim().length).toBeGreaterThan(0);
       expect(item.tags.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("has exactly 172 non-empty declared candidate forms", () => {
+    const candidates = allItems.flatMap((item) => [
+      item.targetEs,
+      ...(item.acceptedVariants ?? []),
+    ]);
+
+    expect(candidates).toHaveLength(172);
+    expect(candidates.every((candidate) => candidate.trim().length > 0)).toBe(true);
+  });
+
+  it("contains exactly the accepted variant sets for the five VOC-008 additions", () => {
+    for (const [id, expectedVariants] of Object.entries(TYPED_VARIANT_SETS)) {
+      const item = allItems.find((candidate) => candidate.id === id);
+      expect(item?.acceptedVariants, id).toEqual(expectedVariants);
     }
   });
 

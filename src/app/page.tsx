@@ -7,12 +7,17 @@ import { stages } from "@/data/curriculum";
 import { loadReviewData } from "@/lib/review/persistence";
 import { buildReviewQueue } from "@/lib/review/queue";
 import { getEligibleItems } from "@/lib/review/progression";
+import {
+  getTypedProductionPool,
+  buildTypedProductionSession,
+} from "@/lib/typed-production/session";
 
 interface TodayState {
   total: number;
   dueCount: number;
   newCount: number;
   hasSchedules: boolean;
+  hasTypedDue: boolean;
 }
 
 export default function Home() {
@@ -20,8 +25,14 @@ export default function Home() {
 
   useEffect(() => {
     const data = loadReviewData();
+    const now = Date.now();
     const eligible = getEligibleItems(allItems, stages, data.schedules);
-    const queue = buildReviewQueue(eligible, data.schedules, Date.now());
+    const queue = buildReviewQueue(eligible, data.schedules, now);
+    const typedSession = buildTypedProductionSession(
+      getTypedProductionPool(allItems, data.schedules),
+      data.schedules,
+      now,
+    );
 
     const dueCount = queue.filter(
       (item) => data.schedules[item.id] != null,
@@ -29,7 +40,13 @@ export default function Home() {
 
     const hasSchedules = Object.keys(data.schedules).length > 0;
 
-    setToday({ total: queue.length, dueCount, newCount: queue.length - dueCount, hasSchedules });
+    setToday({
+      total: queue.length,
+      dueCount,
+      newCount: queue.length - dueCount,
+      hasSchedules,
+      hasTypedDue: typedSession.length > 0,
+    });
   }, []);
 
   // Loading — consistent background, no false content
@@ -58,6 +75,16 @@ export default function Home() {
                 className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
               >
                 Hörübung →
+              </Link>
+            </div>
+          )}
+          {today.hasTypedDue && (
+            <div className="mt-2">
+              <Link
+                href="/write"
+                className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
+              >
+                Schreibübung →
               </Link>
             </div>
           )}
@@ -122,6 +149,16 @@ export default function Home() {
               className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
             >
               Hörübung →
+            </Link>
+          </div>
+        )}
+        {today.hasTypedDue && (
+          <div className="mt-2">
+            <Link
+              href="/write"
+              className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
+            >
+              Schreibübung →
             </Link>
           </div>
         )}

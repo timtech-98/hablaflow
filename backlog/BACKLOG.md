@@ -104,6 +104,50 @@ Human-gate follow-up: Shared content correction for `voc-001-10`; 53/53 focused 
 |---|---|---|
 | ADR-004: Modality Architecture — Route-per-modality, no shared abstraction | Approved | [docs/decisions/ADR-004.md](../docs/decisions/ADR-004.md) |
 
+## VOC-008 — Typed Production v1
+
+| ID | Task | Status | Agent / Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| VOC-008-T1 | Typed Production planning | PASS | OPUS | VOC-007, UI-001 | [VOC-008-T1.md](VOC-008-T1.md) | Decisions A–V resolved; feature, evaluation, learning, audit, ADR and task contracts created; tsc PASS; 180/180 Vitest |
+| VOC-008-T2 | Typed evaluation, content fairness, and session domain | PASS | CODEX (HUMAN OVERRIDE) | T1 + HUMAN ACCEPT | [VOC-008-T2.md](VOC-008-T2.md) | tsc PASS; focused 67/67; full Vitest 230/230; 60 items / 58 suitable / 172 forms; no UI or schema change |
+| VOC-008-T3 | `/write` UI, shared schedule, Today integration, Impeccable | PASS | `hablaflow-implementer` / SONNET | T2 | [VOC-008-T3.md](VOC-008-T3.md) | tsc PASS; Vitest 261/261 (+31); Playwright 39/39 (+11); Impeccable audit 19/20, detector 1 verified false positive; no schema/persistence/content change |
+| VOC-008-T4 | Final integration, fresh review, Human Gate | FAIL | `hablaflow-implementer` / SONNET | T3 | [VOC-008-T4.md](VOC-008-T4.md) | Not started |
+
+**VOC-008 Status: IMPLEMENTATION IN PROGRESS — T2, T3 PASS. Feature completion still requires T4 and the final Human Gate.**
+
+## Decisions
+
+| Decision | Status | File |
+|---|---|---|
+| ADR-005: Typed Production — separate route, shared productive schedule | Approved — 2026-08-20 | [docs/decisions/ADR-005.md](../docs/decisions/ADR-005.md) |
+
+## RES-001 — Lernforschung & Konzept-Check
+
+| ID | Task | Status | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|
+| RES-001 | Research-based review of learning concept vs. vision and implementation | PASS | VOC-007 | [RES-001](../docs/research/RES-001-lernforschung-und-konzept-check.md) | ~25 sources (meta-analyses, standard works, Instituto Cervantes, FSI); findings B1–B11, S1–S5, principles P1–P8, gap table, proposal §6 |
+
+**Realignment accepted (2026-12-07):** learning unit becomes the central building block — see [ADR-006](../docs/decisions/ADR-006.md). Still open (RES-001 §7): Spanish variety (decide before PAT-001), AI API key (decide before SPK-002), process slimming.
+
+## Roadmap after realignment (ADR-006)
+
+Planned order only. Each slice needs its own spec and human acceptance before implementation.
+
+| Order | Slice | Status | Purpose |
+|---|---|---|---|
+| 1 | VOC-008-T3/T4 — typed production UI | T3 PASS, T4 open | Answer evaluation for the unit's "build" step |
+| 2 | PAT-001 — pattern exercises (chunk + slot) | FAIL — not planned | Build own sentences; first grammar contrasts |
+| 3 | INP-001 — mini-dialogues/stories with audio | FAIL — not planned | Comprehensible input from known material |
+| 4 | UNIT-001 — first complete learning unit | FAIL — not planned | Connects understand → notice → build → apply → fluency → review |
+| 5 | SPK-001 — speaking v1 (shadowing + speech recognition) | FAIL — not planned | Early speaking, deterministic |
+| 6 | SPK-002 — AI conversation partner (with evals) | FAIL — not planned | Role-play; needs API, evals, privacy ADR |
+
+## Decisions
+
+| Decision | Status | File |
+|---|---|---|
+| ADR-006: Learning unit as central building block (amends ADR-004) | Approved — direction, 2026-12-07 | [docs/decisions/ADR-006.md](../docs/decisions/ADR-006.md) |
+
 ## Rules
 - Only one implementation task should normally be active per builder agent.
 - All tasks start FAIL. Only mark PASS when required evidence exists.

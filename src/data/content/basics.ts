@@ -6,7 +6,10 @@ export const basicsItems: ReviewItem[] = [
     promptDe:
       "Du verstehst nicht, was jemand gesagt hat, und möchtest das höflich sagen.",
     targetEs: "No entiendo. ¿Puede repetir, por favor?",
-    acceptedVariants: ["No he entendido. ¿Puede repetir?"],
+    acceptedVariants: [
+      "No he entendido. ¿Puede repetir?",
+      "No entiendo. ¿Puedes repetir, por favor?",
+    ],
     explanation:
       "'No entiendo' = Ich verstehe nicht. 'Repetir' = wiederholen.",
     cefrLevel: "A1",
@@ -28,7 +31,10 @@ export const basicsItems: ReviewItem[] = [
     promptDe:
       "Jemand spricht zu schnell. Du möchtest höflich bitten, langsamer zu sprechen.",
     targetEs: "¿Puede hablar más despacio, por favor?",
-    acceptedVariants: ["Más despacio, por favor."],
+    acceptedVariants: [
+      "Más despacio, por favor.",
+      "¿Puedes hablar más despacio, por favor?",
+    ],
     explanation:
       "'Más despacio' = langsamer. 'Hablar' = sprechen.",
     cefrLevel: "A1",
@@ -38,7 +44,10 @@ export const basicsItems: ReviewItem[] = [
     id: "voc-001-10",
     promptDe: "Du brauchst Hilfe und möchtest jemanden höflich darum bitten.",
     targetEs: "¿Me puede ayudar, por favor?",
-    acceptedVariants: ["Necesito ayuda, por favor."],
+    acceptedVariants: [
+      "Necesito ayuda, por favor.",
+      "¿Me puedes ayudar, por favor?",
+    ],
     explanation:
       "'Ayudar' = helfen. '¿Me puede ...?' = höfliche Form von 'Können Sie mir ...?'. 'Por favor' = bitte.",
     cefrLevel: "A1",
