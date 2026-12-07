@@ -127,3 +127,75 @@ describe("Today entry point", () => {
     ).not.toBeInTheDocument();
   });
 });
+
+describe("Today unit section (UNIT-001)", () => {
+  const UNIT_KEY = "hablaflow:units:v1";
+  const dueSchedule = {
+    "voc-001-01": {
+      itemId: "voc-001-01",
+      correctCount: 1,
+      incorrectCount: 0,
+      lastReviewed: 0,
+      nextReview: 1,
+      intervalDays: 2,
+    },
+  };
+
+  it("fresh learner: unit link is the amber primary, review stays visible but secondary", async () => {
+    render(<Home />);
+    const unitLink = await screen.findByRole("link", { name: "Einheit starten" });
+    expect(unitLink).toHaveAttribute("href", "/units/u01");
+    expect(unitLink.className).toContain("bg-amber-600");
+    expect(screen.getByText("Einheit 1: Sich vorstellen")).toBeInTheDocument();
+    const review = screen.getByRole("link", { name: "Heute lernen" });
+    expect(review.className).not.toContain("bg-amber-600");
+    expect(
+      screen.getByRole("link", { name: "Alle Lerneinheiten →" }),
+    ).toHaveAttribute("href", "/units");
+    expect(screen.getByRole("link", { name: "Lernpfad ansehen →" })).toBeInTheDocument();
+  });
+
+  it("due items: review is the amber primary, unit link is secondary", async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ version: 1, attempts: [], schedules: dueSchedule }),
+    );
+    render(<Home />);
+    const unitLink = await screen.findByRole("link", { name: "Einheit starten →" });
+    expect(unitLink.className).not.toContain("bg-amber-600");
+    expect(screen.getByRole("link", { name: "Heute lernen" }).className).toContain(
+      "bg-amber-600",
+    );
+  });
+
+  it("shows the next not-completed unit", async () => {
+    localStorage.setItem(
+      UNIT_KEY,
+      JSON.stringify({ version: 1, completed: { u01: { completedAt: 1 } } }),
+    );
+    render(<Home />);
+    expect(await screen.findByText("Einheit 2: Im Café bestellen")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Einheit starten" })).toHaveAttribute(
+      "href",
+      "/units/u02",
+    );
+  });
+
+  it("all units completed: shows completion text and overview link, review stays primary", async () => {
+    const completed = Object.fromEntries(
+      ["u01", "u02", "u03", "u04", "u05", "u06"].map((id) => [id, { completedAt: 1 }]),
+    );
+    localStorage.setItem(UNIT_KEY, JSON.stringify({ version: 1, completed }));
+    render(<Home />);
+    expect(await screen.findByText("Alle Einheiten erledigt")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Übersicht →" })).toHaveAttribute("href", "/units");
+    expect(screen.queryByRole("link", { name: "Alle Lerneinheiten →" })).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link").filter((link) => link.getAttribute("href") === "/units"),
+    ).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Heute lernen" }).className).toContain(
+      "bg-amber-600",
+    );
+  });
+});
+

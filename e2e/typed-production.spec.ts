@@ -344,6 +344,42 @@ test.describe("VOC-008-T3: Typed Production", () => {
     ).toBeVisible();
   });
 
+  test("cross-route: /listen and /write input leave schedule untouched; /review completion removes the item from /write", async ({
+    page,
+  }) => {
+    await seed(page, {
+      "es-054": Date.now() - 2000,
+      "es-055": Date.now() - 1000,
+    });
+    // /listen must not mutate the productive schedule
+    await page.goto("/listen");
+    const start = await readStore(page);
+    const startSchedules = JSON.stringify(start.schedules);
+    await page.goto("/write");
+    await expect(page.getByLabel(answerLabel)).toBeVisible();
+    expect(JSON.stringify((await readStore(page)).schedules)).toBe(
+      startSchedules,
+    );
+
+    // Complete the first due item in /review
+    await page.goto("/review");
+    await page.getByRole("button", { name: "Antwort anzeigen" }).click();
+    await page.getByRole("button", { name: "Gewusst", exact: true }).click();
+    const afterReview = await readStore(page);
+    expect(afterReview.attempts).toHaveLength(1);
+    const reviewedId = afterReview.attempts[0].itemId as string;
+    expect(afterReview.schedules[reviewedId].nextReview).toBeGreaterThan(
+      Date.now(),
+    );
+
+    // /write now offers only the other due item
+    await page.goto("/write");
+    await expect(page.getByText("1 von 1")).toBeVisible();
+    await expect(
+      page.getByText("Du möchtest jemanden fragen, wo er wohnt."),
+    ).toHaveCount(reviewedId === "es-054" ? 0 : 1);
+  });
+
   test("Review, Listen and Learn responsibilities remain intact", async ({
     page,
   }) => {

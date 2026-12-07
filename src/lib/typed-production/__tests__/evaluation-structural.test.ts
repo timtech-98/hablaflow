@@ -73,7 +73,7 @@ describe("evaluateTypedAnswer structural matching", () => {
     const excluded = new Set<string>(TYPED_PRODUCTION_EXCLUDED_IDS);
     const eligible = allItems.filter((item) => !excluded.has(item.id));
 
-    expect(eligible).toHaveLength(58);
+    expect(eligible).toHaveLength(allItems.length - excluded.size);
 
     for (const item of eligible) {
       const candidates = [item.targetEs, ...(item.acceptedVariants ?? [])];

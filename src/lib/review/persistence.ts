@@ -52,6 +52,29 @@ export function loadReviewData(): PersistedReviewData {
 }
 
 /**
+ * Strict readability check for writers that must not overwrite stored data:
+ * true if nothing is stored or the stored value is valid; false if it is
+ * malformed, has an invalid shape, or storage cannot be read.
+ */
+export function isReviewDataWritable(): boolean {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return true;
+    const parsed = JSON.parse(raw);
+    return (
+      typeof parsed === "object" &&
+      parsed !== null &&
+      parsed.version === 1 &&
+      Array.isArray(parsed.attempts) &&
+      typeof parsed.schedules === "object" &&
+      parsed.schedules !== null
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Save review data to localStorage.
  *
  * Throws if localStorage is unavailable or write fails (e.g. quota exceeded).

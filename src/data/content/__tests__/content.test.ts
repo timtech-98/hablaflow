@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { allItems } from "@/data/content";
+import { allItems, stageItems } from "@/data/content";
+import { unitReviewItems } from "@/data/units";
 import { stages } from "@/data/curriculum";
 
 const ORIGINAL_SEED_IDS = [
@@ -42,31 +43,50 @@ const TYPED_VARIANT_SETS: Record<string, string[]> = {
 };
 
 describe("content registry", () => {
-  it("contains exactly 60 items", () => {
-    expect(allItems).toHaveLength(60);
+  it("contains exactly 60 stage items", () => {
+    expect(stageItems).toHaveLength(60);
   });
 
-  it("all IDs are unique", () => {
+  it("allItems = 60 stage items followed by the unit review items (UNIT-001)", () => {
+    expect(unitReviewItems.length).toBeGreaterThan(0);
+    expect(allItems).toHaveLength(stageItems.length + unitReviewItems.length);
+    expect(allItems.slice(0, stageItems.length)).toEqual(stageItems);
+    expect(allItems.slice(stageItems.length)).toEqual([...unitReviewItems]);
+  });
+
+  it("allItems ids are unique", () => {
     const ids = allItems.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("no unit review item is part of a curriculum stage", () => {
+    const stageIds = new Set(stages.flatMap((stage) => stage.itemIds));
+    for (const item of unitReviewItems) {
+      expect(stageIds.has(item.id), item.id).toBe(false);
+    }
+  });
+
+  it("all IDs are unique", () => {
+    const ids = stageItems.map((item) => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
   it("all 10 original IDs are present", () => {
-    const ids = allItems.map((item) => item.id);
+    const ids = stageItems.map((item) => item.id);
     for (const id of ORIGINAL_SEED_IDS) {
       expect(ids).toContain(id);
     }
   });
 
   it("all 6 new IDs are present", () => {
-    const ids = allItems.map((item) => item.id);
+    const ids = stageItems.map((item) => item.id);
     for (const id of NEW_IDS) {
       expect(ids).toContain(id);
     }
   });
 
   it("original 10 items appear in their original relative order", () => {
-    const ids = allItems.map((item) => item.id);
+    const ids = stageItems.map((item) => item.id);
     const originalPositions = ORIGINAL_SEED_IDS.map((id) => ids.indexOf(id));
     for (let i = 1; i < originalPositions.length; i++) {
       expect(originalPositions[i]).toBeGreaterThan(originalPositions[i - 1]);
@@ -74,13 +94,13 @@ describe("content registry", () => {
   });
 
   it("all items have cefrLevel A1", () => {
-    for (const item of allItems) {
+    for (const item of stageItems) {
       expect(item.cefrLevel).toBe("A1");
     }
   });
 
   it("no ID is empty or contains whitespace", () => {
-    for (const item of allItems) {
+    for (const item of stageItems) {
       expect(item.id.trim().length).toBeGreaterThan(0);
       expect(item.id).toBe(item.id.trim());
       expect(item.id).not.toMatch(/\s/);
@@ -89,7 +109,7 @@ describe("content registry", () => {
 
   it("all new IDs (es-017 through es-060) match es-{nnn} pattern", () => {
     const esPattern = /^es-\d{3}$/;
-    const newEsIds = allItems
+    const newEsIds = stageItems
       .map((item) => item.id)
       .filter((id) => id.startsWith("es-"));
     for (const id of newEsIds) {
@@ -98,7 +118,7 @@ describe("content registry", () => {
   });
 
   it("every item has non-empty promptDe, targetEs, and tags", () => {
-    for (const item of allItems) {
+    for (const item of stageItems) {
       expect(item.promptDe.trim().length).toBeGreaterThan(0);
       expect(item.targetEs.trim().length).toBeGreaterThan(0);
       expect(item.tags.length).toBeGreaterThan(0);
@@ -106,7 +126,7 @@ describe("content registry", () => {
   });
 
   it("has exactly 172 non-empty declared candidate forms", () => {
-    const candidates = allItems.flatMap((item) => [
+    const candidates = stageItems.flatMap((item) => [
       item.targetEs,
       ...(item.acceptedVariants ?? []),
     ]);
@@ -117,13 +137,13 @@ describe("content registry", () => {
 
   it("contains exactly the accepted variant sets for the five VOC-008 additions", () => {
     for (const [id, expectedVariants] of Object.entries(TYPED_VARIANT_SETS)) {
-      const item = allItems.find((candidate) => candidate.id === id);
+      const item = stageItems.find((candidate) => candidate.id === id);
       expect(item?.acceptedVariants, id).toEqual(expectedVariants);
     }
   });
 
   it("explains the target phrase for voc-001-10 without unrelated vocabulary", () => {
-    const item = allItems.find(({ id }) => id === "voc-001-10");
+    const item = stageItems.find(({ id }) => id === "voc-001-10");
 
     expect(item?.targetEs).toBe("¿Me puede ayudar, por favor?");
     expect(item?.explanation).toBe(
@@ -144,8 +164,8 @@ describe("curriculum structural validation", () => {
     }
   });
 
-  it("every item in allItems belongs to exactly one stage", () => {
-    const allItemIds = allItems.map((item) => item.id);
+  it("every item in stageItems belongs to exactly one stage", () => {
+    const allItemIds = stageItems.map((item) => item.id);
     const stageItemIds = stages.flatMap((stage) => stage.itemIds);
     for (const id of allItemIds) {
       const count = stageItemIds.filter((sid) => sid === id).length;
@@ -153,8 +173,8 @@ describe("curriculum structural validation", () => {
     }
   });
 
-  it("every ID in every stage exists in allItems", () => {
-    const allItemIds = new Set(allItems.map((item) => item.id));
+  it("every ID in every stage exists in stageItems", () => {
+    const allItemIds = new Set(stageItems.map((item) => item.id));
     for (const stage of stages) {
       for (const id of stage.itemIds) {
         expect(allItemIds.has(id)).toBe(true);
@@ -176,9 +196,9 @@ describe("curriculum structural validation", () => {
     }
   });
 
-  it("no orphan items (every item in allItems appears in some stage)", () => {
+  it("no orphan items (every item in stageItems appears in some stage)", () => {
     const stageItemIds = new Set(stages.flatMap((stage) => stage.itemIds));
-    for (const item of allItems) {
+    for (const item of stageItems) {
       expect(stageItemIds.has(item.id)).toBe(true);
     }
   });

@@ -111,15 +111,33 @@ Human-gate follow-up: Shared content correction for `voc-001-10`; 53/53 focused 
 | VOC-008-T1 | Typed Production planning | PASS | OPUS | VOC-007, UI-001 | [VOC-008-T1.md](VOC-008-T1.md) | Decisions A–V resolved; feature, evaluation, learning, audit, ADR and task contracts created; tsc PASS; 180/180 Vitest |
 | VOC-008-T2 | Typed evaluation, content fairness, and session domain | PASS | CODEX (HUMAN OVERRIDE) | T1 + HUMAN ACCEPT | [VOC-008-T2.md](VOC-008-T2.md) | tsc PASS; focused 67/67; full Vitest 230/230; 60 items / 58 suitable / 172 forms; no UI or schema change |
 | VOC-008-T3 | `/write` UI, shared schedule, Today integration, Impeccable | PASS | `hablaflow-implementer` / SONNET | T2 | [VOC-008-T3.md](VOC-008-T3.md) | tsc PASS; Vitest 261/261 (+31); Playwright 39/39 (+11); Impeccable audit 19/20, detector 1 verified false positive; no schema/persistence/content change |
-| VOC-008-T4 | Final integration, fresh review, Human Gate | FAIL | `hablaflow-implementer` / SONNET | T3 | [VOC-008-T4.md](VOC-008-T4.md) | Not started |
+| VOC-008-T4 | Final integration, fresh review, Human Gate | PASS (automated); Human Gate DEFERRED | `hablaflow-implementer` / SONNET | T3 | [VOC-008-T4.md](VOC-008-T4.md) | tsc PASS; Vitest 261/261; Playwright 40/40 (+1 cross-route); build PASS; structured self-review, no in-contract defects; Human Gate DEFERRED to final roadmap acceptance (human instruction 2026-12-07) |
 
-**VOC-008 Status: IMPLEMENTATION IN PROGRESS — T2, T3 PASS. Feature completion still requires T4 and the final Human Gate.**
+**VOC-008 Status: IMPLEMENTATION COMPLETE (T1–T4 PASS, automated evidence) — NOT HUMAN ACCEPTED. Human Gate DEFERRED to final roadmap acceptance (human instruction 2026-12-07).**
 
 ## Decisions
 
 | Decision | Status | File |
 |---|---|---|
 | ADR-005: Typed Production — separate route, shared productive schedule | Approved — 2026-08-20 | [docs/decisions/ADR-005.md](../docs/decisions/ADR-005.md) |
+
+## UNIT-001 — Lerneinheiten v1
+
+**Process (human instruction 2026-12-07):** the human asked to work through the whole ADR-006 roadmap autonomously and to present the finished app once. Per-slice Human Gates are therefore deferred to one final acceptance. Orchestrator decisions taken under this mandate: Spanish variety = Spain (es-ES), see ADR-007 and unit content; SPK-002 (AI conversation) not started — needs an API key decision by the human.
+
+| ID | Task | Status | Agent / Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| UNIT-001-T0 | Planning: spec, ADR-007, 6 units of content | PASS | OPUS | ADR-006 | [spec](../specs/features/UNIT-001.md) | tsc PASS; content check: unique ids, all targets self-evaluate correct, all dialogue examples found, 38 review items without duplicate targets |
+| UNIT-001-T1 | Domain, content integration, `/units`, Today section | PASS (automated) | `hablaflow-implementer` / SONNET | T0 | [UNIT-001-T1.md](UNIT-001-T1.md) | tsc PASS; Vitest 310/310 (+49); Playwright 45/45 (+5, run on :3002 because a foreign stale server held :3001); Impeccable detector clean; build deferred to T4 |
+| UNIT-001-T2 | Steps 1–3 + speak control | PASS (automated) | `hablaflow-implementer` / SONNET | T1 | [UNIT-001-T2.md](UNIT-001-T2.md) | tsc PASS; Vitest 351/351 (+41); Playwright 48/48 (+3); Impeccable detector reviewed; temporary steps 4-6 pass-through left for T3; build deferred to T4 |
+| UNIT-001-T3 | Steps 4–6 + persistence + E2E | PASS (automated) | `hablaflow-implementer` / SONNET | T2 | [UNIT-001-T3.md](UNIT-001-T3.md) | tsc PASS; Vitest 372/372 (+21); Playwright 50/50 (+2); `npm run build` PASS; Impeccable detector clean |
+| UNIT-001-T4 | Integration verification + independent review | PASS (automated) | OPUS + reviewer | T3 | [UNIT-001-T4.md](UNIT-001-T4.md) | tsc PASS; Vitest 389/389; Playwright 50/50; build PASS; independent review: 0 critical/high, 11 code + content findings fixed; browser walkthrough of u02 |
+
+**UNIT-001 Status: IMPLEMENTATION COMPLETE (automated evidence) — NOT HUMAN ACCEPTED. Final human acceptance pending (script in UNIT-001-T4.md).**
+
+| Decision | Status | File |
+|---|---|---|
+| ADR-007: Units content model, progress storage, speech input | Approved — 2026-12-07 | [docs/decisions/ADR-007.md](../docs/decisions/ADR-007.md) |
 
 ## RES-001 — Lernforschung & Konzept-Check
 
@@ -135,11 +153,8 @@ Planned order only. Each slice needs its own spec and human acceptance before im
 
 | Order | Slice | Status | Purpose |
 |---|---|---|---|
-| 1 | VOC-008-T3/T4 — typed production UI | T3 PASS, T4 open | Answer evaluation for the unit's "build" step |
-| 2 | PAT-001 — pattern exercises (chunk + slot) | FAIL — not planned | Build own sentences; first grammar contrasts |
-| 3 | INP-001 — mini-dialogues/stories with audio | FAIL — not planned | Comprehensible input from known material |
-| 4 | UNIT-001 — first complete learning unit | FAIL — not planned | Connects understand → notice → build → apply → fluency → review |
-| 5 | SPK-001 — speaking v1 (shadowing + speech recognition) | FAIL — not planned | Early speaking, deterministic |
+| 1 | VOC-008-T3/T4 — typed production UI | T3, T4 PASS (automated); Human Gate deferred to final roadmap acceptance | Answer evaluation for the unit's "build" step |
+| 2–5 | **UNIT-001 — Lerneinheiten v1** (merges PAT-001, INP-001, UNIT-001, SPK-001; see [spec](../specs/features/UNIT-001.md), [ADR-007](../docs/decisions/ADR-007.md)) | PASS (automated) — awaiting final human acceptance | 6 A1 units: dialogue input, patterns + grammar, drills, role-play, shadowing, speech input, review hand-off |
 | 6 | SPK-002 — AI conversation partner (with evals) | FAIL — not planned | Role-play; needs API, evals, privacy ADR |
 
 ## Decisions

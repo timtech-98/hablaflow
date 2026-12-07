@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allItems } from "@/data/content";
+import { allItems, stageItems } from "@/data/content";
 import type { ReviewItem, ReviewSchedule } from "@/lib/types";
 import {
   getTypedProductionPool,
@@ -58,20 +58,31 @@ describe("Typed Production eligibility", () => {
     ]);
   });
 
-  it("returns exactly 58 suitable items for the fully introduced corpus", () => {
+  it("returns exactly 58 suitable items for the fully introduced stage corpus", () => {
     const schedules = Object.fromEntries(
-      allItems.map((item) => [
+      stageItems.map((item) => [
         item.id,
         makeSchedule(item.id, NOW),
       ]),
     );
 
-    const pool = getTypedProductionPool(allItems, schedules);
+    const pool = getTypedProductionPool(stageItems, schedules);
 
-    expect(allItems).toHaveLength(60);
+    expect(stageItems).toHaveLength(60);
     expect(pool).toHaveLength(58);
     expect(pool.map((item) => item.id)).not.toContain("voc-001-06");
     expect(pool.map((item) => item.id)).not.toContain("es-038");
+  });
+
+  it("includes scheduled unit review items and never unscheduled ones", () => {
+    const unitItem = allItems[stageItems.length];
+    const unscheduled = getTypedProductionPool(allItems, {});
+    expect(unscheduled).toHaveLength(0);
+
+    const pool = getTypedProductionPool(allItems, {
+      [unitItem.id]: makeSchedule(unitItem.id, NOW),
+    });
+    expect(pool.map((item) => item.id)).toEqual([unitItem.id]);
   });
 
   it("does not mutate item or schedule inputs", () => {

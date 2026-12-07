@@ -10,6 +10,7 @@ import { shoppingItems } from "./shopping";
 import { hotelItems } from "./hotel";
 import { transportItems } from "./transport";
 import { socialItems } from "./social";
+import { unitReviewItems } from "@/data/units";
 
 /**
  * All review items, in deterministic order.
@@ -41,7 +42,8 @@ const existingItems: ReviewItem[] = [
   ...navigationItems,
 ].sort((a, b) => ORIGINAL_SEED_ORDER.indexOf(a.id) - ORIGINAL_SEED_ORDER.indexOf(b.id));
 
-export const allItems: ReviewItem[] = [
+/** The 60 curriculum-stage items (VOC-006). */
+export const stageItems: ReviewItem[] = [
   ...existingItems,
   ...timeItems,
   ...personalItems,
@@ -52,3 +54,10 @@ export const allItems: ReviewItem[] = [
   ...transportItems,
   ...socialItems,
 ];
+
+/**
+ * Every schedulable item: stage items first, then learning-unit review items
+ * (ADR-007 §1). Unit items are not in curriculum stages, so the stage-based
+ * introduction never offers them; they enter the schedule on unit completion.
+ */
+export const allItems: ReviewItem[] = [...stageItems, ...unitReviewItems];
