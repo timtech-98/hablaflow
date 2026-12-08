@@ -76,7 +76,8 @@ test.describe("UNIT-001-T2: unit flow steps 1-3", () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
-    const buttons = page.getByRole("button");
+    // Scoped to the app so the Next.js dev-tools button never enters the measurement.
+    const buttons = page.locator("main").getByRole("button");
     const count = await buttons.count();
     for (let i = 0; i < count; i++) {
       const box = await buttons.nth(i).boundingBox();
@@ -177,7 +178,7 @@ test.describe("UNIT-001-T3: unit flow steps 4-6", () => {
     // Not due today: the first unit review item is not in /review
     const firstReview = unitItems(unit).find((item) => item.id === unit.reviewItemIds[0])!;
     await page.goto("/review");
-    await expect(page.getByText(/\d+ von \d+/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Alles frisch." })).toBeVisible();
     await expect(page.getByText(firstReview.promptDe, { exact: true })).toHaveCount(0);
 
     // Two days later it is due

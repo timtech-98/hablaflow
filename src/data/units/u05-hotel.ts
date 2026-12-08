@@ -4,18 +4,19 @@ import { unitItem } from "./helpers";
 export const unit05: LearningUnit = {
   id: "u05",
   titleDe: "Im Hotel",
+  titleEs: "En el hotel",
   scenarioDe:
-    "Alex Weber checkt nachmittags in einem Hotel in Málaga ein. Der Rezeptionist siezt den Gast.",
+    "Alex Weber checkt nachmittags in einem Kolonialhotel in Granada (Nicaragua) ein. Der Rezeptionist siezt den Gast.",
   goalDe:
     "Nach dieser Einheit kannst du einchecken, nach Uhrzeiten fragen und um Erlaubnis bitten.",
   cefrLevel: "A1",
   partnerRoleDe: "Rezeptionist",
   dialogue: [
-    { speaker: "partner", es: "Buenas tardes, ¿en qué puedo ayudarle?", de: "Guten Tag, wie kann ich Ihnen helfen?" },
+    { speaker: "partner", es: "Buenas tardes, ¿en qué le puedo ayudar?", de: "Guten Tag, wie kann ich Ihnen helfen?" },
     { speaker: "learner", es: "Hola, buenas tardes. Tengo una reserva para tres noches.", de: "Hallo, guten Tag. Ich habe eine Reservierung für drei Nächte." },
     { speaker: "partner", es: "¿A nombre de quién?", de: "Auf welchen Namen?" },
     { speaker: "learner", es: "A nombre de Alex Weber.", de: "Auf den Namen Alex Weber." },
-    { speaker: "partner", es: "Sí, aquí está. Es la habitación doscientos doce, en la segunda planta.", de: "Ja, hier ist sie. Es ist Zimmer 212, im zweiten Stock." },
+    { speaker: "partner", es: "Sí, aquí está. Es la habitación doscientos doce, en el segundo piso.", de: "Ja, hier ist sie. Es ist Zimmer 212, im zweiten Stock." },
     { speaker: "learner", es: "¿A qué hora es el desayuno?", de: "Um wie viel Uhr ist das Frühstück?" },
     { speaker: "partner", es: "De siete a diez, en el restaurante.", de: "Von sieben bis zehn, im Restaurant." },
     { speaker: "learner", es: "Perfecto. ¿Puedo dejar la maleta aquí el último día?", de: "Perfekt. Kann ich den Koffer am letzten Tag hier lassen?" },
@@ -42,7 +43,7 @@ export const unit05: LearningUnit = {
       frame: "Tengo ___.",
       meaningDe: "So sagst du, was du hast – eine Reservierung, eine Frage, ein Problem.",
       noteDe:
-        "„Tener“ (haben) ist unregelmäßig: tengo (ich), tienes (du), tiene (er/sie/Sie). Damit sagst du auch: tengo una pregunta, tengo un problema.",
+        "„Tener“ (haben) ist unregelmäßig: tengo (ich), tienes (du), tiene (er/sie/Sie). Damit sagst du auch: tengo una pregunta, tengo un problema. Statt „reserva“ hörst du in Mexiko und Mittelamerika oft „reservación“ – beides ist richtig.",
       dialogueExamples: ["Tengo una reserva para tres noches"],
       drills: [
         unitItem("u05-p1-d1", "Sag, dass du eine Reservierung für eine Nacht hast.", "Tengo una reserva para una noche.", [
@@ -84,20 +85,22 @@ export const unit05: LearningUnit = {
       drills: [
         unitItem("u05-p3-d1", "Frag, um wie viel Uhr das Abendessen ist.", "¿A qué hora es la cena?", []),
         unitItem("u05-p3-d2", "Frag, um wie viel Uhr der Ausflug ist.", "¿A qué hora es la excursión?", []),
-        unitItem("u05-p3-d3", "Frag, um wie viel Uhr der Pool schließt.", "¿A qué hora cierra la piscina?", [], "„Cerrar“ (schließen): Das e wird zu ie – cierra."),
+        unitItem("u05-p3-d3", "Frag, um wie viel Uhr der Pool schließt.", "¿A qué hora cierra la piscina?", [], "„Cerrar“ (schließen): Das e wird zu ie – cierra. „Piscina“ versteht man überall; in Mexiko sagt man „alberca“, in Argentinien „pileta“."),
       ],
     },
   ],
   rolePlay: {
-    introDe: "Du kommst abends in einem Hotel in Sevilla an und heißt Weber. Der Rezeptionist siezt dich.",
+    introDe: "Du kommst abends in einem kleinen Hotel in Puerto Viejo an der Karibikküste Costa Ricas an und heißt Weber. Der Rezeptionist siezt dich.",
     turns: [
       {
-        partnerEs: "Buenas noches, ¿en qué puedo ayudarle?",
+        partnerEs: "Buenas noches, ¿en qué le puedo ayudar?",
         partnerDe: "Guten Abend, wie kann ich Ihnen helfen?",
         learner: unitItem("u05-r1", "Sag, dass du eine Reservierung auf den Namen Weber hast.", "Tengo una reserva a nombre de Weber.", [
           "Hola, tengo una reserva a nombre de Weber.",
           "Buenas noches, tengo una reserva a nombre de Weber.",
           "Buenas noches. Tengo una reserva a nombre de Weber.",
+          "Tengo una reservación a nombre de Weber.",
+          "Buenas noches, tengo una reservación a nombre de Weber.",
         ]),
       },
       {
@@ -120,13 +123,13 @@ export const unit05: LearningUnit = {
         ]),
       },
       {
-        partnerEs: "Sí, la contraseña está en la tarjeta. ¿Algo más?",
+        partnerEs: "Sí, la clave está en la tarjeta. ¿Algo más?",
         partnerDe: "Ja, das Passwort steht auf der Karte. Sonst noch etwas?",
         learner: unitItem("u05-r4", "Frag, ob du deinen Koffer morgen hier lassen kannst.", "¿Puedo dejar la maleta aquí mañana?", [
           "¿Puedo dejar mi maleta aquí mañana?",
           "Mañana, ¿puedo dejar la maleta aquí?",
           "¿Puedo dejar la maleta aquí mañana, por favor?",
-        ]),
+        ], "„La clave“ = das Passwort – in Lateinamerika üblich, in Spanien eher „la contraseña“."),
       },
     ],
   },

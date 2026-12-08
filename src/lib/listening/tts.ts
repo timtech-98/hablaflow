@@ -1,11 +1,12 @@
 /**
  * TTS utility for Spanish audio playback via the Web Speech API.
  *
- * Voice selection policy (binding per VOC-007 Decision G):
- * 1. Prefer es-ES voice
- * 2. Fall back to any es-* voice
- * 3. Among matches, prefer network voices (localService === false)
- * 4. Returns null when no Spanish voice is available
+ * Voice selection policy (VAR-002 / ADR-010, replaces ADR-009):
+ * 1. Prefer a Spain voice (es-ES) — the app's model variety
+ * 2. Then Latin American voices: es-419, es-MX, es-US
+ * 3. Then any other es-* voice
+ * 4. Within each group prefer network voices (localService === false)
+ * 5. Returns null when no Spanish voice is available
  *
  * TTS failure behavior:
  * - speakSpanish rejects (never silently fails) on playback error
@@ -17,44 +18,39 @@ export interface TtsAvailability {
   hasSpanishVoice: boolean;
 }
 
-/**
- * Select the best available Spanish voice.
- *
- * Priority:
- * 1. es-ES network voice
- * 2. es-ES local voice
- * 3. other es-* network voice
- * 4. other es-* local voice
- * 5. null if none found
- */
+/** Language tags in order of preference; "es-*" = any other Spanish voice. */
+const VOICE_PREFERENCE = ["es-ES", "es-419", "es-MX", "es-US", "es-*"] as const;
+
+/** Normalise "es_MX" (Android) to "es-MX". */
+function langOf(voice: SpeechSynthesisVoice): string {
+  return voice.lang.replace("_", "-");
+}
+
+function groupOf(voice: SpeechSynthesisVoice): number {
+  const lang = langOf(voice);
+  if (!lang.toLowerCase().startsWith("es")) return -1;
+  const exact = VOICE_PREFERENCE.indexOf(lang as (typeof VOICE_PREFERENCE)[number]);
+  return exact >= 0 ? exact : VOICE_PREFERENCE.indexOf("es-*");
+}
+
+/** Select the best available Spanish voice (see policy above). */
 export function getSpanishVoice(): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !window.speechSynthesis) {
     return null;
   }
 
-  const voices = window.speechSynthesis.getVoices();
-  if (voices.length === 0) {
-    return null;
-  }
+  const ranked = window.speechSynthesis
+    .getVoices()
+    .map((voice, index) => ({ voice, index, group: groupOf(voice) }))
+    .filter((entry) => entry.group >= 0)
+    .sort(
+      (a, b) =>
+        a.group - b.group ||
+        Number(a.voice.localService) - Number(b.voice.localService) ||
+        a.index - b.index,
+    );
 
-  const esES = voices.filter((v) => v.lang === "es-ES");
-  const esOther = voices.filter(
-    (v) => v.lang !== "es-ES" && v.lang.startsWith("es"),
-  );
-
-  // Prefer network voices (localService === false) within each group
-  const esESNetwork = esES.filter((v) => !v.localService);
-  const esESLocal = esES.filter((v) => v.localService);
-  const esOtherNetwork = esOther.filter((v) => !v.localService);
-  const esOtherLocal = esOther.filter((v) => v.localService);
-
-  return (
-    esESNetwork[0] ??
-    esESLocal[0] ??
-    esOtherNetwork[0] ??
-    esOtherLocal[0] ??
-    null
-  );
+  return ranked[0]?.voice ?? null;
 }
 
 /**
@@ -96,7 +92,7 @@ export function speakSpanish(text: string): Promise<void> {
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "es-ES";
+    utterance.lang = langOf(voice);
     utterance.rate = 0.9;
     utterance.pitch = 1.0;
     utterance.voice = voice;
@@ -107,5 +103,29 @@ export function speakSpanish(text: string): Promise<void> {
     };
 
     window.speechSynthesis.speak(utterance);
+  });
+}
+
+/**
+ * Resolve whether a Spanish voice is available, waiting up to `timeoutMs`
+ * for the browser's asynchronous voice list (Chrome fills it late).
+ */
+export function waitForSpanishVoice(timeoutMs = 1000): Promise<boolean> {
+  if (typeof window === "undefined" || !window.speechSynthesis) {
+    return Promise.resolve(false);
+  }
+  if (getSpanishVoice() !== null) return Promise.resolve(true);
+  const synth = window.speechSynthesis;
+  return new Promise<boolean>((resolve) => {
+    const finish = () => {
+      synth.removeEventListener("voiceschanged", onChange);
+      clearTimeout(timer);
+      resolve(getSpanishVoice() !== null);
+    };
+    const onChange = () => {
+      if (getSpanishVoice() !== null) finish();
+    };
+    const timer = setTimeout(finish, timeoutMs);
+    synth.addEventListener("voiceschanged", onChange);
   });
 }

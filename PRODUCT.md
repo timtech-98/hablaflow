@@ -10,7 +10,7 @@ web
 
 ## Users
 
-German-speaking adult learners of Spanish, starting at A1. They use the app in short sessions, on phone and desktop, to retrieve and produce Spanish rather than to recognize it.
+German-speaking adult learners of Spanish, starting at A1. The primary scene (confirmed by the user 2026-12-07) is a laptop at a desk in longer, focused sessions; phone use must keep working. They retrieve and produce Spanish rather than recognize it.
 
 ## Product Purpose
 
@@ -18,7 +18,7 @@ HablaFlow (working name; must stay easy to rename) is an adaptive Spanish learni
 
 ## Positioning
 
-Active production and honest, deterministic feedback instead of recognition drills, multiple choice, streaks, or gamified engagement.
+Active production and honest, deterministic feedback instead of recognition drills. The app should motivate through visible progress, beautiful transitions and real success moments (user decision 2026-12-07). No game system (XP, streaks, levels) for now; a game layer may be considered later as a separate product decision.
 
 ## Operating Context
 
@@ -29,11 +29,11 @@ Single learner, local-only state in the browser (localStorage). No accounts, bac
 - 60 source-controlled A1 items with durable IDs; productive schedule shared by Review and Typed Production.
 - Typed Production grades only against stored accepted forms and never claims to judge arbitrary valid Spanish; it never uses fuzzy matching or AI.
 - Not optimized for streaks, XP, or time-in-app. Dark mode, custom keyboards, and broad rebranding are out of current scope.
-- Undecided: Spanish variety (Spain vs. Latin America), AI conversation provider.
+- Spanish variety: European Spanish as the model; Latin American forms always accepted and explained („In Lateinamerika sagt man …“); scenes across Spain and Latin America with emphasis on Costa Rica, Panamá, the Caribbean and Nicaragua (human decision 2026-12-08, ADR-010). Undecided: AI conversation provider.
 
 ## Brand Commitments
 
-Working name HablaFlow. Existing visual language, internally called "Mediterranean Modern": stone neutrals, white rounded cards, amber primary action, calm and unhurried tone. Preserve it; do not replace it.
+Working name HablaFlow. Visual world „Cartel de la Movida“ (chosen by the user 2026-12-07, replaces the former "Mediterranean Modern"): every learning unit is a scene with its own full-strength poster color; learning content sits on calm white paper sheets; ink-black type and controls; condensed poster display type. See UI-003 and DESIGN.md.
 
 ## Evidence on Hand
 

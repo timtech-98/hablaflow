@@ -1,32 +1,47 @@
 import type { LearningUnit } from "@/lib/units/types";
 import { unitItem } from "./helpers";
 
+/**
+ * „De primero, quería la ensalada.“ and its accepted forms: every course
+ * label × with/without „quería“ (Spain, model) or „quisiera“ (Latin America) ×
+ * with/without „por favor“.
+ */
+function courseVariants(labels: string[], dish: string): string[] {
+  return labels.flatMap((label) =>
+    ["quisiera ", "quería ", ""].flatMap((want) => [
+      `${label}, ${want}${dish}.`,
+      `${label}, ${want}${dish}, por favor.`,
+    ]),
+  );
+}
+
 export const unit04: LearningUnit = {
   id: "u04",
   titleDe: "Im Restaurant",
+  titleEs: "En el restaurante",
   scenarioDe:
-    "Mittags in einem Restaurant in Madrid: Eine Kellnerin nimmt die Bestellung für das Tagesmenü auf. Beide siezen sich.",
+    "Mittags in einem Restaurant in Ciudad de Panamá: Eine Kellnerin nimmt die Bestellung auf. Beide siezen sich.",
   goalDe:
     "Nach dieser Einheit kannst du ein Menü in Gängen bestellen, sagen, was dir schmeckt und was nicht, und um Dinge bitten.",
   cefrLevel: "A1",
   partnerRoleDe: "Kellnerin",
   dialogue: [
-    { speaker: "partner", es: "Buenas tardes. ¿Qué va a tomar de primero?", de: "Guten Tag. Was nehmen Sie als ersten Gang?" },
+    { speaker: "partner", es: "Buenas tardes. ¿Qué va a pedir de entrada?", de: "Guten Tag. Was nehmen Sie als Vorspeise?" },
     { speaker: "learner", es: "De primero, quería la sopa de verduras.", de: "Als ersten Gang hätte ich gern die Gemüsesuppe." },
-    { speaker: "partner", es: "Muy bien. ¿Y de segundo?", de: "Sehr gut. Und als zweiten Gang?" },
+    { speaker: "partner", es: "Muy bien. ¿Y de plato principal?", de: "Sehr gut. Und als Hauptgericht?" },
     { speaker: "learner", es: "¿Qué me recomienda?", de: "Was empfehlen Sie mir?" },
-    { speaker: "partner", es: "El pescado está muy bueno hoy.", de: "Der Fisch ist heute sehr gut." },
-    { speaker: "learner", es: "Vale, pues el pescado. Pero no me gustan mucho las patatas fritas. ¿Puede ser con ensalada?", de: "Okay, dann den Fisch. Aber ich mag Pommes nicht so gern. Geht das mit Salat?" },
-    { speaker: "partner", es: "Sí, claro. ¿Y para beber?", de: "Ja, natürlich. Und zu trinken?" },
+    { speaker: "partner", es: "La corvina está muy buena hoy.", de: "Die Corvina (ein Meeresfisch) ist heute sehr gut." },
+    { speaker: "learner", es: "Vale, pues la corvina. Pero no me gustan mucho las patatas fritas. ¿Puede ser con ensalada?", de: "Okay, dann die Corvina. Aber ich mag Pommes nicht so gern. Geht das mit Salat?" },
+    { speaker: "partner", es: "Sí, claro. ¿Y para tomar?", de: "Ja, natürlich. Und zu trinken?" },
     { speaker: "learner", es: "Agua sin gas, por favor.", de: "Stilles Wasser, bitte." },
-    { speaker: "partner", es: "Perfecto. Enseguida se lo traigo.", de: "Perfekt. Ich bringe es Ihnen sofort." },
+    { speaker: "partner", es: "Perfecto. Ya se lo traigo.", de: "Perfekt. Ich bringe es Ihnen sofort." },
   ],
   comprehension: [
     {
       questionDe: "Was nimmt der Gast als zweiten Gang?",
-      optionsDe: ["Fisch", "Hähnchen", "Paella"],
+      optionsDe: ["Fisch", "Hähnchen", "Reis mit Huhn"],
       correctIndex: 0,
-      explanationDe: "„Vale, pues el pescado“ = Okay, dann den Fisch.",
+      explanationDe: "„Vale, pues la corvina“ = Okay, dann die Corvina – ein Fisch, der in Panamá sehr beliebt ist. In Lateinamerika würde man eher „Bueno, entonces…“ sagen.",
     },
     {
       questionDe: "Was möchte der Gast statt Pommes?",
@@ -41,24 +56,18 @@ export const unit04: LearningUnit = {
       frame: "De primero / de segundo, quería ___.",
       meaningDe: "So bestellst du ein Menü Gang für Gang.",
       noteDe:
-        "Beim „menú del día“ wählst du einen ersten Gang (de primero), einen zweiten (de segundo) und den Nachtisch (de postre). „Quería“ ist eine höfliche Form von „ich möchte“.",
-      dialogueExamples: ["De primero, quería la sopa de verduras", "¿Y de segundo?"],
+        "In Spanien bestellt man Gang für Gang: de primero, de segundo, de postre – beim „menú del día“ ganz typisch. „Quería“ = ich hätte gern. In Lateinamerika heißt die Vorspeise „entrada“, das Hauptgericht „plato principal“ (in Mittelamerika und Mexiko „plato fuerte“), und man sagt eher „quisiera“ – so fragt hier auch die Kellnerin. Alles zählt als richtig.",
+      dialogueExamples: ["De primero, quería la sopa de verduras", "¿Y de plato principal?"],
       drills: [
         unitItem("u04-p1-d1", "Bestell als ersten Gang den Salat.", "De primero, quería la ensalada.", [
-          "De primero, la ensalada.",
-          "De primero, la ensalada, por favor.",
-          "De primero, quería la ensalada, por favor.",
-        ]),
+          ...courseVariants(["De primero", "De entrada"], "la ensalada"),
+        ], "In Lateinamerika: „De entrada, quisiera la ensalada.“"),
         unitItem("u04-p1-d2", "Bestell als zweiten Gang das Hähnchen.", "De segundo, quería el pollo.", [
-          "De segundo, el pollo.",
-          "De segundo, el pollo, por favor.",
-          "De segundo, quería el pollo, por favor.",
-        ]),
+          ...courseVariants(["De segundo", "De plato principal", "De plato fuerte"], "el pollo"),
+        ], "In Lateinamerika sagt man „de plato principal“, in Mittelamerika und Mexiko auch „de plato fuerte“."),
         unitItem("u04-p1-d3", "Bestell als Nachtisch das Eis.", "De postre, quería el helado.", [
-          "De postre, el helado.",
-          "De postre, el helado, por favor.",
-          "De postre, un helado, por favor.",
-          "De postre, quería un helado.",
+          ...courseVariants(["De postre"], "el helado"),
+          ...courseVariants(["De postre"], "un helado"),
         ]),
       ],
     },
@@ -67,7 +76,7 @@ export const unit04: LearningUnit = {
       frame: "Me gusta ___. / Me gustan ___.",
       meaningDe: "So sagst du, was dir schmeckt oder gefällt – und was nicht.",
       noteDe:
-        "„Gustar“ funktioniert wie „gefallen“: Das Ding ist das Subjekt. Ein Ding → me gusta el pescado. Mehrere → me gustan las patatas. Verneint: no me gusta(n).",
+        "„Gustar“ funktioniert wie „gefallen“: Das Ding ist das Subjekt. Ein Ding → me gusta el pescado. Mehrere → me gustan las patatas (in Lateinamerika: papas). Verneint: no me gusta(n).",
       dialogueExamples: ["no me gustan mucho las patatas fritas"],
       drills: [
         unitItem("u04-p2-d1", "Sag, dass dir Fisch schmeckt.", "Me gusta el pescado.", [
@@ -99,6 +108,8 @@ export const unit04: LearningUnit = {
         unitItem("u04-p3-d3", "Bestell ein stilles Wasser.", "Agua sin gas, por favor.", [
           "Un agua sin gas, por favor.",
           "¿Me trae un agua sin gas, por favor?",
+          "Quisiera agua sin gas, por favor.",
+          "Quisiera un agua sin gas.",
           "Quería agua sin gas, por favor.",
           "Quería un agua sin gas.",
         ]),
@@ -107,33 +118,37 @@ export const unit04: LearningUnit = {
   ],
   rolePlay: {
     introDe:
-      "Du bist mittags in einem Restaurant in Madrid und bestellst das Tagesmenü. Die Kellnerin siezt dich, du siezt sie.",
+      "Du bist mittags in einem kleinen Restaurant in Cartagena (an der Karibikküste Kolumbiens). Die Kellnerin siezt dich, du siezt sie.",
     turns: [
       {
-        partnerEs: "Hola, buenas. ¿Qué va a tomar de primero?",
-        partnerDe: "Hallo, guten Tag. Was nehmen Sie als ersten Gang?",
+        partnerEs: "Hola, buenas. ¿Qué va a pedir de entrada?",
+        partnerDe: "Hallo, guten Tag. Was nehmen Sie als Vorspeise?",
         learner: unitItem("u04-r1", "Bestell als ersten Gang die Gemüsesuppe.", "De primero, quería la sopa de verduras.", [
-          "De primero, la sopa de verduras.",
-          "De primero, la sopa de verduras, por favor.",
+          ...courseVariants(["De primero", "De entrada"], "la sopa de verduras"),
           "La sopa de verduras, por favor.",
+          "Quisiera la sopa de verduras.",
           "Quería la sopa de verduras.",
         ]),
       },
       {
-        partnerEs: "¿Y de segundo?",
-        partnerDe: "Und als zweiten Gang?",
+        partnerEs: "¿Y de plato principal?",
+        partnerDe: "Und als Hauptgericht?",
         learner: unitItem("u04-r2", "Nimm das Hähnchen und frag, ob es mit Salat geht.", "El pollo. ¿Puede ser con ensalada?", [
           "El pollo, por favor. ¿Puede ser con ensalada?",
-          "De segundo, el pollo. ¿Puede ser con ensalada?",
+          ...courseVariants(["De segundo", "De plato principal", "De plato fuerte"], "el pollo").map(
+            (order) => `${order} ¿Puede ser con ensalada?`,
+          ),
+          "Quisiera el pollo. ¿Puede ser con ensalada?",
           "Quería el pollo. ¿Puede ser con ensalada?",
-          "De segundo, quería el pollo. ¿Puede ser con ensalada?",
         ]),
       },
       {
-        partnerEs: "Sí, claro. ¿Y para beber?",
+        partnerEs: "Sí, claro. ¿Y para tomar?",
         partnerDe: "Ja, natürlich. Und zu trinken?",
         learner: unitItem("u04-r3", "Bestell ein stilles Wasser.", "Agua sin gas, por favor.", [
           "Un agua sin gas, por favor.",
+          "Quisiera agua sin gas, por favor.",
+          "Quisiera un agua sin gas.",
           "Quería agua sin gas, por favor.",
           "Quería un agua sin gas.",
         ]),
@@ -146,7 +161,9 @@ export const unit04: LearningUnit = {
           "Me gusta mucho el pollo.",
           "Sí, el pollo está muy bueno.",
           "Sí, está muy bueno.",
-        ]),
+          "Sí, el pollo está muy rico.",
+          "Sí, está muy rico.",
+        ], "„Rico“ = lecker – in Lateinamerika sehr gebräuchlich: ¡Está muy rico!"),
       },
       {
         partnerEs: "¿Va a querer postre?",

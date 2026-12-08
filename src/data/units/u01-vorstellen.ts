@@ -4,8 +4,9 @@ import { unitItem } from "./helpers";
 export const unit01: LearningUnit = {
   id: "u01",
   titleDe: "Sich vorstellen",
+  titleEs: "Presentarse",
   scenarioDe:
-    "Jonas ist zum ersten Mal bei einem Sprachaustausch in Madrid und lernt Lucía kennen.",
+    "Jonas ist zum ersten Mal bei einem Sprachaustausch in San José (Costa Rica) und lernt Lucía kennen.",
   goalDe:
     "Nach dieser Einheit kannst du sagen, wie du heißt, woher du kommst, wo du wohnst und welche Sprachen du sprichst – und dasselbe andere fragen.",
   cefrLevel: "A1",
@@ -15,24 +16,24 @@ export const unit01: LearningUnit = {
     { speaker: "learner", es: "Sí, es mi primera vez. Me llamo Jonas. ¿Y tú?", de: "Ja, zum ersten Mal. Ich heiße Jonas. Und du?" },
     { speaker: "partner", es: "Yo me llamo Lucía. Encantada. ¿De dónde eres?", de: "Ich heiße Lucía. Freut mich. Woher kommst du?" },
     { speaker: "learner", es: "Soy de Alemania, de Hamburgo.", de: "Ich komme aus Deutschland, aus Hamburg." },
-    { speaker: "partner", es: "¡Qué bien! ¿Y vives aquí en Madrid?", de: "Wie schön! Und wohnst du hier in Madrid?" },
+    { speaker: "partner", es: "¡Qué bien! ¿Y vives aquí en San José?", de: "Wie schön! Und wohnst du hier in San José?" },
     { speaker: "learner", es: "Sí, vivo aquí desde enero.", de: "Ja, ich wohne seit Januar hier." },
     { speaker: "partner", es: "¿Y por qué aprendes español?", de: "Und warum lernst du Spanisch?" },
     { speaker: "learner", es: "Porque quiero hablar con la gente aquí.", de: "Weil ich mit den Leuten hier sprechen will." },
-    { speaker: "partner", es: "¡Pues hablas muy bien!", de: "Du sprichst aber sehr gut!" },
+    { speaker: "partner", es: "¡Pero hablas muy bien!", de: "Du sprichst aber sehr gut!" },
     { speaker: "learner", es: "Gracias, pero hablo solo un poco.", de: "Danke, aber ich spreche nur ein bisschen." },
   ],
   comprehension: [
     {
       questionDe: "Woher kommt Jonas?",
-      optionsDe: ["Aus Hamburg", "Aus Madrid", "Aus München"],
+      optionsDe: ["Aus Hamburg", "Aus San José", "Aus München"],
       correctIndex: 0,
       explanationDe: "„Soy de Alemania, de Hamburgo“ = Ich komme aus Deutschland, aus Hamburg.",
     },
     {
       questionDe: "Warum lernt Jonas Spanisch?",
       optionsDe: [
-        "Weil er mit den Leuten in Madrid sprechen will",
+        "Weil er mit den Leuten in San José sprechen will",
         "Weil er für die Arbeit einen Kurs machen muss",
         "Weil Lucía es ihm empfohlen hat",
       ],
@@ -46,7 +47,7 @@ export const unit01: LearningUnit = {
       frame: "Me llamo ___.",
       meaningDe: "So sagst du, wie du heißt – und fragst andere nach ihrem Namen.",
       noteDe:
-        "„Llamarse“ heißt wörtlich „sich nennen“: me llamo = ich nenne mich. Die Frage dazu lautet ¿Cómo te llamas? (du) oder ¿Cómo se llama? (Sie).",
+        "„Llamarse“ heißt wörtlich „sich nennen“: me llamo = ich nenne mich. Die Frage dazu lautet ¿Cómo te llamas? (du) oder ¿Cómo se llama? (Sie). In Costa Rica siezen sich viele Leute auch unter Freunden mit „usted“ – das ist dort freundlich, nicht distanziert.",
       dialogueExamples: ["Me llamo Jonas", "Yo me llamo Lucía"],
       drills: [
         unitItem("u01-p1-d1", "Stell dich als Anna vor: Sag, dass du Anna heißt.", "Me llamo Anna.", [
@@ -69,7 +70,7 @@ export const unit01: LearningUnit = {
       frame: "Soy de ___. / Vivo en ___.",
       meaningDe: "So sagst du, woher du kommst und wo du wohnst.",
       noteDe:
-        "Herkunft drückst du mit „ser de“ aus: soy de Alemania. Den Wohnort mit „vivir en“: vivo en Madrid. Bei fast allen Verben endet die ich-Form auf -o: vivo, hablo, trabajo.",
+        "Herkunft drückst du mit „ser de“ aus: soy de Alemania. Den Wohnort mit „vivir en“: vivo en Panamá. Bei fast allen Verben endet die ich-Form auf -o: vivo, hablo, trabajo.",
       dialogueExamples: ["Soy de Alemania, de Hamburgo", "vivo aquí desde enero"],
       drills: [
         unitItem("u01-p2-d1", "Sag, dass du aus Österreich kommst.", "Soy de Austria.", ["Yo soy de Austria."]),
@@ -79,7 +80,7 @@ export const unit01: LearningUnit = {
           "¿Y tú de dónde eres?",
           "¿Tú de dónde eres?",
           "¿Y de dónde eres?",
-        ], "„Eres“ ist die du-Form von „ser“. Fragewörter wie „dónde“ tragen immer einen Akzent."),
+        ], "„Eres“ ist die du-Form von „ser“. Fragewörter wie „dónde“ tragen immer einen Akzent. In Costa Rica, Nicaragua oder Argentinien hörst du oft „vos“: ¿De dónde sos? – „tú“ versteht aber jeder."),
         unitItem("u01-p2-d4", "Frag jemanden (du), wo er oder sie wohnt.", "¿Dónde vives?", [
           "¿Y tú dónde vives?",
           "¿Tú dónde vives?",
@@ -111,7 +112,7 @@ export const unit01: LearningUnit = {
   ],
   rolePlay: {
     introDe:
-      "Du bist bei einem Sprachaustausch in Sevilla. Du spielst Alex aus München und wohnst seit März in Sevilla. Pablo spricht dich an.",
+      "Du bist bei einem Sprachaustausch in Ciudad de Panamá. Du spielst Alex aus München und wohnst seit März in Panamá. Pablo spricht dich an.",
     turns: [
       {
         partnerEs: "¡Hola! Soy Pablo. ¿Cómo te llamas?",
@@ -138,23 +139,23 @@ export const unit01: LearningUnit = {
         ], "München heißt auf Spanisch „Múnich“."),
       },
       {
-        partnerEs: "¿Y vives aquí en Sevilla?",
-        partnerDe: "Und wohnst du hier in Sevilla?",
+        partnerEs: "¿Y vives aquí en Panamá?",
+        partnerDe: "Und wohnst du hier in Panamá?",
         learner: unitItem("u01-r3", "Sag ja, du wohnst seit März hier.", "Sí, vivo aquí desde marzo.", [
-          "Sí, vivo en Sevilla desde marzo.",
+          "Sí, vivo en Panamá desde marzo.",
           "Vivo aquí desde marzo.",
           "Sí, desde marzo.",
         ], "„Desde“ = seit. Monatsnamen schreibt man klein: marzo."),
       },
       {
-        partnerEs: "¡Qué bien! Hablas muy bien español.",
-        partnerDe: "Wie schön! Du sprichst sehr gut Spanisch.",
+        partnerEs: "¡Qué chévere! Hablas muy bien español.",
+        partnerDe: "Wie cool! Du sprichst sehr gut Spanisch.",
         learner: unitItem("u01-r4", "Bedank dich und sag, dass du nur ein bisschen sprichst.", "Gracias, pero hablo solo un poco.", [
           "Gracias, hablo solo un poco.",
           "Gracias, pero solo hablo un poco.",
           "Gracias, solo hablo un poco.",
           "Muchas gracias, pero hablo solo un poco.",
-        ]),
+        ], "„¡Qué chévere!“ = Wie cool! – so sagt man in Panamá, Venezuela, Kolumbien und der Karibik."),
       },
     ],
   },

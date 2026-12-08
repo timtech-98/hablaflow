@@ -1,0 +1,660 @@
+{
+ "voc-001-01": [
+  "No entiendo. ¿Puede repetir, por favor?",
+  "No he entendido. ¿Puede repetir?",
+  "No entiendo. ¿Puedes repetir, por favor?"
+ ],
+ "voc-001-02": [
+  "¿Me trae la cuenta, por favor?",
+  "La cuenta, por favor."
+ ],
+ "voc-001-03": [
+  "Un café con leche, por favor.",
+  "¿Me da un café con leche, por favor?",
+  "¿Me regala un café con leche, por favor?",
+  "¿Me pone un café con leche, por favor?"
+ ],
+ "voc-001-04": [
+  "¿Cuánto cuesta?",
+  "¿Cuánto vale?"
+ ],
+ "voc-001-05": [
+  "Disculpe, ¿dónde está el baño?",
+  "Perdone, ¿dónde está el baño?",
+  "¿Dónde están los baños?",
+  "¿Dónde está el baño, por favor?"
+ ],
+ "voc-001-06": [
+  "Hola, mucho gusto. Me llamo...",
+  "Hola, me llamo... Encantado."
+ ],
+ "voc-001-07": [
+  "Me gustaría un vaso de agua, por favor.",
+  "Un agua, por favor.",
+  "Quisiera un vaso de agua, por favor."
+ ],
+ "voc-001-08": [
+  "¿Puede hablar más despacio, por favor?",
+  "Más despacio, por favor.",
+  "¿Puedes hablar más despacio, por favor?"
+ ],
+ "voc-001-09": [
+  "Disculpe, ¿dónde está la estación de tren?",
+  "Disculpe, ¿dónde está la estación?",
+  "Perdone, ¿dónde está la estación de tren?"
+ ],
+ "voc-001-10": [
+  "¿Me puede ayudar, por favor?",
+  "Necesito ayuda, por favor.",
+  "¿Me puedes ayudar, por favor?"
+ ],
+ "es-011": [
+  "¿Qué hora es?",
+  "¿Tiene hora?"
+ ],
+ "es-012": [
+  "¿A qué hora abre?",
+  "¿A qué hora abren?"
+ ],
+ "es-013": [
+  "Tengo una cita mañana a las diez.",
+  "Mañana tengo una cita a las diez."
+ ],
+ "es-014": [
+  "Soy de Alemania.",
+  "Vengo de Alemania."
+ ],
+ "es-015": [
+  "Hablo un poco de español.",
+  "Sé un poco de español."
+ ],
+ "es-016": [
+  "¿Cómo se llama?",
+  "¿Cómo te llamas?",
+  "¿Cuál es su nombre?"
+ ],
+ "es-050": [
+  "Tengo treinta años.",
+  "Tengo 30 años."
+ ],
+ "es-051": [
+  "Soy ingeniero.",
+  "Soy ingeniera.",
+  "Trabajo como ingeniero.",
+  "Trabajo como ingeniera."
+ ],
+ "es-052": [
+  "Me gusta mucho la ciudad.",
+  "La ciudad me gusta mucho.",
+  "Me encanta la ciudad."
+ ],
+ "es-053": [
+  "No me gusta el café.",
+  "El café no me gusta.",
+  "No me gusta mucho el café."
+ ],
+ "es-054": [
+  "¿Dónde vives?",
+  "¿Dónde vive usted?",
+  "¿Dónde vive?"
+ ],
+ "es-055": [
+  "¿A qué te dedicas?",
+  "¿A qué se dedica?",
+  "¿En qué trabajas?",
+  "¿En qué trabaja?"
+ ],
+ "es-017": [
+  "Muchas gracias.",
+  "Gracias.",
+  "Muchísimas gracias."
+ ],
+ "es-018": [
+  "¡Hasta luego!",
+  "¡Adiós!",
+  "¡Hasta pronto!",
+  "¡Nos vemos!"
+ ],
+ "es-019": [
+  "¿Cómo está?",
+  "¿Cómo estás?",
+  "¿Qué tal?"
+ ],
+ "es-020": [
+  "Bien, gracias. ¿Y usted?",
+  "Muy bien, gracias. ¿Y tú?",
+  "Bien, ¿y tú?"
+ ],
+ "es-021": [
+  "De nada.",
+  "No hay de qué."
+ ],
+ "es-022": [
+  "¡Perdón!",
+  "¡Perdone!",
+  "Disculpe.",
+  "Lo siento."
+ ],
+ "es-023": [
+  "¿Habla inglés?",
+  "¿Habla usted inglés?",
+  "¿Hablas inglés?"
+ ],
+ "es-024": [
+  "Una cerveza, por favor.",
+  "¿Me da una cerveza?",
+  "¿Me da una cerveza, por favor?",
+  "¿Me pone una cerveza?",
+  "Ponme una cerveza, por favor."
+ ],
+ "es-025": [
+  "El menú, por favor.",
+  "¿Me trae el menú, por favor?",
+  "¿Tiene el menú?",
+  "La carta, por favor.",
+  "¿Me trae la carta, por favor?",
+  "¿Tiene la carta?"
+ ],
+ "es-026": [
+  "¿Qué me recomienda?",
+  "¿Qué recomienda?",
+  "¿Qué nos recomienda?"
+ ],
+ "es-027": [
+  "El menú del día, por favor.",
+  "Quiero el menú del día.",
+  "Quisiera el menú del día.",
+  "Me pone el menú del día."
+ ],
+ "es-028": [
+  "Soy vegetariano.",
+  "Soy vegetariana."
+ ],
+ "es-029": [
+  "¿Tiene nueces?",
+  "¿Lleva nueces?",
+  "¿Contiene nueces?",
+  "¿Lleva frutos secos?",
+  "¿Tiene frutos secos?",
+  "¿Contiene frutos secos?"
+ ],
+ "es-030": [
+  "¡Está muy rico!",
+  "¡Está muy bueno!",
+  "¡Está delicioso!",
+  "¡Qué rico!"
+ ],
+ "es-031": [
+  "Solo estoy mirando, gracias.",
+  "Solo miro, gracias.",
+  "Estoy mirando, gracias."
+ ],
+ "es-032": [
+  "¿Lo tiene en otra talla?",
+  "¿Tiene una talla más grande?",
+  "¿Tiene una talla más pequeña?"
+ ],
+ "es-033": [
+  "Me llevo esto.",
+  "Me lo llevo.",
+  "Quiero comprar esto."
+ ],
+ "es-034": [
+  "¿Cuánto es en total?",
+  "¿Cuánto es?",
+  "¿Cuánto le debo?"
+ ],
+ "es-035": [
+  "¿Puedo pagar con tarjeta?",
+  "¿Aceptan tarjeta?",
+  "¿Se puede pagar con tarjeta?"
+ ],
+ "es-036": [
+  "¿Tiene algo más barato?",
+  "¿Hay algo más barato?"
+ ],
+ "es-037": [
+  "¿Dónde puedo pagar?",
+  "¿Dónde está la caja?",
+  "¿Dónde se paga?"
+ ],
+ "es-038": [
+  "Tengo una reserva a nombre de...",
+  "He reservado una habitación.",
+  "Tengo una reservación a nombre de..."
+ ],
+ "es-039": [
+  "¿Cuál es la contraseña del wifi?",
+  "¿Me puede dar la contraseña del wifi?",
+  "¿Cuál es la clave del wifi?",
+  "¿Me puede dar la clave del wifi?"
+ ],
+ "es-040": [
+  "La ducha no funciona.",
+  "No funciona la ducha.",
+  "La ducha de mi habitación no funciona."
+ ],
+ "es-041": [
+  "¿Me puede traer más toallas, por favor?",
+  "Necesito más toallas, por favor.",
+  "¿Podría traerme más toallas?"
+ ],
+ "es-042": [
+  "¿A qué hora es el check-out?",
+  "¿A qué hora tengo que dejar la habitación?",
+  "¿Hasta qué hora puedo quedarme?"
+ ],
+ "es-043": [
+  "¿El desayuno está incluido?",
+  "¿Incluye desayuno?",
+  "¿Viene con desayuno?"
+ ],
+ "es-044": [
+  "Un boleto a Cusco, por favor.",
+  "Quiero un boleto a Cusco.",
+  "Un boleto para Cusco, por favor.",
+  "Un pasaje a Cusco, por favor.",
+  "Un pasaje para Cusco, por favor.",
+  "Un billete a Cusco, por favor.",
+  "Quiero un billete a Cusco."
+ ],
+ "es-045": [
+  "¿De qué andén sale el tren?",
+  "¿De qué vía sale?",
+  "¿Cuál es el andén?"
+ ],
+ "es-046": [
+  "Al aeropuerto, por favor.",
+  "¿Me puede llevar al aeropuerto?",
+  "Lléveme al aeropuerto, por favor."
+ ],
+ "es-047": [
+  "¿Cuánto tiempo tarda?",
+  "¿Cuánto tarda?",
+  "¿Cuánto se demora?",
+  "¿Cuánto tiempo se demora?",
+  "¿Cuánto se tarda?"
+ ],
+ "es-048": [
+  "¿Dónde está el metro?",
+  "¿Dónde está la estación de metro?",
+  "¿Hay una estación de metro cerca?"
+ ],
+ "es-049": [
+  "¿Cómo llego al centro?",
+  "¿Cómo puedo llegar al centro?",
+  "¿Cómo se llega al centro?"
+ ],
+ "es-056": [
+  "¿Vamos a cenar?",
+  "¿Quieres ir a cenar?",
+  "¿Cenamos juntos?"
+ ],
+ "es-057": [
+  "¡Sí, buena idea!",
+  "¡Claro!",
+  "¡Dale!",
+  "¡Vale!",
+  "¡Perfecto!",
+  "¡Sí, qué buena idea!"
+ ],
+ "es-058": [
+  "¿Nos vemos a las ocho?",
+  "¿Quedamos a las ocho?",
+  "A las ocho, ¿te parece bien?"
+ ],
+ "es-059": [
+  "Lo siento, no puedo.",
+  "No puedo, lo siento.",
+  "Me encantaría, pero no puedo."
+ ],
+ "es-060": [
+  "¿Dónde nos vemos?",
+  "¿Dónde quedamos?",
+  "¿En qué lugar nos vemos?",
+  "¿En qué lugar quedamos?"
+ ],
+ "u01-r2": [
+  "Soy de Alemania, de Múnich.",
+  "Soy de Alemania.",
+  "Soy de Múnich.",
+  "Soy de Múnich, en Alemania.",
+  "Yo soy de Alemania, de Múnich.",
+  "Soy alemán, de Múnich.",
+  "Soy alemana, de Múnich."
+ ],
+ "u01-r3": [
+  "Sí, vivo aquí desde marzo.",
+  "Sí, vivo en Panamá desde marzo.",
+  "Vivo aquí desde marzo.",
+  "Sí, desde marzo."
+ ],
+ "u01-r4": [
+  "Gracias, pero hablo solo un poco.",
+  "Gracias, hablo solo un poco.",
+  "Gracias, pero solo hablo un poco.",
+  "Gracias, solo hablo un poco.",
+  "Muchas gracias, pero hablo solo un poco."
+ ],
+ "u01-p2-d2": [
+  "Vivo en Berlín.",
+  "Yo vivo en Berlín."
+ ],
+ "u01-p2-d3": [
+  "¿De dónde eres?",
+  "¿Y tú de dónde eres?",
+  "¿Tú de dónde eres?",
+  "¿Y de dónde eres?"
+ ],
+ "u01-p3-d1": [
+  "Hablo alemán e inglés.",
+  "Yo hablo alemán e inglés.",
+  "Hablo inglés y alemán.",
+  "Yo hablo inglés y alemán."
+ ],
+ "u02-r1": [
+  "¿Me da un té, por favor?",
+  "Un té, por favor.",
+  "Un té.",
+  "¿Me da un té?",
+  "¿Me regala un té, por favor?",
+  "¿Me regala un té?",
+  "¿Me pone un té, por favor?",
+  "¿Me pone un té?",
+  "¿Me pones un té, por favor?",
+  "¿Me pones un té?",
+  "Quisiera un té, por favor.",
+  "Quisiera un té.",
+  "Quería un té, por favor.",
+  "Quería un té.",
+  "Buenas, ¿me da un té, por favor?",
+  "Hola, ¿me da un té, por favor?",
+  "Hola, ¿me pones un té, por favor?"
+ ],
+ "u02-r2": [
+  "Sin leche, por favor.",
+  "Sin leche.",
+  "Sin leche, gracias."
+ ],
+ "u02-r3": [
+  "Sí, quisiera también una empanada.",
+  "Sí, también una empanada, por favor.",
+  "Sí, una empanada, por favor.",
+  "Quisiera también una empanada.",
+  "Sí, quisiera una empanada, por favor.",
+  "Sí, ¿me da también una empanada?",
+  "Sí, ¿me da una empanada, por favor?",
+  "Sí, quería también una empanada.",
+  "Quería también una empanada."
+ ],
+ "u02-r4": [
+  "Gracias. ¿Cuánto es?",
+  "Gracias, ¿cuánto es?",
+  "Muchas gracias. ¿Cuánto es?",
+  "Gracias. ¿Cuánto le debo?",
+  "Gracias, ¿cuánto le debo?",
+  "Gracias. ¿Cuánto te debo?"
+ ],
+ "u02-p1-d2": [
+  "¿Me da un jugo de naranja, por favor?",
+  "Un jugo de naranja, por favor.",
+  "Un jugo de naranja.",
+  "¿Me da un jugo de naranja?",
+  "¿Me regala un jugo de naranja, por favor?",
+  "¿Me regala un jugo de naranja?",
+  "¿Me pone un jugo de naranja, por favor?",
+  "¿Me pone un jugo de naranja?",
+  "¿Me pones un jugo de naranja, por favor?",
+  "¿Me pones un jugo de naranja?",
+  "Quisiera un jugo de naranja, por favor.",
+  "Quisiera un jugo de naranja.",
+  "Quería un jugo de naranja, por favor.",
+  "Quería un jugo de naranja.",
+  "Un zumo de naranja, por favor.",
+  "Un zumo de naranja.",
+  "¿Me da un zumo de naranja, por favor?",
+  "¿Me da un zumo de naranja?",
+  "¿Me regala un zumo de naranja, por favor?",
+  "¿Me regala un zumo de naranja?",
+  "¿Me pone un zumo de naranja, por favor?",
+  "¿Me pone un zumo de naranja?",
+  "¿Me pones un zumo de naranja, por favor?",
+  "¿Me pones un zumo de naranja?",
+  "Quisiera un zumo de naranja, por favor.",
+  "Quisiera un zumo de naranja.",
+  "Quería un zumo de naranja, por favor.",
+  "Quería un zumo de naranja."
+ ],
+ "u02-p2-d1": [
+  "Una botella de agua, por favor.",
+  "Una botella de agua.",
+  "¿Me da una botella de agua, por favor?",
+  "¿Me da una botella de agua?",
+  "¿Me regala una botella de agua, por favor?",
+  "¿Me regala una botella de agua?",
+  "¿Me pone una botella de agua, por favor?",
+  "¿Me pone una botella de agua?",
+  "¿Me pones una botella de agua, por favor?",
+  "¿Me pones una botella de agua?",
+  "Quisiera una botella de agua, por favor.",
+  "Quisiera una botella de agua.",
+  "Quería una botella de agua, por favor.",
+  "Quería una botella de agua."
+ ],
+ "u03-r1": [
+  "¿Hay una farmacia por aquí?",
+  "¿Hay una farmacia por aquí cerca?",
+  "Disculpe, ¿hay una farmacia por aquí?",
+  "Disculpe, ¿hay una farmacia por aquí cerca?",
+  "Disculpa, ¿hay una farmacia por aquí?",
+  "Disculpa, ¿hay una farmacia por aquí cerca?",
+  "Perdone, ¿hay una farmacia por aquí?",
+  "Perdone, ¿hay una farmacia por aquí cerca?",
+  "Perdona, ¿hay una farmacia por aquí?",
+  "Perdona, ¿hay una farmacia por aquí cerca?",
+  "Hola, ¿hay una farmacia por aquí?",
+  "Hola, ¿hay una farmacia por aquí cerca?",
+  "Sí, ¿hay una farmacia por aquí?",
+  "¿Hay una farmacia cerca?",
+  "Sí, ¿hay una farmacia cerca?"
+ ],
+ "u03-r2": [
+  "¿Dónde está el parque central?",
+  "¿Y dónde está el parque central?"
+ ],
+ "u03-r3": [
+  "¿Está lejos?",
+  "¿Y está lejos?",
+  "¿Está muy lejos?"
+ ],
+ "u03-r4": [
+  "Muchas gracias. ¡Hasta luego!",
+  "Muchas gracias, ¡hasta luego!",
+  "Gracias. ¡Hasta luego!",
+  "Gracias, ¡hasta luego!",
+  "Muchas gracias. Adiós.",
+  "Gracias, adiós.",
+  "Muchas gracias. ¡Chao!",
+  "Gracias, chao."
+ ],
+ "u03-p1-d1": [
+  "¿Hay un cajero por aquí?",
+  "¿Hay un cajero por aquí cerca?",
+  "Disculpe, ¿hay un cajero por aquí?",
+  "Disculpe, ¿hay un cajero por aquí cerca?",
+  "Disculpa, ¿hay un cajero por aquí?",
+  "Disculpa, ¿hay un cajero por aquí cerca?",
+  "Perdone, ¿hay un cajero por aquí?",
+  "Perdone, ¿hay un cajero por aquí cerca?",
+  "Perdona, ¿hay un cajero por aquí?",
+  "Perdona, ¿hay un cajero por aquí cerca?",
+  "Hola, ¿hay un cajero por aquí?",
+  "Hola, ¿hay un cajero por aquí cerca?",
+  "¿Hay un cajero automático por aquí?",
+  "¿Hay un cajero cerca?"
+ ],
+ "u03-p2-d1": [
+  "¿Dónde está el Parque Colón?",
+  "Disculpe, ¿dónde está el Parque Colón?",
+  "Disculpa, ¿dónde está el Parque Colón?",
+  "Perdone, ¿dónde está el Parque Colón?",
+  "Perdona, ¿dónde está el Parque Colón?",
+  "Hola, ¿dónde está el Parque Colón?"
+ ],
+ "u03-p3-d2": [
+  "Está a la izquierda."
+ ],
+ "u04-r1": [
+  "De entrada, quisiera la sopa de verduras.",
+  "De entrada, quisiera la sopa de verduras, por favor.",
+  "De entrada, quería la sopa de verduras.",
+  "De entrada, quería la sopa de verduras, por favor.",
+  "De entrada, la sopa de verduras.",
+  "De entrada, la sopa de verduras, por favor.",
+  "De primero, quisiera la sopa de verduras.",
+  "De primero, quisiera la sopa de verduras, por favor.",
+  "De primero, quería la sopa de verduras.",
+  "De primero, quería la sopa de verduras, por favor.",
+  "De primero, la sopa de verduras.",
+  "De primero, la sopa de verduras, por favor.",
+  "La sopa de verduras, por favor.",
+  "Quisiera la sopa de verduras.",
+  "Quería la sopa de verduras."
+ ],
+ "u04-r2": [
+  "El pollo. ¿Puede ser con ensalada?",
+  "El pollo, por favor. ¿Puede ser con ensalada?",
+  "De plato principal, quisiera el pollo. ¿Puede ser con ensalada?",
+  "De plato principal, quisiera el pollo, por favor. ¿Puede ser con ensalada?",
+  "De plato principal, quería el pollo. ¿Puede ser con ensalada?",
+  "De plato principal, quería el pollo, por favor. ¿Puede ser con ensalada?",
+  "De plato principal, el pollo. ¿Puede ser con ensalada?",
+  "De plato principal, el pollo, por favor. ¿Puede ser con ensalada?",
+  "De plato fuerte, quisiera el pollo. ¿Puede ser con ensalada?",
+  "De plato fuerte, quisiera el pollo, por favor. ¿Puede ser con ensalada?",
+  "De plato fuerte, quería el pollo. ¿Puede ser con ensalada?",
+  "De plato fuerte, quería el pollo, por favor. ¿Puede ser con ensalada?",
+  "De plato fuerte, el pollo. ¿Puede ser con ensalada?",
+  "De plato fuerte, el pollo, por favor. ¿Puede ser con ensalada?",
+  "De segundo, quisiera el pollo. ¿Puede ser con ensalada?",
+  "De segundo, quisiera el pollo, por favor. ¿Puede ser con ensalada?",
+  "De segundo, quería el pollo. ¿Puede ser con ensalada?",
+  "De segundo, quería el pollo, por favor. ¿Puede ser con ensalada?",
+  "De segundo, el pollo. ¿Puede ser con ensalada?",
+  "De segundo, el pollo, por favor. ¿Puede ser con ensalada?",
+  "Quisiera el pollo. ¿Puede ser con ensalada?",
+  "Quería el pollo. ¿Puede ser con ensalada?"
+ ],
+ "u04-r3": [
+  "Agua sin gas, por favor.",
+  "Un agua sin gas, por favor.",
+  "Quisiera agua sin gas, por favor.",
+  "Quisiera un agua sin gas.",
+  "Quería agua sin gas, por favor.",
+  "Quería un agua sin gas."
+ ],
+ "u04-r4": [
+  "Sí, me gusta mucho el pollo.",
+  "Sí, el pollo me gusta mucho.",
+  "Me gusta mucho el pollo.",
+  "Sí, el pollo está muy bueno.",
+  "Sí, está muy bueno.",
+  "Sí, el pollo está muy rico.",
+  "Sí, está muy rico."
+ ],
+ "u04-r5": [
+  "No, gracias. ¿Me trae la cuenta, por favor?",
+  "No, gracias. ¿Me trae la cuenta?",
+  "No, gracias. La cuenta, por favor.",
+  "No, gracias, la cuenta, por favor."
+ ],
+ "u04-p2-d3": [
+  "No me gustan los tomates.",
+  "No me gustan mucho los tomates.",
+  "No me gusta el tomate.",
+  "No me gusta mucho el tomate."
+ ],
+ "u04-p3-d2": [
+  "¿Me trae más pan, por favor?",
+  "¿Me trae más pan?",
+  "¿Nos trae más pan, por favor?"
+ ],
+ "u05-r1": [
+  "Tengo una reserva a nombre de Weber.",
+  "Hola, tengo una reserva a nombre de Weber.",
+  "Buenas noches, tengo una reserva a nombre de Weber.",
+  "Buenas noches. Tengo una reserva a nombre de Weber.",
+  "Tengo una reservación a nombre de Weber.",
+  "Buenas noches, tengo una reservación a nombre de Weber."
+ ],
+ "u05-r2": [
+  "¿A qué hora es el desayuno?",
+  "¿Y a qué hora es el desayuno?",
+  "Gracias. ¿A qué hora es el desayuno?"
+ ],
+ "u05-r3": [
+  "Tengo una pregunta. ¿Hay wifi en la habitación?",
+  "Tengo una pregunta: ¿hay wifi en la habitación?",
+  "Una pregunta: ¿hay wifi en la habitación?",
+  "¿Hay wifi en la habitación?",
+  "Tengo una pregunta. ¿Hay wi-fi en la habitación?",
+  "¿Hay wi-fi en la habitación?"
+ ],
+ "u05-r4": [
+  "¿Puedo dejar la maleta aquí mañana?",
+  "¿Puedo dejar mi maleta aquí mañana?",
+  "Mañana, ¿puedo dejar la maleta aquí?",
+  "¿Puedo dejar la maleta aquí mañana, por favor?"
+ ],
+ "u05-p1-d3": [
+  "Tengo un problema con la habitación.",
+  "Tengo un problema con mi habitación."
+ ],
+ "u05-p2-d3": [
+  "¿Puedo ver la habitación?",
+  "¿Puedo ver la habitación, por favor?"
+ ],
+ "u06-r1": [
+  "Busco unos tenis.",
+  "Busco tenis.",
+  "Hola, busco unos tenis.",
+  "Estoy buscando unos tenis.",
+  "Busco unas zapatillas.",
+  "Busco zapatillas.",
+  "Hola, busco unas zapatillas.",
+  "Estoy buscando unas zapatillas.",
+  "Busco unas zapatillas de deporte."
+ ],
+ "u06-r2": [
+  "¿Cuánto cuestan?",
+  "¿Cuánto cuestan estos?",
+  "¿Y cuánto cuestan?",
+  "¿Cuánto cuestan los tenis?",
+  "¿Cuánto cuestan estos tenis?",
+  "¿Cuánto cuestan las zapatillas?",
+  "¿Cuánto cuestan estas zapatillas?",
+  "¿Cuánto cuestan estas?"
+ ],
+ "u06-r3": [
+  "¿Me los puedo probar?",
+  "¿Puedo probármelos?",
+  "¿Me los puedo probar, por favor?",
+  "¿Puedo probarlos?",
+  "¿Me puedo probar los tenis?",
+  "¿Puedo probarme los tenis?"
+ ],
+ "u06-r4": [
+  "Me quedan bien. Me los llevo.",
+  "Me quedan bien, me los llevo.",
+  "Me quedan muy bien. Me los llevo.",
+  "Me quedan bien. Los compro."
+ ],
+ "u06-p1-d2": [
+  "¿Cuánto cuestan estos zapatos?",
+  "¿Cuánto cuestan esos zapatos?"
+ ],
+ "u06-p3-d2": [
+  "Me la llevo.",
+  "La compro."
+ ]
+}

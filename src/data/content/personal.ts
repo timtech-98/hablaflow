@@ -69,7 +69,7 @@ export const personalItems: ReviewItem[] = [
     promptDe: "Du möchtest jemanden fragen, wo er wohnt.",
     targetEs: "¿Dónde vives?",
     acceptedVariants: ["¿Dónde vive usted?", "¿Dónde vive?"],
-    explanation: "'Vivir' = wohnen/leben. '¿Dónde vives?' = informell. '¿Dónde vive (usted)?' = formell. Antwort: 'Vivo en Madrid / en España'. Ergänzt 'Soy de...' (Herkunft) um den aktuellen Wohnort.",
+    explanation: "'Vivir' = wohnen/leben. '¿Dónde vives?' = informell. '¿Dónde vive (usted)?' = formell. Antwort: 'Vivo en Madrid / en Costa Rica'. Ergänzt 'Soy de...' (Herkunft) um den aktuellen Wohnort.",
     cefrLevel: "A1",
     tags: ["personal", "question"],
   },

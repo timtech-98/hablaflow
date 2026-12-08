@@ -8,6 +8,8 @@ import { loadUnitProgress } from "@/lib/units/progress";
 import { loadReviewData } from "@/lib/review/persistence";
 import type { LearningUnit } from "@/lib/units/types";
 import { PRIMARY_BUTTON, StatusIcon } from "./ui";
+import Stamp from "@/components/poster/Stamp";
+import { sceneColors } from "@/components/poster/scene";
 
 interface FinishStepProps {
   unit: LearningUnit;
@@ -17,8 +19,7 @@ interface FinishStepProps {
 
 type SaveState = "saving" | "saved" | "failed";
 
-const SECONDARY_LINK =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-stone-300 bg-white px-6 py-3 text-sm font-medium text-stone-800 transition-colors hover:border-stone-400";
+const SECONDARY_LINK = "btn-secondary w-full";
 
 function reviewSentence(count: number): string {
   if (count === 0) return "Alle Sätze dieser Einheit sind schon in deiner Wiederholung.";
@@ -79,14 +80,32 @@ export default function FinishStep({ unit, firstTry }: FinishStepProps) {
 
   return (
     <div className="space-y-4">
-      <h2 data-step-heading tabIndex={-1} className="text-xl font-semibold text-stone-900">
-        Einheit geschafft
-      </h2>
+      <div
+        className={`relative -mx-5 -mt-5 flex min-h-48 items-end justify-between gap-4 overflow-hidden p-5 sm:-mx-10 sm:-mt-10 sm:p-10 ${sceneColors(position).bg} ${sceneColors(position).fg}`}
+      >
+        <div>
+          <h2
+            data-step-heading
+            tabIndex={-1}
+            className="font-display text-[clamp(2.75rem,7vw,4.5rem)] focus:outline-none"
+          >
+            Einheit geschafft
+          </h2>
+          <p lang="es" className="mt-3 text-lg font-bold">
+            ¡Escena completada!
+          </p>
+        </div>
+        {state === "saved" && (
+          <span className="shrink-0 self-center">
+            <Stamp size="lg" animate cut={sceneColors(position).hex} />
+          </span>
+        )}
+      </div>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm">
+      <section className="border-t-2 border-ink pt-5">
         <p className="text-base leading-relaxed text-stone-800">{unit.goalDe}</p>
         <dl className="mt-5 space-y-3">
-          <div className="rounded-xl bg-stone-50 p-4">
+          <div className="bg-ground p-4">
             <dt className="text-sm font-medium text-stone-600">
               Beim ersten Versuch richtig
             </dt>
@@ -104,8 +123,8 @@ export default function FinishStep({ unit, firstTry }: FinishStepProps) {
       </section>
 
       {state === "failed" && (
-        <div role="alert" className="rounded-2xl bg-amber-50 p-5">
-          <p className="flex items-start gap-2 text-base font-semibold text-amber-900">
+        <div role="alert" className="bg-amarillo/25 p-5">
+          <p className="flex items-start gap-2 text-base font-semibold text-ink">
             <StatusIcon kind="attention" />
             <span>Dein Fortschritt konnte nicht gespeichert werden.</span>
           </p>

@@ -3,10 +3,19 @@ import type { ReviewItem } from "@/lib/types";
 export const transportItems: ReviewItem[] = [
   {
     id: "es-044",
-    promptDe: "Du möchtest eine Fahrkarte nach Barcelona kaufen.",
-    targetEs: "Un billete a Barcelona, por favor.",
-    acceptedVariants: ["Quiero un billete a Barcelona.", "Un boleto a Barcelona, por favor."],
-    explanation: "'Billete' = Fahrkarte (Spanien). 'Boleto' (Lateinamerika). 'A' = nach.",
+    promptDe: "Du möchtest eine Fahrkarte nach Cusco kaufen.",
+    targetEs: "Un billete a Cusco, por favor.",
+    acceptedVariants: [
+      "Un boleto a Cusco, por favor.",
+      "Quiero un boleto a Cusco.",
+      "Un boleto para Cusco, por favor.",
+      "Un pasaje a Cusco, por favor.",
+      "Un pasaje para Cusco, por favor.",
+      "Un billete para Cusco, por favor.",
+      "Quiero un billete a Cusco.",
+    ],
+    explanation:
+      "'Billete' = Fahrkarte. In Lateinamerika – zum Beispiel in Peru – sagt man 'boleto', für Fernbus und Flug oft 'pasaje'. 'A'/'para' = nach.",
     cefrLevel: "A1",
     tags: ["transport", "request"],
   },
@@ -32,8 +41,9 @@ export const transportItems: ReviewItem[] = [
     id: "es-047",
     promptDe: "Du möchtest wissen, wie lange die Fahrt dauert.",
     targetEs: "¿Cuánto se tarda?",
-    acceptedVariants: ["¿Cuánto tiempo tarda?", "¿Cuánto tarda?"],
-    explanation: "'Tardar' = dauern. '¿Cuánto se tarda?' = Wie lange dauert es?",
+    acceptedVariants: ["¿Cuánto tarda?", "¿Cuánto tiempo tarda?", "¿Cuánto se demora?", "¿Cuánto tiempo se demora?"],
+    explanation:
+      "'Tardar' = dauern – überall verstanden. In vielen Ländern Lateinamerikas hörst du auch 'demorarse': ¿Cuánto se demora?",
     cefrLevel: "A1",
     tags: ["transport", "question", "time"],
   },

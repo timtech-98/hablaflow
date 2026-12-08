@@ -111,7 +111,7 @@ export default function SpeakControl({
         onClick={handleClick}
         aria-pressed={listening}
         disabled={disabled}
-        className={`${OUTLINE_BUTTON} ${listening ? "border-amber-600 bg-amber-50" : ""}`}
+        className={`${OUTLINE_BUTTON} ${listening ? "border-fucsia bg-fucsia text-white hover:bg-fucsia" : ""}`}
       >
         <MicIcon />
         Sprechen

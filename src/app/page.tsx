@@ -3,81 +3,116 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { allItems } from "@/data/content";
-import { stages } from "@/data/curriculum";
 import { loadReviewData } from "@/lib/review/persistence";
-import { buildReviewQueue } from "@/lib/review/queue";
-import { getEligibleItems } from "@/lib/review/progression";
 import {
-  getTypedProductionPool,
-  buildTypedProductionSession,
-} from "@/lib/typed-production/session";
+  countScheduled,
+  describeSources,
+  estimateMinutes,
+  getDueItems,
+  getNextDue,
+} from "@/lib/review/practice";
+import { formatNextDue } from "@/lib/review/next-due";
 import { units } from "@/data/units";
-import { loadUnitProgress, getNextUnit } from "@/lib/units/progress";
+import { loadUnitProgress, getNextUnit, isCompleted } from "@/lib/units/progress";
+import { sceneColors, sceneNumber } from "@/components/poster/scene";
+import PosterWall from "@/components/poster/PosterWall";
 
 interface TodayState {
-  total: number;
   dueCount: number;
-  newCount: number;
-  hasSchedules: boolean;
-  hasTypedDue: boolean;
-  nextUnit: { number: number; titleDe: string; id: string } | null;
+  sources: string[];
+  scheduledCount: number;
+  nextDueLabel: string | null;
+  nextUnitIndex: number | null;
+  completedIds: Set<string>;
 }
 
-const PRIMARY_LINK =
-  "inline-block rounded-xl bg-amber-600 px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-amber-500 active:bg-amber-700";
-const SECONDARY_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 bg-white px-8 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-100";
-const TEXT_LINK =
-  "inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors";
+/** Label for review items that come from the earlier phrase practice. */
+const EARLIER_SOURCE = "früheren Übungen";
 
-function UnitSection({
-  nextUnit,
+function joinGerman(parts: string[]): string {
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")} und ${parts[parts.length - 1]}`;
+}
+
+function NextScenePoster({
+  nextUnitIndex,
   primary,
 }: {
-  nextUnit: TodayState["nextUnit"];
+  nextUnitIndex: number | null;
   primary: boolean;
 }) {
+  if (nextUnitIndex === null) {
+    return (
+      <section
+        aria-labelledby="unit-heading"
+        className="animate-paste relative flex min-h-[22rem] flex-col justify-between overflow-hidden bg-ink p-6 text-white shadow-paste sm:p-10 lg:col-span-8 lg:min-h-[30rem]"
+      >
+        <h2 id="unit-heading" className="sr-only">
+          Lerneinheit
+        </h2>
+        <div className="mt-auto">
+          <p lang="es" className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-amarillo">
+            ¡Todo visto!
+          </p>
+          <p className="mt-4 text-xl font-bold">Alle Einheiten erledigt</p>
+        </div>
+        <div className="mt-8">
+          <Link href="/units" className="btn-secondary">
+            Übersicht →
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
+  const unit = units[nextUnitIndex];
+  const colors = sceneColors(nextUnitIndex);
+
   return (
     <section
       aria-labelledby="unit-heading"
-      className="mt-6 rounded-2xl bg-white p-6 shadow-sm"
+      className={`animate-paste relative flex min-h-[24rem] flex-col overflow-hidden p-6 shadow-paste sm:p-10 lg:col-span-8 lg:min-h-[32rem] ${colors.bg} ${colors.fg}`}
     >
-      <h2 id="unit-heading" className="text-sm font-medium text-stone-500">
+      <span
+        aria-hidden="true"
+        className="font-display pointer-events-none absolute -right-4 -bottom-10 text-[clamp(12rem,26vw,22rem)] opacity-10 select-none"
+      >
+        {sceneNumber(nextUnitIndex)}
+      </span>
+
+      <h2 id="unit-heading" className="sr-only">
         Lerneinheit
       </h2>
-      {nextUnit !== null ? (
-        <>
-          <p className="mt-2 text-lg font-semibold text-stone-900">
-            Einheit {nextUnit.number}: {nextUnit.titleDe}
-          </p>
-          <div className="mt-4">
-            <Link
-              href={`/units/${nextUnit.id}`}
-              className={primary ? PRIMARY_LINK : SECONDARY_BUTTON}
-            >
-              {primary ? "Einheit starten" : "Einheit starten →"}
-            </Link>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="mt-2 text-lg font-semibold text-stone-900">
-            Alle Einheiten erledigt
-          </p>
-          <div className="mt-4">
-            <Link href="/units" className={SECONDARY_BUTTON}>
-              Übersicht →
-            </Link>
-          </div>
-        </>
-      )}
-      {nextUnit !== null && (
-        <div className="mt-3">
-          <Link href="/units" className={TEXT_LINK}>
-            Alle Lerneinheiten →
-          </Link>
-        </div>
-      )}
+
+      <div className="relative mt-auto pt-4">
+        <p lang="es" className="font-display text-[clamp(2.25rem,10vw,8.5rem)] break-words hyphens-auto">
+          {unit.titleEs}
+        </p>
+        <p className="mt-5 text-xl font-bold sm:text-2xl">
+          Einheit {nextUnitIndex + 1}: {unit.titleDe}
+        </p>
+        <p className={`mt-2 max-w-xl text-base leading-relaxed ${colors.fgMuted}`}>{unit.goalDe}</p>
+        <p className="font-label mt-4 text-[0.78rem]">Hören · Schreiben · Sprechen · ca. 15 Min.</p>
+      </div>
+
+      <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Link
+          href={`/units/${unit.id}`}
+          data-variant={primary ? "primary" : "secondary"}
+          className={primary ? "btn-primary" : "btn-secondary"}
+        >
+          {primary ? "Einheit starten" : "Einheit starten →"}
+        </Link>
+        <Link
+          href="/units"
+          className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-2 underline-offset-4 hover:decoration-4"
+        >
+          Alle Lerneinheiten →
+        </Link>
+        <p className="font-label relative ml-auto text-[0.7rem]">
+          Szene {sceneNumber(nextUnitIndex)} von {units.length} · {unit.cefrLevel}
+        </p>
+      </div>
     </section>
   );
 }
@@ -88,166 +123,95 @@ export default function Home() {
   useEffect(() => {
     const data = loadReviewData();
     const now = Date.now();
-    const eligible = getEligibleItems(allItems, stages, data.schedules);
-    const queue = buildReviewQueue(eligible, data.schedules, now);
-    const typedSession = buildTypedProductionSession(
-      getTypedProductionPool(allItems, data.schedules),
-      data.schedules,
-      now,
-    );
+    const due = getDueItems(allItems, data.schedules, now);
+    const nextDue = getNextDue(allItems, data.schedules, now);
+    const progress = loadUnitProgress();
+    const next = getNextUnit(units, progress);
+    const unitTitles = new Map(units.map((unit) => [unit.id, unit.titleEs]));
 
-    const dueCount = queue.filter(
-      (item) => data.schedules[item.id] != null,
-    ).length;
-
-    const next = getNextUnit(units, loadUnitProgress());
-    const nextUnit =
-      next === null
-        ? null
-        : {
-            number: units.indexOf(next) + 1,
-            titleDe: next.titleDe,
-            id: next.id,
-          };
-
-    const hasSchedules = Object.keys(data.schedules).length > 0;
-
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
     setToday({
-      total: queue.length,
-      dueCount,
-      newCount: queue.length - dueCount,
-      hasSchedules,
-      hasTypedDue: typedSession.length > 0,
-      nextUnit,
+      dueCount: due.length,
+      sources: describeSources(due, unitTitles, EARLIER_SOURCE),
+      scheduledCount: countScheduled(allItems, data.schedules),
+      nextDueLabel: nextDue === null ? null : formatNextDue(nextDue, now),
+      nextUnitIndex: next === null ? null : units.indexOf(next),
+      completedIds: new Set(units.filter((u) => isCompleted(progress, u.id)).map((u) => u.id)),
     });
   }, []);
 
   // Loading — consistent background, no false content
   if (today === null) {
-    return <div className="min-h-screen bg-stone-50" />;
+    return <div className="min-h-[calc(100dvh-3.5rem)] bg-ground" />;
   }
 
-  // Nothing available
-  if (today.total === 0) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4">
-        <main className="w-full max-w-md text-center">
-          <h1 className="text-3xl font-semibold text-stone-900">HablaFlow</h1>
-          <p className="mt-2 text-stone-500">
-            Spanisch lernen durch aktive Produktion
-          </p>
-          <div className="mt-8 rounded-2xl bg-white p-8 shadow-sm">
-            <p className="text-lg font-semibold text-stone-900">
-              Für jetzt bist du fertig.
-            </p>
-          </div>
-          <UnitSection nextUnit={today.nextUnit} primary />
-          {today.hasSchedules && (
-            <div className="mt-4">
-              <Link
-                href="/listen"
-                className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
-              >
-                Hörübung →
-              </Link>
-            </div>
-          )}
-          {today.hasTypedDue && (
-            <div className="mt-2">
-              <Link
-                href="/write"
-                className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
-              >
-                Schreibübung →
-              </Link>
-            </div>
-          )}
-        </main>
-      </div>
-    );
-  }
-
-  // Learning available
-  const breakdownParts: string[] = [];
-  if (today.dueCount > 0) {
-    breakdownParts.push(
-      `${today.dueCount} ${today.dueCount === 1 ? "Wiederholung" : "Wiederholungen"}`,
-    );
-  }
-  if (today.newCount > 0) {
-    breakdownParts.push(`${today.newCount} neu`);
-  }
-
-  // Due reviews take precedence; with none due the next unit leads (UNIT-001).
-  // If every unit is done there is no unit to lead, so review stays primary.
-  const reviewIsPrimary = today.dueCount > 0 || today.nextUnit === null;
+  // Due reviews come first (they are short and time-bound); otherwise the
+  // next unit leads (FLOW-001).
+  const reviewIsPrimary = today.dueCount > 0;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4">
-      <main className="w-full max-w-md text-center">
-        <h1 className="text-3xl font-semibold text-stone-900">HablaFlow</h1>
-        <p className="mt-2 text-stone-500">
-          Spanisch lernen durch aktive Produktion
-        </p>
+    <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-16 sm:px-6 lg:pt-10">
+      <h1 className="sr-only">Heute</h1>
 
-        <div className="mt-8 rounded-2xl bg-white p-8 shadow-sm">
-          <p className="text-4xl font-semibold text-stone-900">
-            {today.total}
-          </p>
-          <p className="mt-1 text-stone-500">
-            {today.total === 1 ? "Ausdruck bereit" : "Ausdrücke bereit"}
-          </p>
-          {breakdownParts.length > 0 && (
-            <p className="mt-3 text-sm text-stone-500">
-              {breakdownParts.join(" · ")}
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <NextScenePoster nextUnitIndex={today.nextUnitIndex} primary={!reviewIsPrimary} />
+
+        <section
+          aria-labelledby="review-heading"
+          // On narrow screens the primary action must not sit below the poster.
+          className={`sheet flex flex-col p-6 sm:p-8 lg:col-span-4 ${reviewIsPrimary ? "order-first lg:order-none" : ""}`}
+        >
+          <h2 id="review-heading" className="font-label text-sm text-ink">
+            Wiederholen
+          </h2>
+
+          {today.dueCount > 0 ? (
+            <div className="mt-2">
+              <p className="font-display text-[7rem] text-ink">{today.dueCount}</p>
+              <p className="mt-1 text-lg font-bold text-ink">
+                {today.dueCount === 1 ? "Satz fällig" : "Sätze fällig"}
+              </p>
+              <p className="mt-1 text-sm text-stone-600">
+                aus {joinGerman(today.sources)} · ca. {estimateMinutes(Math.min(today.dueCount, 10))} Min.
+              </p>
+              <Link href="/review" data-variant="primary" className="btn-primary mt-6 w-full">
+                Jetzt wiederholen
+              </Link>
+            </div>
+          ) : today.scheduledCount > 0 ? (
+            <div className="mt-2">
+              <p className="font-display text-[2.6rem] text-ink">Alles frisch.</p>
+              <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                {today.nextDueLabel !== null
+                  ? `Die nächste Wiederholung ist ${today.nextDueLabel} fällig.`
+                  : "Gerade ist nichts fällig."}
+              </p>
+            </div>
+          ) : (
+            <div className="mt-2">
+              <p className="font-display text-[2.6rem] text-ink">Noch nichts zu wiederholen.</p>
+              <p className="mt-3 text-sm leading-relaxed text-pretty text-stone-600">
+                Nach jeder Einheit kommen ihre wichtigsten Sätze hierher zurück – nach einem Tag, dann nach zwei,
+                vier und mehr Tagen. Gemischt zum Hören, Schreiben und Sprechen.
+              </p>
+            </div>
+          )}
+
+          {today.scheduledCount > 0 && (
+            <p className="mt-auto border-t-2 border-ink pt-4 text-sm font-semibold text-ink">
+              {today.scheduledCount === 1
+                ? "1 Satz in deiner Wiederholung"
+                : `${today.scheduledCount} Sätze in deiner Wiederholung`}
             </p>
           )}
-        </div>
+        </section>
+      </div>
 
-        <div className="mt-8">
-          <Link
-            href="/review"
-            className={reviewIsPrimary ? PRIMARY_LINK : SECONDARY_BUTTON}
-          >
-            Heute lernen
-          </Link>
-        </div>
-
-        <UnitSection
-          nextUnit={today.nextUnit}
-          primary={!reviewIsPrimary}
-        />
-
-        <div className="mt-4">
-          <Link
-            href="/learn"
-            className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
-          >
-            Lernpfad ansehen →
-          </Link>
-        </div>
-
-        {today.hasSchedules && (
-          <div className="mt-2">
-            <Link
-              href="/listen"
-              className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
-            >
-              Hörübung →
-            </Link>
-          </div>
-        )}
-        {today.hasTypedDue && (
-          <div className="mt-2">
-            <Link
-              href="/write"
-              className="inline-flex items-center py-3 -my-3 text-sm text-stone-500 hover:text-stone-700 transition-colors"
-            >
-              Schreibübung →
-            </Link>
-          </div>
-        )}
-      </main>
-    </div>
+      <PosterWall
+        units={units}
+        completedIds={today.completedIds}
+        nextId={today.nextUnitIndex === null ? null : units[today.nextUnitIndex].id}
+      />
+    </main>
   );
 }

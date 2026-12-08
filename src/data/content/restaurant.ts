@@ -15,8 +15,13 @@ export const restaurantItems: ReviewItem[] = [
     id: "voc-001-03",
     promptDe: "Du möchtest in einem Café einen Kaffee mit Milch bestellen.",
     targetEs: "Un café con leche, por favor.",
-    acceptedVariants: ["¿Me pone un café con leche, por favor?"],
-    explanation: "'Con leche' = mit Milch. 'Poner' wird beim Bestellen verwendet.",
+    acceptedVariants: [
+      "¿Me da un café con leche, por favor?",
+      "¿Me regala un café con leche, por favor?",
+      "¿Me pone un café con leche, por favor?",
+    ],
+    explanation:
+      "'Con leche' = mit Milch. In Spanien bestellt man oft mit '¿Me pone…?', in Lateinamerika mit '¿Me da…?' (Costa Rica: '¿Me regala…?').",
     cefrLevel: "A1",
     tags: ["café", "ordering", "request"],
   },

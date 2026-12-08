@@ -45,10 +45,10 @@ const HEADING: Record<
   "correct" | "attention" | "reveal",
   { text: string; tone: string; icon: StatusKind }
 > = {
-  correct: { text: "Richtig.", tone: "bg-emerald-50 text-emerald-900", icon: "check" },
+  correct: { text: "Richtig.", tone: "bg-verde/10 text-verde", icon: "check" },
   attention: {
     text: "Inhaltlich richtig — achte auf die Schreibweise.",
-    tone: "bg-amber-50 text-amber-900",
+    tone: "bg-amarillo/25 text-ink",
     icon: "attention",
   },
   reveal: {
@@ -70,7 +70,7 @@ interface FinalFeedback {
 
 function AnswerBlock({ label, text }: { label: string; text: string }) {
   return (
-    <div className="rounded-xl bg-stone-50 p-4">
+    <div className="bg-ground p-4">
       <dt className="text-sm font-medium text-stone-600">{label}</dt>
       <dd
         lang="es"
@@ -173,13 +173,13 @@ export default function PromptExercise({
   const variants = item.acceptedVariants ?? [];
 
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
+    <div className="border-t-2 border-ink pt-5">
       {frameHint && (
         <p className="mb-3">
           <span className="sr-only">Muster: </span>
           <span
             lang="es"
-            className="inline-block rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-800"
+            className="inline-block border-2 border-ink px-3 py-1 text-sm font-semibold text-ink"
           >
             {frameHint}
           </span>
@@ -195,7 +195,7 @@ export default function PromptExercise({
             <p
               id={`retry-${item.id}`}
               role="status"
-              className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"
+              className="mb-4 bg-amarillo/25 px-4 py-3 text-sm font-medium text-ink"
             >
               {retryMessage}
             </p>
@@ -221,7 +221,7 @@ export default function PromptExercise({
             aria-describedby={
               retrying ? `retry-${item.id} prompt-${item.id}` : `prompt-${item.id}`
             }
-            className="mt-2 block min-h-12 w-full rounded-xl border-2 border-stone-300 bg-white px-4 py-2.5 text-base text-stone-900 focus:border-stone-500"
+            className="mt-2 block min-h-12 w-full border-2 border-stone-300 bg-white px-4 py-2.5 text-base text-stone-900 focus:border-stone-500"
           />
           <button type="submit" disabled={isBlank(value)} className={`mt-5 ${PRIMARY_BUTTON}`}>
             Antwort prüfen
@@ -240,7 +240,7 @@ export default function PromptExercise({
           <h3
             ref={headingRef}
             tabIndex={-1}
-            className={`flex items-start gap-2 rounded-xl px-4 py-3 text-base font-semibold ${heading.tone}`}
+            className={`flex items-start gap-2 px-4 py-3 text-base font-semibold ${heading.tone}`}
           >
             <StatusIcon kind={heading.icon} />
             <span>{heading.text}</span>
@@ -262,7 +262,7 @@ export default function PromptExercise({
           </dl>
 
           {feedback.issues.length > 0 && (
-            <ul className="mt-3 space-y-1 rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+            <ul className="mt-3 space-y-1 bg-amarillo/25 px-4 py-3 text-sm font-medium text-ink">
               {feedback.issues.map((issue) => (
                 <li key={issue}>{ISSUE_LABEL[issue]}</li>
               ))}
@@ -274,7 +274,7 @@ export default function PromptExercise({
           )}
 
           {feedback.kind === "reveal" && variants.length > 0 && (
-            <details className="mt-4 rounded-xl border border-stone-200 px-4">
+            <details className="mt-4 border border-stone-200 px-4">
               <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-stone-700">
                 Weitere akzeptierte Antworten
               </summary>

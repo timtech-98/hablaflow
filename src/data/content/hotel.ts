@@ -14,8 +14,13 @@ export const hotelItems: ReviewItem[] = [
     id: "es-039",
     promptDe: "Du möchtest nach dem WLAN-Passwort fragen.",
     targetEs: "¿Cuál es la contraseña del wifi?",
-    acceptedVariants: ["¿Me puede dar la contraseña del wifi?"],
-    explanation: "'Contraseña' = Passwort. 'Wifi' wird auf Spanisch gleich verwendet.",
+    acceptedVariants: [
+      "¿Me puede dar la contraseña del wifi?",
+      "¿Cuál es la clave del wifi?",
+      "¿Me puede dar la clave del wifi?",
+    ],
+    explanation:
+      "'Contraseña' = Passwort. In Lateinamerika hörst du oft auch 'la clave'. 'Wifi' wird auf Spanisch gleich verwendet.",
     cefrLevel: "A1",
     tags: ["hotel", "question"],
   },

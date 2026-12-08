@@ -105,16 +105,16 @@ export default function UnderstandStep({ unit, onNext }: UnderstandStepProps) {
 
   return (
     <div className="space-y-4">
-      <h2 data-step-heading tabIndex={-1} className="text-xl font-semibold text-stone-900">
+      <h2 data-step-heading tabIndex={-1} className="font-display text-[2.75rem] text-ink focus:outline-none">
         Verstehen
       </h2>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm">
+      <section className="border-t-2 border-ink pt-5">
         <p className="text-base leading-relaxed text-stone-800">{unit.scenarioDe}</p>
         <p className="mt-3 text-sm leading-relaxed text-stone-600">{unit.goalDe}</p>
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="dialog-heading">
+      <section className="border-t-2 border-ink pt-5" aria-labelledby="dialog-heading">
         <h3 id="dialog-heading" className="text-base font-semibold text-stone-900">
           Dialog
         </h3>
@@ -137,7 +137,7 @@ export default function UnderstandStep({ unit, onNext }: UnderstandStepProps) {
           </div>
         )}
         {ttsOk === false && (
-          <p className="mt-3 rounded-xl bg-stone-100 px-4 py-3 text-sm text-stone-800">
+          <p className="mt-3 bg-stone-100 px-4 py-3 text-sm text-stone-800">
             Audio ist in diesem Browser nicht verfügbar – lies den Dialog.
           </p>
         )}
@@ -148,10 +148,17 @@ export default function UnderstandStep({ unit, onNext }: UnderstandStepProps) {
         )}
 
         {transcriptVisible && (
-          <ol className="mt-4 space-y-4">
+          <ol className="mt-5 space-y-5">
             {unit.dialogue.map((line, index) => (
-              <li key={index}>
-                <p className="text-sm font-medium text-stone-600">
+              <li
+                key={index}
+                className={
+                  line.speaker === "partner"
+                    ? "mr-6 sm:mr-16"
+                    : "ml-6 bg-ground px-4 py-3 sm:ml-16"
+                }
+              >
+                <p className="font-label text-[0.7rem] text-ink">
                   {line.speaker === "partner" ? unit.partnerRoleDe : "Du"}
                 </p>
                 <p lang="es" className="mt-0.5 text-lg leading-relaxed text-stone-900">
@@ -193,7 +200,7 @@ export default function UnderstandStep({ unit, onNext }: UnderstandStepProps) {
         return (
           <section
             key={qi}
-            className="rounded-2xl bg-white p-6 shadow-sm"
+            className="border-t-2 border-ink pt-5"
             aria-labelledby={`question-${qi}-label`}
           >
             <h3 id={`question-${qi}-label`} className="text-base font-semibold text-stone-900">
@@ -209,9 +216,9 @@ export default function UnderstandStep({ unit, onNext }: UnderstandStepProps) {
                       disabled={answered}
                       aria-pressed={isChosen}
                       onClick={() => answer(qi, oi)}
-                      className={`min-h-12 w-full rounded-xl border-2 px-4 py-3 text-left text-sm font-medium text-stone-900 transition-colors ${
+                      className={`min-h-12 w-full border-2 px-4 py-3 text-left text-sm font-medium text-stone-900 transition-colors ${
                         isChosen
-                          ? "border-stone-700 bg-stone-50"
+                          ? "border-stone-700 bg-ground"
                           : "border-stone-300 bg-white hover:border-stone-400"
                       } disabled:cursor-not-allowed ${answered && !isChosen ? "opacity-60" : ""}`}
                     >
@@ -228,8 +235,8 @@ export default function UnderstandStep({ unit, onNext }: UnderstandStepProps) {
                 className="mt-4"
               >
                 <p
-                  className={`flex items-start gap-2 rounded-xl px-4 py-3 text-base font-semibold ${
-                    correct ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"
+                  className={`flex items-start gap-2 px-4 py-3 text-base font-semibold ${
+                    correct ? "bg-verde/10 text-verde" : "bg-amarillo/25 text-ink"
                   }`}
                 >
                   <StatusIcon kind={correct ? "check" : "attention"} />

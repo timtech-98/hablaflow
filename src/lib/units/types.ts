@@ -62,6 +62,8 @@ export interface LearningUnit {
   id: string;
   /** Short German title, e.g. "Sich vorstellen". */
   titleDe: string;
+  /** Spanish scene title, shown on the unit's poster (UI-003). */
+  titleEs: string;
   /** One-sentence German scene description. */
   scenarioDe: string;
   /** German can-do goal: "Nach dieser Einheit kannst du …". */

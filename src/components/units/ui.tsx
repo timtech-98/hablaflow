@@ -1,9 +1,9 @@
 export const PRIMARY_BUTTON =
-  "w-full min-h-12 rounded-xl bg-amber-600 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-amber-500 active:bg-amber-700 disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-600";
+  "btn-primary w-full min-h-12";
 export const OUTLINE_BUTTON =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-400 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 border-2 border-ink bg-paper px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-60";
 export const SMALL_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100";
+  "inline-flex min-h-11 items-center justify-center px-3 text-sm font-semibold text-ink underline decoration-2 underline-offset-4 transition-colors hover:decoration-4";
 
 export type StatusKind = "check" | "attention" | "info";
 

@@ -12,6 +12,8 @@ export function unitItem(
   explanation?: string,
 ): ReviewItem {
   const unitId = id.split("-")[0];
+  // Generated variant lists may repeat the target or each other.
+  acceptedVariants = [...new Set(acceptedVariants)].filter((variant) => variant !== targetEs);
   return {
     id,
     promptDe,

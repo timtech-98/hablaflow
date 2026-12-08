@@ -5,9 +5,14 @@ export const foodItems: ReviewItem[] = [
     id: "es-024",
     promptDe: "Du möchtest in einer Bar ein Bier bestellen.",
     targetEs: "Una cerveza, por favor.",
-    acceptedVariants: ["¿Me pone una cerveza?", "Ponme una cerveza, por favor."],
+    acceptedVariants: [
+      "¿Me da una cerveza?",
+      "¿Me da una cerveza, por favor?",
+      "¿Me pone una cerveza?",
+      "Ponme una cerveza, por favor.",
+    ],
     explanation:
-      "'Cerveza' = Bier. 'Poner' wird in Spanien oft beim Bestellen an der Theke verwendet.",
+      "'Cerveza' = Bier. In Spanien bestellt man an der Theke oft mit '¿Me pone…?', in Lateinamerika mit '¿Me da…?'. In Panamá und der Karibik sagt man zum Bier auch gern 'una fría' (eine Kalte).",
     cefrLevel: "A1",
     tags: ["restaurant", "ordering"],
   },
@@ -16,12 +21,14 @@ export const foodItems: ReviewItem[] = [
     promptDe: "Du möchtest den Kellner nach der Speisekarte fragen.",
     targetEs: "La carta, por favor.",
     acceptedVariants: [
+      "El menú, por favor.",
+      "¿Me trae el menú, por favor?",
+      "¿Tiene el menú?",
       "¿Me trae la carta, por favor?",
       "¿Tiene la carta?",
-      "El menú, por favor.",
     ],
     explanation:
-      "'La carta' = die Speisekarte (Spanien). 'El menú' wird auch verwendet, besonders in Lateinamerika.",
+      "'La carta' = die Speisekarte. In Lateinamerika sagt man 'el menú' – beides ist richtig.",
     cefrLevel: "A1",
     tags: ["restaurant", "request"],
   },
@@ -38,9 +45,13 @@ export const foodItems: ReviewItem[] = [
     id: "es-027",
     promptDe: "Du möchtest das Tagesgericht bestellen.",
     targetEs: "El menú del día, por favor.",
-    acceptedVariants: ["Quiero el menú del día.", "Me pone el menú del día."],
+    acceptedVariants: [
+      "Quiero el menú del día.",
+      "Quisiera el menú del día.",
+      "Me pone el menú del día.",
+    ],
     explanation:
-      "'Menú del día' = Tagesmenü — ein festes Angebot mit Vorspeise, Hauptgericht und Dessert, typisch in Spanien.",
+      "'Menú del día' = Tagesmenü mit Vorspeise, Hauptgericht und Getränk – in Spanien und vielen Ländern Lateinamerikas üblich. In Kolumbien heißt es auch 'el corrientazo', in Mittelamerika oft 'el almuerzo ejecutivo'.",
     cefrLevel: "A1",
     tags: ["restaurant", "ordering", "food"],
   },
@@ -59,9 +70,15 @@ export const foodItems: ReviewItem[] = [
     promptDe:
       "Du hast eine Allergie und möchtest fragen, ob ein Gericht Nüsse enthält.",
     targetEs: "¿Lleva frutos secos?",
-    acceptedVariants: ["¿Tiene frutos secos?", "¿Contiene frutos secos?"],
+    acceptedVariants: [
+      "¿Tiene nueces?",
+      "¿Lleva nueces?",
+      "¿Contiene nueces?",
+      "¿Tiene frutos secos?",
+      "¿Contiene frutos secos?",
+    ],
     explanation:
-      "'Frutos secos' = Nüsse/Schalenfrüchte — der übliche Allergen-Oberbegriff in Spanien. 'Llevar' = enthalten (bei Gerichten). Gleiches Muster für: '¿Lleva gluten?' / '¿Lleva lactosa?'.",
+      "'Frutos secos' = Nüsse (Oberbegriff). In Lateinamerika sagt man meist einfach 'nueces': ¿Tiene nueces? 'Llevar'/'tener' = enthalten (bei Gerichten). Gleiches Muster: '¿Tiene gluten?' / '¿Lleva lactosa?'.",
     cefrLevel: "A1",
     tags: ["restaurant", "question", "food"],
   },

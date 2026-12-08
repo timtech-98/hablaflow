@@ -35,7 +35,7 @@ export default function BuildStep({
   return (
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 data-step-heading tabIndex={-1} className="text-xl font-semibold text-stone-900">
+        <h2 data-step-heading tabIndex={-1} className="font-display text-[2.75rem] text-ink focus:outline-none">
           Bilden
         </h2>
         <p className="text-sm font-medium text-stone-600">

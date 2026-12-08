@@ -85,6 +85,18 @@ Statuses: `FAIL` | `PASS` | `BLOCKED`
 |---|---|---|---|---|---|---|
 | UI-001-T1 | Contrast, exit control, touch targets, ARIA | PASS | SONNET | VOC-006 | [UI-001-T1.md](UI-001-T1.md) | tsc OK, 119/119 vitest, 19/19 Playwright (+2 new), Impeccable 19/20 |
 
+## UI-002 — Schreibübung auffindbar (resolves VOC-008 D1)
+
+| ID | Task | Status | Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| UI-002-T1 | Always-visible Today link with due count; explanatory `/write` empty states with next due time | PASS (automated) | OPUS | VOC-008, UNIT-001 | [UI-002-T1.md](UI-002-T1.md) | tsc PASS, Vitest PASS (+7 tests), Playwright 50/50, Impeccable detector 1 false positive |
+
+## UI-003 — Redesign „Cartel de la Movida“
+
+| ID | Task | Status | Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| UI-003 | Full visual redesign: poster world, global navigation, Today poster + poster wall, units gallery, unit scene band, stamp moment, practice bands | PASS (automated + finish review) — awaiting user look-and-feel acceptance | OPUS | UI-002 | [UI-003.md](UI-003.md) | 397/397 Vitest, 50/50 Playwright, build OK, detector 0, finish review fixes applied, DESIGN.md |
+
 ## VOC-007 — Listening Foundation v1
 
 | ID | Task | Status | Model | Depends on | Detail | Evidence |
@@ -147,6 +159,12 @@ Human-gate follow-up: Shared content correction for `voc-001-10`; 53/53 focused 
 
 **Realignment accepted (2026-12-07):** learning unit becomes the central building block — see [ADR-006](../docs/decisions/ADR-006.md). Still open (RES-001 §7): Spanish variety (decide before PAT-001), AI API key (decide before SPK-002), process slimming.
 
+## FLOW-001 — Ein Lernweg
+
+| ID | Task | Status | Model | Depends on | Detail | Evidence |
+|---|---|---|---|---|---|---|
+| FLOW-001 | One path: Today/nav rebuilt, mixed review, retired routes redirect | PASS (automated) — awaiting human acceptance | OPUS | UI-003 | [FLOW-001.md](FLOW-001.md) | tsc PASS; Vitest 243/243; Playwright 14/14; lint 0 errors; build PASS; Impeccable detector 0; browser check 1280 + 375 px |
+
 ## Roadmap after realignment (ADR-006)
 
 Planned order only. Each slice needs its own spec and human acceptance before implementation.
@@ -155,13 +173,20 @@ Planned order only. Each slice needs its own spec and human acceptance before im
 |---|---|---|---|
 | 1 | VOC-008-T3/T4 — typed production UI | T3, T4 PASS (automated); Human Gate deferred to final roadmap acceptance | Answer evaluation for the unit's "build" step |
 | 2–5 | **UNIT-001 — Lerneinheiten v1** (merges PAT-001, INP-001, UNIT-001, SPK-001; see [spec](../specs/features/UNIT-001.md), [ADR-007](../docs/decisions/ADR-007.md)) | PASS (automated) — awaiting final human acceptance | 6 A1 units: dialogue input, patterns + grammar, drills, role-play, shadowing, speech input, review hand-off |
-| 6 | SPK-002 — AI conversation partner (with evals) | FAIL — not planned | Role-play; needs API, evals, privacy ADR |
+| 6 | **FLOW-001 — Ein Lernweg** ([spec](../specs/features/FLOW-001.md), [ADR-008](../docs/decisions/ADR-008.md)) | PASS (automated) — awaiting human acceptance | Units are the only path; one mixed review (Hören/Schreiben/Sprechen); nav Heute · Einheiten · Wiederholen |
+| 7 | VAR-001 — Latin American variety for all content + TTS/ASR voice ([ADR-009](../docs/decisions/ADR-009.md), [task](VAR-001.md)) | PASS (automated) — awaiting human acceptance | Spain forms accepted with contrast notes; scenes across Latin America, focus Costa Rica, Panamá, Caribbean, Nicaragua |
+| 7b | VAR-002 — European Spanish as model, Latin American forms accepted and explained ([ADR-010](../docs/decisions/ADR-010.md), [task](VAR-002.md)) | PASS (automated) — awaiting human acceptance | Spain model answers; Latin American scenes stay; TTS/ASR es-ES first |
+| 8 | CONT-001 — six new A1 units u07–u12 ([spec](../specs/features/CONT-001.md), [task](CONT-001.md)); later batches CONT-002… (A2) | CONT-001 PASS (automated) — awaiting human acceptance; A2 batch FAIL — not started | Familie, Tagesablauf, Wohnen, Freizeit, Unterwegs, Arzt; A2: Reise erzählen, Beruf, Pläne, Probleme lösen, Markt, Smalltalk |
+| 9 | SPK-002 — AI conversation partner (with evals) | FAIL — not planned | Role-play; needs API, evals, privacy ADR |
 
 ## Decisions
 
 | Decision | Status | File |
 |---|---|---|
 | ADR-006: Learning unit as central building block (amends ADR-004) | Approved — direction, 2026-12-07 | [docs/decisions/ADR-006.md](../docs/decisions/ADR-006.md) |
+| ADR-008: One learning path — units + mixed review; retires `/learn`, `/listen`, `/write` and stage introduction | Approved — human, 2026-12-08 | [docs/decisions/ADR-008.md](../docs/decisions/ADR-008.md) |
+| ADR-009: Neutral Latin American Spanish, Spain forms accepted | Superseded in part by ADR-010 | [docs/decisions/ADR-009.md](../docs/decisions/ADR-009.md) |
+| ADR-010: European Spanish as model, Latin American forms accepted and explained | Approved — human, 2026-12-08 | [docs/decisions/ADR-010.md](../docs/decisions/ADR-010.md) |
 
 ## Rules
 - Only one implementation task should normally be active per builder agent.

@@ -66,7 +66,11 @@ export interface SpeechSession {
   abort(): void;
 }
 
-/** Start one recognition (es-ES, final results only, up to 3 alternatives). */
+/**
+ * Start one recognition (Spain Spanish model es-ES per ADR-010 — Latin
+ * American forms are still accepted through variants;
+ * final results only, up to 3 alternatives).
+ */
 export function startRecognition(): SpeechSession {
   const Ctor = getConstructor();
   if (Ctor === null) {

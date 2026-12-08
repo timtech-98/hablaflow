@@ -19,7 +19,7 @@ describe("speech recognition wrapper", () => {
     expect(isSpeechRecognitionSupported()).toBe(true);
   });
 
-  it("configures es-ES, final results, 3 alternatives and resolves all alternatives", async () => {
+  it("configures es-ES (ADR-010), final results, 3 alternatives and resolves all alternatives", async () => {
     const session = startRecognition();
     const rec = FakeRecognition.last;
     expect(rec.started).toBe(true);

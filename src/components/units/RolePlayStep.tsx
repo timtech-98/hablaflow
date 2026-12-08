@@ -33,7 +33,7 @@ function PartnerBubble({
   const [showTranslation, setShowTranslation] = useState(false);
   return (
     <li className="mr-8">
-      <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-sm">
+      <div className="py-1">
         <p className="text-sm font-medium text-stone-600">{label}</p>
         <p lang="es" className="mt-0.5 text-lg leading-relaxed break-words text-stone-900">
           {es}
@@ -69,8 +69,8 @@ function PartnerBubble({
 function LearnerBubble({ line }: { line: string }) {
   return (
     <li className="ml-8">
-      <div className="rounded-2xl rounded-tr-md bg-amber-50 px-4 py-3">
-        <p className="text-sm font-medium text-amber-950">Du</p>
+      <div className="bg-ground px-4 py-3">
+        <p className="text-sm font-medium text-ink">Du</p>
         <p lang="es" className="mt-0.5 text-lg leading-relaxed break-words text-stone-900">
           {line}
         </p>
@@ -128,7 +128,7 @@ export default function RolePlayStep({
   return (
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 data-step-heading tabIndex={-1} className="text-xl font-semibold text-stone-900">
+        <h2 data-step-heading tabIndex={-1} className="font-display text-[2.75rem] text-ink focus:outline-none">
           Anwenden
         </h2>
         {!finished && (
@@ -138,7 +138,7 @@ export default function RolePlayStep({
         )}
       </div>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm">
+      <section className="border-t-2 border-ink pt-5">
         <p className="text-base leading-relaxed text-stone-800">{unit.rolePlay.introDe}</p>
       </section>
 

@@ -44,31 +44,50 @@ describe("getSpanishVoice", () => {
     }
   });
 
-  it("returns es-ES voice when available", () => {
+  it("returns es-ES voice when it is the only Spanish voice", () => {
     const voice = makeVoice("es-ES", true, "Spanish Spain");
     getVoicesMock.mockReturnValue([voice]);
     expect(getSpanishVoice()).toBe(voice);
   });
 
-  it("returns es-MX voice when only non-ES Spanish available", () => {
+  it("returns es-MX voice when available", () => {
     const voice = makeVoice("es-MX", true, "Spanish Mexico");
     getVoicesMock.mockReturnValue([voice]);
     expect(getSpanishVoice()).toBe(voice);
   });
 
-  it("prefers network voice over local among es-ES matches", () => {
-    const local = makeVoice("es-ES", true, "Local Spain");
-    const network = makeVoice("es-ES", false, "Network Spain");
+  it("prefers network voice over local within the same variety", () => {
+    const local = makeVoice("es-MX", true, "Local Mexico");
+    const network = makeVoice("es-MX", false, "Network Mexico");
     getVoicesMock.mockReturnValue([local, network]);
     expect(getSpanishVoice()).toBe(network);
   });
 
-  it("prefers es-ES over other es-* variants", () => {
+  it("prefers a Spain voice over Latin American voices (VAR-002)", () => {
     const mx = makeVoice("es-MX", false, "Network Mexico");
     const es = makeVoice("es-ES", true, "Local Spain");
     getVoicesMock.mockReturnValue([mx, es]);
-    // es-ES local beats es-MX network
+    // es-ES local beats es-MX network: the language group wins first
     expect(getSpanishVoice()).toBe(es);
+  });
+
+  it("orders es-ES > es-419 > es-MX > es-US > other es-*", () => {
+    const voices = [
+      makeVoice("es-ES", false, "Spain"),
+      makeVoice("es-CO", false, "Colombia"),
+      makeVoice("es-US", false, "US"),
+      makeVoice("es_MX", false, "Mexico (Android tag)"),
+      makeVoice("es-419", false, "Latin America"),
+    ];
+    const order: string[] = [];
+    let remaining = [...voices];
+    while (remaining.length > 0) {
+      getVoicesMock.mockReturnValue(remaining);
+      const best = getSpanishVoice()!;
+      order.push(best.lang);
+      remaining = remaining.filter((voice) => voice !== best);
+    }
+    expect(order).toEqual(["es-ES", "es-419", "es_MX", "es-US", "es-CO"]);
   });
 
   it("returns null when no Spanish voice available", () => {
@@ -197,8 +216,8 @@ describe("speakSpanish", () => {
     (globalThis as Record<string, unknown>).SpeechSynthesisUtterance = originalSpeechSynthesisUtterance;
   });
 
-  it("calls speechSynthesis.speak with correct lang, rate, pitch", () => {
-    const voice = makeVoice("es-ES", false, "Network Spain");
+  it("calls speechSynthesis.speak with the voice's lang, rate, pitch", () => {
+    const voice = makeVoice("es-MX", false, "Network Mexico");
     getVoicesMock.mockReturnValue([voice]);
 
     let capturedUtterance: MockSpeechSynthesisUtterance | null = null;
@@ -213,7 +232,7 @@ describe("speakSpanish", () => {
     expect(cancelMock).toHaveBeenCalled();
     expect(speakMock).toHaveBeenCalledOnce();
     expect(capturedUtterance).not.toBeNull();
-    expect(capturedUtterance!.lang).toBe("es-ES");
+    expect(capturedUtterance!.lang).toBe("es-MX");
     expect(capturedUtterance!.rate).toBe(0.9);
     expect(capturedUtterance!.pitch).toBe(1.0);
     expect(capturedUtterance!.voice).toBe(voice);

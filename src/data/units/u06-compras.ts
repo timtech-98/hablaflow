@@ -4,8 +4,9 @@ import { unitItem } from "./helpers";
 export const unit06: LearningUnit = {
   id: "u06",
   titleDe: "Einkaufen",
+  titleEs: "De compras",
   scenarioDe:
-    "In einem Kleidungsgeschäft in Bilbao: Eine Kundin sucht ein T-Shirt. Die Verkäuferin duzt sie.",
+    "In einem Kleidungsgeschäft in San Juan (Puerto Rico), wo man mit US-Dollar zahlt: Eine Kundin sucht ein T-Shirt. Die Verkäuferin duzt sie.",
   goalDe:
     "Nach dieser Einheit kannst du sagen, was du suchst, nach Preisen fragen, etwas anprobieren und es kaufen – mit „lo/la“ statt dem Namen der Sache.",
   cefrLevel: "A1",
@@ -15,13 +16,13 @@ export const unit06: LearningUnit = {
     { speaker: "learner", es: "Sí, busco una camiseta.", de: "Ja, ich suche ein T-Shirt." },
     { speaker: "partner", es: "¿De qué color?", de: "In welcher Farbe?" },
     { speaker: "learner", es: "Azul o negra. ¿Cuánto cuesta esta?", de: "Blau oder schwarz. Was kostet dieses hier?" },
-    { speaker: "partner", es: "Quince euros. ¿Qué talla tienes?", de: "Fünfzehn Euro. Welche Größe hast du?" },
+    { speaker: "partner", es: "Quince dólares. ¿Qué talla tienes?", de: "Fünfzehn Dollar. Welche Größe hast du?" },
     { speaker: "learner", es: "La M. ¿Me la puedo probar?", de: "M. Kann ich es anprobieren?" },
     { speaker: "partner", es: "Claro, los probadores están al fondo.", de: "Klar, die Umkleiden sind hinten." },
     { speaker: "learner", es: "Me queda bien. Me la llevo.", de: "Es passt mir gut. Ich nehme es." },
     { speaker: "partner", es: "Perfecto. ¿Algo más?", de: "Perfekt. Noch etwas?" },
     { speaker: "learner", es: "Sí, ¿cuánto cuestan estos calcetines?", de: "Ja, was kosten diese Socken?" },
-    { speaker: "partner", es: "Tres euros el par.", de: "Drei Euro das Paar." },
+    { speaker: "partner", es: "Tres dólares el par.", de: "Drei Dollar das Paar." },
   ],
   comprehension: [
     {
@@ -43,12 +44,16 @@ export const unit06: LearningUnit = {
       frame: "¿Cuánto cuesta ___? / ¿Cuánto cuestan ___?",
       meaningDe: "So fragst du nach dem Preis – für ein Ding oder mehrere.",
       noteDe:
-        "Das Verb richtet sich nach dem Ding: ein Ding → cuesta, mehrere → cuestan. „Este/esta“ = dieser/diese hier, in der Mehrzahl „estos/estas“.",
+        "Das Verb richtet sich nach dem Ding: ein Ding → cuesta, mehrere → cuestan. „Este/esta“ = dieser/diese hier, in der Mehrzahl „estos/estas“. Socken heißen in Spanien „calcetines“, in der Karibik und vielen Ländern Lateinamerikas „medias“ (Vorsicht: in Spanien sind „medias“ Strumpfhosen).",
       dialogueExamples: ["¿Cuánto cuesta esta?", "¿cuánto cuestan estos calcetines?"],
       drills: [
-        unitItem("u06-p1-d1", "Frag, was diese Jacke kostet.", "¿Cuánto cuesta esta chaqueta?", ["¿Cuánto cuesta esa chaqueta?"], "„La chaqueta“ ist weiblich → esta."),
+        unitItem("u06-p1-d1", "Frag, was diese Jacke kostet.", "¿Cuánto cuesta esta chaqueta?", ["¿Cuánto cuesta esa chaqueta?"], "„La chaqueta“ ist weiblich → esta. Je nach Land hörst du auch „chamarra“ (Mexiko) oder „casaca“ (Peru)."),
         unitItem("u06-p1-d2", "Frag, was diese Schuhe kosten.", "¿Cuánto cuestan estos zapatos?", ["¿Cuánto cuestan esos zapatos?"], "Mehrere Schuhe → cuestan, estos."),
-        unitItem("u06-p1-d3", "Frag, was dieser Pullover kostet.", "¿Cuánto cuesta este jersey?", ["¿Cuánto cuesta ese jersey?"], "„Jersey“ sagt man in Spanien für Pullover."),
+        unitItem("u06-p1-d3", "Frag, was dieser Pullover kostet.", "¿Cuánto cuesta este jersey?", [
+          "¿Cuánto cuesta ese jersey?",
+          "¿Cuánto cuesta este suéter?",
+          "¿Cuánto cuesta ese suéter?",
+        ], "„Jersey“ sagt man in Spanien, in Lateinamerika „suéter“ – beides ist richtig."),
       ],
     },
     {
@@ -91,46 +96,62 @@ export const unit06: LearningUnit = {
     },
   ],
   rolePlay: {
-    introDe: "Du bist in einem Schuhgeschäft in Barcelona. Die Verkäuferin duzt dich.",
+    introDe:
+      "Du bist in einem Schuhgeschäft in San José (Costa Rica). Die Verkäuferin siezt dich – in Costa Rica ist „usted“ sehr verbreitet.",
     turns: [
       {
-        partnerEs: "Hola, ¿qué buscas?",
-        partnerDe: "Hallo, was suchst du?",
-        learner: unitItem("u06-r1", "Sag, dass du Turnschuhe suchst.", "Busco unas zapatillas.", [
+        partnerEs: "Hola, ¿qué anda buscando?",
+        partnerDe: "Hallo, was suchen Sie?",
+        learner: unitItem("u06-r1", "Sag, dass du Schuhe suchst.", "Busco unos zapatos.", [
+          "Busco zapatos.",
+          "Hola, busco unos zapatos.",
+          "Estoy buscando unos zapatos.",
+          "Busco unos tenis.",
+          "Busco tenis.",
+          "Hola, busco unos tenis.",
+          "Estoy buscando unos tenis.",
+          "Busco unas zapatillas.",
           "Busco zapatillas.",
           "Hola, busco unas zapatillas.",
           "Estoy buscando unas zapatillas.",
           "Busco unas zapatillas de deporte.",
-        ], "„Zapatillas“ = Turnschuhe (in Spanien)."),
+        ], "„Zapatos“ versteht man überall. Turnschuhe heißen in Spanien „zapatillas“, in Mittelamerika und Mexiko „tenis“ – auch das zählt hier."),
       },
       {
-        partnerEs: "Mira, estas son muy cómodas.",
-        partnerDe: "Schau mal, diese hier sind sehr bequem.",
-        learner: unitItem("u06-r2", "Frag, was die Turnschuhe kosten.", "¿Cuánto cuestan?", [
-          "¿Cuánto cuestan estas?",
+        partnerEs: "Mire, estos son muy cómodos.",
+        partnerDe: "Schauen Sie, diese hier sind sehr bequem.",
+        learner: unitItem("u06-r2", "Frag, was die Schuhe kosten.", "¿Cuánto cuestan?", [
+          "¿Cuánto cuestan estos?",
           "¿Y cuánto cuestan?",
+          "¿Cuánto cuestan los zapatos?",
+          "¿Cuánto cuestan los tenis?",
+          "¿Cuánto cuestan estos tenis?",
           "¿Cuánto cuestan las zapatillas?",
           "¿Cuánto cuestan estas zapatillas?",
+          "¿Cuánto cuestan estas?",
         ], "Mehrere Schuhe → cuestan."),
       },
       {
-        partnerEs: "Sesenta euros.",
-        partnerDe: "Sechzig Euro.",
-        learner: unitItem("u06-r3", "Frag, ob du die Turnschuhe anprobieren kannst.", "¿Me las puedo probar?", [
-          "¿Puedo probármelas?",
-          "¿Me las puedo probar, por favor?",
-          "¿Puedo probarlas?",
-          "¿Me puedo probar las zapatillas?",
-          "¿Puedo probarme las zapatillas?",
-        ], "Zapatillas ist weiblich und Mehrzahl → las."),
+        partnerEs: "Treinta mil colones.",
+        partnerDe: "Dreißigtausend Colones (rund 55 Euro).",
+        learner: unitItem("u06-r3", "Frag, ob du die Schuhe (los zapatos) anprobieren kannst.", "¿Me los puedo probar?", [
+          "¿Puedo probármelos?",
+          "¿Me los puedo probar, por favor?",
+          "¿Puedo probarlos?",
+          "¿Me puedo probar los zapatos?",
+          "¿Puedo probarme los zapatos?",
+          "¿Me puedo probar los tenis?",
+          "¿Puedo probarme los tenis?",
+        ], "Los zapatos ist männlich und Mehrzahl → los. Der Colón ist die Währung Costa Ricas."),
       },
       {
-        partnerEs: "Claro. ¿Qué tal te quedan?",
-        partnerDe: "Klar. Wie passen sie dir?",
-        learner: unitItem("u06-r4", "Sag, dass die Turnschuhe gut passen und du sie nimmst.", "Me quedan bien. Me las llevo.", [
-          "Me quedan bien, me las llevo.",
-          "Me quedan muy bien. Me las llevo.",
-        ], "Mehrere Dinge → quedan, las."),
+        partnerEs: "Claro. ¿Qué tal le quedan?",
+        partnerDe: "Natürlich. Wie passen sie Ihnen?",
+        learner: unitItem("u06-r4", "Sag, dass die Schuhe gut passen und du sie nimmst.", "Me quedan bien. Me los llevo.", [
+          "Me quedan bien, me los llevo.",
+          "Me quedan muy bien. Me los llevo.",
+          "Me quedan bien. Los compro.",
+        ], "Mehrere Dinge, männlich → quedan, los. In Costa Rica hörst du dazu oft „¡Pura vida!“ – Klasse, alles gut."),
       },
     ],
   },

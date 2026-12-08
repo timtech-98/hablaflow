@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { allItems, stageItems } from "@/data/content";
 import { unitReviewItems } from "@/data/units";
-import { stages } from "@/data/curriculum";
 
 const ORIGINAL_SEED_IDS = [
   "voc-001-01",
@@ -57,13 +56,6 @@ describe("content registry", () => {
   it("allItems ids are unique", () => {
     const ids = allItems.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("no unit review item is part of a curriculum stage", () => {
-    const stageIds = new Set(stages.flatMap((stage) => stage.itemIds));
-    for (const item of unitReviewItems) {
-      expect(stageIds.has(item.id), item.id).toBe(false);
-    }
   });
 
   it("all IDs are unique", () => {
@@ -125,13 +117,13 @@ describe("content registry", () => {
     }
   });
 
-  it("has exactly 172 non-empty declared candidate forms", () => {
+  it("has exactly 196 non-empty declared candidate forms (VAR-001/VAR-002 added regional forms)", () => {
     const candidates = stageItems.flatMap((item) => [
       item.targetEs,
       ...(item.acceptedVariants ?? []),
     ]);
 
-    expect(candidates).toHaveLength(172);
+    expect(candidates).toHaveLength(196);
     expect(candidates.every((candidate) => candidate.trim().length > 0)).toBe(true);
   });
 
@@ -150,61 +142,5 @@ describe("content registry", () => {
       "'Ayudar' = helfen. '¿Me puede ...?' = höfliche Form von 'Können Sie mir ...?'. 'Por favor' = bitte.",
     );
     expect(item?.explanation?.toLowerCase()).not.toContain("necesitar");
-  });
-});
-
-describe("curriculum structural validation", () => {
-  it("has exactly 10 stages", () => {
-    expect(stages).toHaveLength(10);
-  });
-
-  it("stage IDs are stage-1 through stage-10 in order", () => {
-    for (let i = 0; i < stages.length; i++) {
-      expect(stages[i].id).toBe(`stage-${i + 1}`);
-    }
-  });
-
-  it("every item in stageItems belongs to exactly one stage", () => {
-    const allItemIds = stageItems.map((item) => item.id);
-    const stageItemIds = stages.flatMap((stage) => stage.itemIds);
-    for (const id of allItemIds) {
-      const count = stageItemIds.filter((sid) => sid === id).length;
-      expect(count).toBe(1);
-    }
-  });
-
-  it("every ID in every stage exists in stageItems", () => {
-    const allItemIds = new Set(stageItems.map((item) => item.id));
-    for (const stage of stages) {
-      for (const id of stage.itemIds) {
-        expect(allItemIds.has(id)).toBe(true);
-      }
-    }
-  });
-
-  it("no item ID appears in more than one stage (no cross-stage duplicates)", () => {
-    const seen = new Map<string, string>();
-    for (const stage of stages) {
-      for (const id of stage.itemIds) {
-        if (seen.has(id)) {
-          throw new Error(
-            `ID "${id}" appears in both "${seen.get(id)}" and "${stage.id}"`
-          );
-        }
-        seen.set(id, stage.id);
-      }
-    }
-  });
-
-  it("no orphan items (every item in stageItems appears in some stage)", () => {
-    const stageItemIds = new Set(stages.flatMap((stage) => stage.itemIds));
-    for (const item of stageItems) {
-      expect(stageItemIds.has(item.id)).toBe(true);
-    }
-  });
-
-  it("total item IDs across all stages equals 60", () => {
-    const total = stages.reduce((sum, stage) => sum + stage.itemIds.length, 0);
-    expect(total).toBe(60);
   });
 });

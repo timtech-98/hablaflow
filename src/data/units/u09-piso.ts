@@ -1,0 +1,164 @@
+import type { LearningUnit } from "@/lib/units/types";
+import { unitItem } from "./helpers";
+
+export const unit09: LearningUnit = {
+  id: "u09",
+  titleDe: "Eine Wohnung anschauen",
+  titleEs: "Se alquila habitación",
+  scenarioDe:
+    "Du suchst in Valencia ein Zimmer in einer WG („piso compartido“). Marta zeigt dir die Wohnung.",
+  goalDe:
+    "Nach dieser Einheit kannst du fragen, was es in einer Wohnung gibt, wo die Räume liegen und was die Miete kostet.",
+  cefrLevel: "A1",
+  partnerRoleDe: "Mitbewohnerin",
+  dialogue: [
+    { speaker: "partner", es: "Hola, pasa, pasa. Este es el piso.", de: "Hallo, komm rein. Das ist die Wohnung." },
+    { speaker: "learner", es: "¡Qué bonito! ¿Cuántas habitaciones hay?", de: "Wie schön! Wie viele Zimmer gibt es?" },
+    { speaker: "partner", es: "Hay tres habitaciones, un baño y una cocina grande.", de: "Es gibt drei Zimmer, ein Bad und eine große Küche." },
+    { speaker: "learner", es: "¿Y dónde está mi habitación?", de: "Und wo ist mein Zimmer?" },
+    { speaker: "partner", es: "Está al final del pasillo, al lado del baño.", de: "Am Ende des Flurs, neben dem Bad." },
+    { speaker: "learner", es: "¿Tiene balcón?", de: "Hat es einen Balkon?" },
+    { speaker: "partner", es: "No, pero tiene una ventana muy grande. Hay mucha luz.", de: "Nein, aber es hat ein sehr großes Fenster. Es ist sehr hell." },
+    { speaker: "learner", es: "¿Cuánto es el alquiler?", de: "Wie hoch ist die Miete?" },
+    { speaker: "partner", es: "Cuatrocientos euros al mes, con gastos incluidos.", de: "Vierhundert Euro im Monat, Nebenkosten inklusive." },
+    { speaker: "learner", es: "Perfecto. Me gusta mucho.", de: "Perfekt. Es gefällt mir sehr." },
+  ],
+  comprehension: [
+    {
+      questionDe: "Wo liegt das Zimmer?",
+      optionsDe: ["Am Ende des Flurs, neben dem Bad", "Neben der Küche", "Im ersten Stock"],
+      correctIndex: 0,
+      explanationDe: "„Al final del pasillo, al lado del baño“ = am Ende des Flurs, neben dem Bad.",
+    },
+    {
+      questionDe: "Was kostet das Zimmer?",
+      optionsDe: ["400 Euro mit Nebenkosten", "400 Euro ohne Nebenkosten", "300 Euro"],
+      correctIndex: 0,
+      explanationDe:
+        "„Con gastos incluidos“ = Nebenkosten inklusive. Die Wohnung heißt in Spanien „el piso“, in Lateinamerika „el apartamento“ (in Mexiko und Peru „el departamento“).",
+    },
+  ],
+  patterns: [
+    {
+      id: "u09-p1",
+      frame: "Hay ___.",
+      meaningDe: "So sagst und fragst du, was es in einer Wohnung gibt.",
+      noteDe:
+        "„Hay“ (es gibt) kennst du schon. „Cuántos/cuántas“ passt sich an: ¿Cuántos baños hay? ¿Cuántas habitaciones hay? Zimmer heißt „habitación“; in Lateinamerika sagt man oft „cuarto“, in Mexiko „recámara“.",
+      dialogueExamples: ["¿Cuántas habitaciones hay?", "Hay tres habitaciones, un baño y una cocina grande"],
+      drills: [
+        unitItem("u09-p1-d1", "Sag, dass es zwei Bäder gibt.", "Hay dos baños."),
+        unitItem("u09-p1-d2", "Frag, wie viele Bäder es gibt.", "¿Cuántos baños hay?", [], "„El baño“ ist männlich → cuántos."),
+        unitItem("u09-p1-d3", "Sag, dass es in der Wohnung eine Waschmaschine gibt.", "En el piso hay una lavadora.", [
+          "Hay una lavadora en el piso.",
+          "Hay una lavadora.",
+          "En el apartamento hay una lavadora.",
+          "Hay una lavadora en el apartamento.",
+        ], "In Lateinamerika sagt man „apartamento“ statt „piso“."),
+      ],
+    },
+    {
+      id: "u09-p2",
+      frame: "Está al lado de ___.",
+      meaningDe: "So beschreibst du, wo etwas in der Wohnung liegt.",
+      noteDe:
+        "Für die Lage nimmst du „estar“. Wichtige Ortsangaben: al lado de (neben), enfrente de (gegenüber), al final de (am Ende von), entre (zwischen). de + el → del: al lado del baño.",
+      dialogueExamples: ["al lado del baño", "¿Y dónde está mi habitación?"],
+      drills: [
+        unitItem("u09-p2-d1", "Sag, dass die Küche neben dem Wohnzimmer ist.", "La cocina está al lado del salón.", [
+          "La cocina está junto al salón.",
+          "La cocina está al lado de la sala.",
+          "La cocina está junto a la sala.",
+        ], "Wohnzimmer: „el salón“ (Spanien), „la sala“ (Lateinamerika)."),
+        unitItem("u09-p2-d2", "Sag, dass das Bad gegenüber von deinem Zimmer ist.", "El baño está enfrente de mi habitación.", [
+          "El baño está frente a mi habitación.",
+          "El baño está enfrente de mi cuarto.",
+          "El baño está frente a mi cuarto.",
+        ]),
+        unitItem("u09-p2-d3", "Frag, wo die Küche ist.", "¿Dónde está la cocina?"),
+      ],
+    },
+    {
+      id: "u09-p3",
+      frame: "¿Está incluido ___?",
+      meaningDe: "So fragst du nach Miete und Nebenkosten.",
+      noteDe:
+        "„El alquiler“ = die Miete (Spanien); in Mexiko und Mittelamerika sagt man „la renta“, in Kolumbien „el arriendo“. „Incluido“ passt sich an: ¿Está incluido el wifi? – ¿Están incluidos los gastos? – ¿Está incluida la luz?",
+      dialogueExamples: ["¿Cuánto es el alquiler?", "con gastos incluidos"],
+      drills: [
+        unitItem("u09-p3-d1", "Frag, ob das Internet inklusive ist.", "¿Está incluido internet?", [
+          "¿Está incluido el internet?",
+          "¿Internet está incluido?",
+          "¿El internet está incluido?",
+          "¿Está incluido el wifi?",
+          "¿El wifi está incluido?",
+        ]),
+        unitItem("u09-p3-d2", "Frag, ob die Nebenkosten inklusive sind.", "¿Están incluidos los gastos?", [
+          "¿Los gastos están incluidos?",
+        ], "Mehrere → están incluidos."),
+        unitItem("u09-p3-d3", "Frag, wie hoch die Miete ist.", "¿Cuánto es el alquiler?", [
+          "¿Cuánto cuesta el alquiler?",
+          "¿Cuánto es la renta?",
+          "¿Cuánto cuesta la renta?",
+          "¿Cuánto es el arriendo?",
+        ]),
+      ],
+    },
+  ],
+  rolePlay: {
+    introDe:
+      "Du willst in San Juan del Sur (Nicaragua) für einen Monat ein Apartment mieten. Der Vermieter, Don Óscar, siezt dich.",
+    turns: [
+      {
+        partnerEs: "Buenas. Este es el apartamento. ¿Qué le parece?",
+        partnerDe: "Guten Tag. Das ist das Apartment. Wie finden Sie es?",
+        learner: unitItem("u09-r1", "Sag, dass es dir sehr gefällt, und frag, wie viele Zimmer es gibt.", "Me gusta mucho. ¿Cuántas habitaciones hay?", [
+          "Me gusta mucho, ¿cuántas habitaciones hay?",
+          "Me gusta mucho. ¿Cuántos cuartos hay?",
+          "Me gusta mucho, ¿cuántos cuartos hay?",
+        ], "Don Óscar sagt „apartamento“ – in Spanien hieße es „piso“."),
+      },
+      {
+        partnerEs: "Hay dos cuartos y una sala con vista al mar.",
+        partnerDe: "Es gibt zwei Zimmer und ein Wohnzimmer mit Meerblick.",
+        learner: unitItem("u09-r2", "Frag, ob es eine Klimaanlage gibt.", "¿Hay aire acondicionado?", [
+          "¿Tiene aire acondicionado?",
+          "¿Hay aire?",
+        ], "In Nicaragua ist es heiß – „el aire acondicionado“, oft kurz „el aire“, ist wichtig."),
+      },
+      {
+        partnerEs: "Sí, en los dos cuartos.",
+        partnerDe: "Ja, in beiden Zimmern.",
+        learner: unitItem("u09-r3", "Frag, was es im Monat kostet.", "¿Cuánto cuesta al mes?", [
+          "¿Cuánto es al mes?",
+          "¿Cuánto cuesta por mes?",
+          "¿Cuánto es el alquiler al mes?",
+          "¿Cuánto cuesta el alquiler al mes?",
+          "¿Cuánto es la renta al mes?",
+        ]),
+      },
+      {
+        partnerEs: "Son seiscientos dólares al mes.",
+        partnerDe: "Das sind sechshundert Dollar im Monat.",
+        learner: unitItem("u09-r4", "Frag, ob der Strom inklusive ist.", "¿Está incluida la luz?", [
+          "¿La luz está incluida?",
+          "¿Está incluida la electricidad?",
+          "¿La electricidad está incluida?",
+        ], "„La luz“ = der Strom (wörtlich: das Licht). Weiblich → incluida."),
+      },
+      {
+        partnerEs: "No, la luz se paga aparte.",
+        partnerDe: "Nein, der Strom wird extra bezahlt.",
+        learner: unitItem("u09-r5", "Sag, dass das in Ordnung ist und du es nimmst.", "Vale, me lo quedo.", [
+          "Vale. Me lo quedo.",
+          "Está bien, me lo quedo.",
+          "Bueno, me lo quedo.",
+          "Perfecto, me lo quedo.",
+          "Vale, lo alquilo.",
+          "Está bien, lo alquilo.",
+        ], "„Me lo quedo“ = ich nehme es. Statt „vale“ (Spanien) hörst du in Nicaragua eher „está bien“ oder „dale“."),
+      },
+    ],
+  },
+  reviewItemIds: ["u09-r1", "u09-r2", "u09-r3", "u09-r4", "u09-r5", "u09-p2-d1", "u09-p3-d2"],
+};

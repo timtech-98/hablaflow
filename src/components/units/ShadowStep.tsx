@@ -113,17 +113,17 @@ export default function ShadowStep({ unit, onNext }: ShadowStepProps) {
 
   return (
     <div className="space-y-4">
-      <h2 data-step-heading tabIndex={-1} className="text-xl font-semibold text-stone-900">
+      <h2 data-step-heading tabIndex={-1} className="font-display text-[2.75rem] text-ink focus:outline-none">
         Flüssig sprechen
       </h2>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm">
+      <section className="border-t-2 border-ink pt-5">
         <p className="text-base leading-relaxed text-stone-800">
           Hör dir jede deiner Zeilen an und sprich sie sofort laut nach – zweimal. Achte auf
           Rhythmus und Melodie, nicht auf Perfektion.
         </p>
         {canRecord === false && (
-          <p className="mt-3 rounded-xl bg-stone-100 px-4 py-3 text-sm text-stone-800">
+          <p className="mt-3 bg-stone-100 px-4 py-3 text-sm text-stone-800">
             Sprich laut nach – Aufnehmen ist hier nicht verfügbar.
           </p>
         )}
@@ -134,7 +134,7 @@ export default function ShadowStep({ unit, onNext }: ShadowStepProps) {
           const state = active?.index === index ? active.state : "idle";
           const otherBusy = active !== null && active.index !== index;
           return (
-            <li key={index} className="rounded-2xl bg-white p-5 shadow-sm">
+            <li key={index} className="border-t-2 border-ink pt-5">
               <p
                 id={`shadow-line-${index}`}
                 lang="es"
@@ -163,7 +163,7 @@ export default function ShadowStep({ unit, onNext }: ShadowStepProps) {
                     }
                     disabled={state === "starting" || otherBusy}
                     aria-describedby={`shadow-line-${index}`}
-                    className={`${OUTLINE_BUTTON} ${state === "recording" ? "border-amber-600 bg-amber-50" : ""}`}
+                    className={`${OUTLINE_BUTTON} ${state === "recording" ? "border-fucsia bg-fucsia text-white hover:bg-fucsia" : ""}`}
                   >
                     {state === "recording" ? <StopIcon /> : null}
                     {state === "recording" ? "Stopp" : "Aufnehmen"}

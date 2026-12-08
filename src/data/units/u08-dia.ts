@@ -1,0 +1,153 @@
+import type { LearningUnit } from "@/lib/units/types";
+import { unitItem } from "./helpers";
+
+export const unit08: LearningUnit = {
+  id: "u08",
+  titleDe: "Den Tagesablauf beschreiben",
+  titleEs: "Un día normal",
+  scenarioDe:
+    "Du arbeitest als Freiwillige oder Freiwilliger in einem Projekt in Managua (Nicaragua). In der Pause fragt dich dein Kollege Ernesto nach deinem Tag – auf Nicaraguanisch, mit „vos“.",
+  goalDe:
+    "Nach dieser Einheit kannst du erzählen, wann du aufstehst, isst, arbeitest und schlafen gehst, und andere nach ihrem Tag fragen.",
+  cefrLevel: "A1",
+  partnerRoleDe: "Kollege",
+  dialogue: [
+    { speaker: "partner", es: "¿A qué hora te levantás vos?", de: "Um wie viel Uhr stehst du auf?" },
+    { speaker: "learner", es: "Me levanto a las seis y media.", de: "Ich stehe um halb sieben auf." },
+    { speaker: "partner", es: "¡Qué temprano! ¿Y desayunás en casa?", de: "So früh! Und frühstückst du zu Hause?" },
+    { speaker: "learner", es: "Sí, desayuno en casa y luego voy al trabajo en autobús.", de: "Ja, ich frühstücke zu Hause und fahre dann mit dem Bus zur Arbeit." },
+    { speaker: "partner", es: "Aquí todos almuerzan a las doce. ¿Y vos?", de: "Hier essen alle um zwölf zu Mittag. Und du?" },
+    { speaker: "learner", es: "Yo como a la una y media.", de: "Ich esse um halb zwei zu Mittag." },
+    { speaker: "partner", es: "¿Y qué hacés por la tarde?", de: "Und was machst du am Nachmittag?" },
+    { speaker: "learner", es: "Por la tarde trabajo hasta las cinco y después voy al gimnasio.", de: "Nachmittags arbeite ich bis fünf und danach gehe ich ins Fitnessstudio." },
+    { speaker: "partner", es: "¿Y a qué hora te acostás?", de: "Und wann gehst du ins Bett?" },
+    { speaker: "learner", es: "Normalmente me acuesto a las once.", de: "Normalerweise gehe ich um elf ins Bett." },
+  ],
+  comprehension: [
+    {
+      questionDe: "Wann steht der Gast auf?",
+      optionsDe: ["Um halb sieben", "Um sechs", "Um halb acht"],
+      correctIndex: 0,
+      explanationDe:
+        "„A las seis y media“ = um halb sieben (wörtlich: sechs und eine halbe). Spanisch zählt von der vollen Stunde aus weiter.",
+    },
+    {
+      questionDe: "Was macht der Gast nach der Arbeit?",
+      optionsDe: ["Ins Fitnessstudio gehen", "Spanisch lernen", "Kochen"],
+      correctIndex: 0,
+      explanationDe:
+        "„Después voy al gimnasio“ = danach gehe ich ins Fitnessstudio. „Te levantás“, „hacés“ und „te acostás“ sind die vos-Formen aus Nicaragua – du antwortest ganz normal mit „yo“.",
+    },
+  ],
+  patterns: [
+    {
+      id: "u08-p1",
+      frame: "Me levanto a las ___.",
+      meaningDe: "So erzählst du, wann du aufstehst, duschst und schlafen gehst.",
+      noteDe:
+        "Manche Verben haben ein „me“ bei sich: me levanto (ich stehe auf), me ducho (ich dusche), me acuesto (ich gehe ins Bett). Bei „du“ wird daraus „te“: te levantas. Uhrzeit: a la una, a las dos, a las seis y media, a las siete y cuarto.",
+      dialogueExamples: ["Me levanto a las seis y media", "me acuesto a las once"],
+      drills: [
+        unitItem("u08-p1-d1", "Sag, dass du um sieben aufstehst.", "Me levanto a las siete.", ["Yo me levanto a las siete."]),
+        unitItem("u08-p1-d2", "Sag, dass du morgens duschst.", "Me ducho por la mañana.", [
+          "Por la mañana me ducho.",
+          "Me baño por la mañana.",
+          "Por la mañana me baño.",
+        ], "In vielen Ländern Lateinamerikas sagt man fürs Duschen auch „me baño“."),
+        unitItem("u08-p1-d3", "Frag jemanden (du), um wie viel Uhr er oder sie ins Bett geht.", "¿A qué hora te acuestas?", [
+          "¿A qué hora te vas a dormir?",
+        ], "In Nicaragua (vos) hörst du „¿A qué hora te acostás?“."),
+      ],
+    },
+    {
+      id: "u08-p2",
+      frame: "Por la mañana / por la tarde ___.",
+      meaningDe: "So beschreibst du, was du wann am Tag machst.",
+      noteDe:
+        "Bei „ich“ enden Verben auf -o: trabajo, desayuno, ceno, como. „Comer“ heißt essen – in Spanien auch „zu Mittag essen“. In Lateinamerika sagt man dafür „almorzar“: almuerzo a las doce. Tageszeiten: por la mañana, por la tarde, por la noche.",
+      dialogueExamples: ["desayuno en casa", "Por la tarde trabajo hasta las cinco", "Yo como a la una y media"],
+      drills: [
+        unitItem("u08-p2-d1", "Sag, dass du um zwei zu Mittag isst.", "Como a las dos.", [
+          "Yo como a las dos.",
+          "Almuerzo a las dos.",
+          "Yo almuerzo a las dos.",
+        ], "In Spanien: „como“; in Lateinamerika: „almuerzo“ – beides ist richtig."),
+        unitItem("u08-p2-d2", "Sag, dass du abends kochst.", "Por la noche cocino.", ["Cocino por la noche.", "Yo cocino por la noche."]),
+        unitItem("u08-p2-d3", "Sag, dass du bis sechs arbeitest.", "Trabajo hasta las seis.", ["Yo trabajo hasta las seis."]),
+      ],
+    },
+    {
+      id: "u08-p3",
+      frame: "Primero ___, luego ___.",
+      meaningDe: "So verbindest du mehrere Schritte zu einer Reihenfolge.",
+      noteDe:
+        "„Primero“ = zuerst, „luego“ und „después“ = dann, danach. „Ir“ (gehen, fahren) ist unregelmäßig: voy, vas, va. Mit einem Verkehrsmittel steht „en“: en autobús, en metro, en coche – in Lateinamerika meist „en bus“, „en carro“.",
+      dialogueExamples: ["luego voy al trabajo en autobús", "después voy al gimnasio"],
+      drills: [
+        unitItem("u08-p3-d1", "Sag, dass du dann zur Arbeit gehst.", "Luego voy al trabajo.", ["Después voy al trabajo.", "Luego voy a trabajar."]),
+        unitItem("u08-p3-d2", "Sag: Zuerst frühstücke ich, dann dusche ich.", "Primero desayuno y luego me ducho.", [
+          "Primero desayuno y después me ducho.",
+          "Primero desayuno, luego me ducho.",
+          "Primero desayuno, después me ducho.",
+        ]),
+        unitItem("u08-p3-d3", "Sag, dass du mit dem Bus zur Uni fährst.", "Voy a la universidad en autobús.", [
+          "Voy a la uni en autobús.",
+          "Voy en autobús a la universidad.",
+          "Voy a la universidad en bus.",
+          "Voy a la uni en bus.",
+        ], "In Lateinamerika sagt man meist „en bus“."),
+      ],
+    },
+  ],
+  rolePlay: {
+    introDe: "Du machst in Madrid ein Sprachtandem mit Pablo. Er fragt nach deinem Alltag.",
+    turns: [
+      {
+        partnerEs: "Oye, ¿a qué hora te levantas normalmente?",
+        partnerDe: "Sag mal, wann stehst du normalerweise auf?",
+        learner: unitItem("u08-r1", "Sag, dass du normalerweise um Viertel nach sieben aufstehst.", "Normalmente me levanto a las siete y cuarto.", [
+          "Me levanto a las siete y cuarto.",
+          "Me levanto normalmente a las siete y cuarto.",
+          "Normalmente me levanto a las siete y quince.",
+          "Me levanto a las siete y quince.",
+        ], "„Y cuarto“ = Viertel nach, „menos cuarto“ = Viertel vor. In Lateinamerika hörst du auch „y quince“."),
+      },
+      {
+        partnerEs: "¿Y qué haces por la mañana?",
+        partnerDe: "Und was machst du vormittags?",
+        learner: unitItem("u08-r2", "Sag, dass du vormittags arbeitest.", "Por la mañana trabajo.", [
+          "Trabajo por la mañana.",
+          "Yo trabajo por la mañana.",
+        ]),
+      },
+      {
+        partnerEs: "¿Y a qué hora comes?",
+        partnerDe: "Und wann isst du zu Mittag?",
+        learner: unitItem("u08-r3", "Sag, dass du um halb drei isst.", "Como a las dos y media.", [
+          "Yo como a las dos y media.",
+          "A las dos y media.",
+          "Almuerzo a las dos y media.",
+        ], "In Spanien isst man spät zu Mittag – oft erst zwischen zwei und drei."),
+      },
+      {
+        partnerEs: "¿Y después del trabajo?",
+        partnerDe: "Und nach der Arbeit?",
+        learner: unitItem("u08-r4", "Sag, dass du danach ins Fitnessstudio gehst.", "Después voy al gimnasio.", [
+          "Luego voy al gimnasio.",
+          "Voy al gimnasio.",
+          "Después del trabajo voy al gimnasio.",
+        ]),
+      },
+      {
+        partnerEs: "¡Qué disciplina! ¿Y a qué hora te acuestas?",
+        partnerDe: "Wie diszipliniert! Und wann gehst du ins Bett?",
+        learner: unitItem("u08-r5", "Sag, dass du um elf ins Bett gehst.", "Me acuesto a las once.", [
+          "Normalmente me acuesto a las once.",
+          "A las once.",
+          "Me voy a dormir a las once.",
+        ]),
+      },
+    ],
+  },
+  reviewItemIds: ["u08-r1", "u08-r2", "u08-r3", "u08-r4", "u08-r5", "u08-p1-d2", "u08-p3-d2"],
+};

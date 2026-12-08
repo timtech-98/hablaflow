@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T14:33:37.135093+00:00",
+  "title": "Design System: HablaFlow",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Druckerschwarz"
+      },
+      "fucsia": {
+        "role": "secondary",
+        "displayName": "Fucsia Movida"
+      },
+      "amarillo": {
+        "role": "secondary",
+        "displayName": "Amarillo Sol"
+      },
+      "cobalto": {
+        "role": "secondary",
+        "displayName": "Azul Cobalto"
+      },
+      "naranja": {
+        "role": "secondary",
+        "displayName": "Naranja Butano"
+      },
+      "violeta": {
+        "role": "secondary",
+        "displayName": "Violeta Neón"
+      },
+      "verde": {
+        "role": "secondary",
+        "displayName": "Verde Botella"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papier"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Wandgrau"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Plakat",
+        "purpose": "Spanische Szenentitel, Seitentitel, große Zahlen."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation, Fortschritt, Status-Etiketten."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paste-up",
+        "value": "6px 6px 0 0 rgb(20 20 20 / 0.9)",
+        "purpose": "Plakate auf Wand und Übersicht."
+      },
+      {
+        "name": "sheet",
+        "value": "4px 4px 0 0 #141414",
+        "purpose": "Papierbögen mit 2px Tintenkante."
+      },
+      {
+        "name": "lift",
+        "value": "4px 4px 0 0 #ffc700",
+        "purpose": "Hover der Primärbuttons, mit translate(-3px,-3px)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "paste",
+        "value": "520ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Plakat klebt beim Laden auf."
+      },
+      {
+        "name": "stamp",
+        "value": "460ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Stempel landet beim Abschluss einer Einheit."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Einzige Primäraktion einer Fläche.",
+      "html": "<button class=\"ds-btn-primary\">Einheit starten</button>",
+      "css": ".ds-btn-primary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border:2px solid var(--color-ink,#141414);background:var(--color-ink,#141414);color:#fff;padding:12px 28px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;transition:transform 140ms,box-shadow 140ms}.ds-btn-primary:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 0 #ffc700}.ds-btn-primary:focus-visible{outline:3px solid #141414;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Nebenaktion, invertiert beim Hover.",
+      "html": "<button class=\"ds-btn-secondary\">Heute lernen</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border:2px solid #141414;background:#fff;color:#141414;padding:12px 28px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;transition:background 140ms,color 140ms}.ds-btn-secondary:hover{background:#141414;color:#fff}.ds-btn-secondary:focus-visible{outline:3px solid #141414;outline-offset:3px}"
+    },
+    {
+      "name": "Scene Poster",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Plakat der nächsten Szene.",
+      "html": "<div class=\"ds-poster\"><p class=\"ds-poster-es\" lang=\"es\">En el café</p><p class=\"ds-poster-de\">Einheit 2: Im Café bestellen</p></div>",
+      "css": ".ds-poster{background:#ffc700;color:#141414;padding:40px;box-shadow:6px 6px 0 0 rgb(20 20 20/.9)}.ds-poster-es{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:72px;line-height:.93;margin:0}.ds-poster-de{font-weight:700;font-size:22px;margin:16px 0 0}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Globale Tintenleiste.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-active\">Heute</a><a class=\"ds-nav-link\">Einheiten</a><a class=\"ds-nav-link\">Wiederholung</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;background:#141414;padding:0 16px}.ds-nav-link{position:relative;display:inline-flex;min-height:44px;align-items:center;padding:0 10px;color:rgb(255 255 255/.7);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.ds-nav-link:hover{color:#fff}.ds-active{color:#fff;box-shadow:inset 0 -3px 0 #ffc700}"
+    },
+    {
+      "name": "Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Papierbogen für Lerninhalte.",
+      "html": "<div class=\"ds-sheet\">Du möchtest einen Kaffee bestellen.</div>",
+      "css": ".ds-sheet{background:#fff;border:2px solid #141414;box-shadow:4px 4px 0 0 #141414;padding:40px;font-size:24px;font-weight:700;color:#141414}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cartel de la Movida",
+    "overview": "HablaFlow sieht aus wie eine Wand mit spanischen Film- und Konzertplakaten der 80er. Jede Lerneinheit ist eine Szene mit eigenem, vollflächig gedrucktem Plakat. Lerninhalte stehen auf weißen Papierbögen mit Tintenkante; Steuerelemente sind schwarze Tintenblöcke.",
+    "keyCharacteristics": [
+      "Vollflächige Plakatfarbe pro Szene, Weiß nur für Lerninhalte",
+      "Schmale, schwarze Archivo-Versalien als Plakatschrift; Spanisch steht groß, Deutsch darunter",
+      "Eckige Formen, harte Klebeschatten, Tintenkanten",
+      "Der Stempel „HECHO“ als einziges Erfolgssymbol",
+      "Schwarze Steuerelemente, die sich beim Hover auf einen gelben Schatten heben"
+    ],
+    "rules": [
+      {
+        "name": "The Paired Ink Rule",
+        "body": "Jede Plakatfarbe hat genau eine Textfarbe mit mindestens 4,5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Poster Owns The Color Rule",
+        "body": "Plakatfarbe füllt ganze Flächen und wird nie für Buttons oder verstreute Akzente verwendet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spanish Leads Rule",
+        "body": "Auf Plakaten steht der spanische Titel in Display-Größe; der deutsche folgt darunter.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Keine Etikettzeile über einer Überschrift.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Blur Rule",
+        "body": "Schatten haben keine Unschärfe.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do jeder neuen Einheit die nächste Szenenfarbe aus sceneColors(index) geben.",
+      "Do Lerninhalte immer auf Papier (sheet) setzen.",
+      "Do Erfolg mit dem Stempel und Fortschritt als Wand oder Segmentleiste zeigen.",
+      "Do prefers-reduced-motion respektieren."
+    ],
+    "donts": [
+      "Don't Spielmechaniken einführen (XP, Streaks, Level, Ranglisten).",
+      "Don't runde Karten, weiche Schatten oder Verläufe verwenden.",
+      "Don't Plakatfarben für Buttons oder als verstreute Akzente einsetzen.",
+      "Don't Etikett- oder Eyebrow-Zeilen über Überschriften setzen.",
+      "Don't Emoji oder Unicode-Zeichen als Icons verwenden."
+    ]
+  }
+}

@@ -23,7 +23,7 @@ function HighlightedLine({ text, examples }: { text: string; examples: string[] 
     <>
       {parts.map((part, index) =>
         index % 2 === 1 ? (
-          <mark key={index} className="rounded bg-amber-100 px-0.5 font-medium text-amber-950">
+          <mark key={index} className="bg-amarillo px-0.5 font-semibold text-ink">
             {part}
           </mark>
         ) : (
@@ -40,7 +40,7 @@ function PatternCard({ unit, pattern }: { unit: LearningUnit; pattern: UnitPatte
   );
   return (
     <section
-      className="rounded-2xl bg-white p-6 shadow-sm"
+      className="border-t-2 border-ink pt-5"
       aria-labelledby={`${pattern.id}-frame`}
     >
       <h3
@@ -60,7 +60,7 @@ function PatternCard({ unit, pattern }: { unit: LearningUnit; pattern: UnitPatte
               <li
                 key={index}
                 lang="es"
-                className="rounded-xl bg-stone-50 px-4 py-3 text-base leading-relaxed text-stone-900"
+                className="bg-ground px-4 py-3 text-base leading-relaxed text-stone-900"
               >
                 <HighlightedLine text={line.es} examples={pattern.dialogueExamples} />
               </li>
@@ -75,7 +75,7 @@ function PatternCard({ unit, pattern }: { unit: LearningUnit; pattern: UnitPatte
 export default function NoticeStep({ unit, onNext }: NoticeStepProps) {
   return (
     <div className="space-y-4">
-      <h2 data-step-heading tabIndex={-1} className="text-xl font-semibold text-stone-900">
+      <h2 data-step-heading tabIndex={-1} className="font-display text-[2.75rem] text-ink focus:outline-none">
         Bemerken
       </h2>
       {unit.patterns.map((pattern) => (

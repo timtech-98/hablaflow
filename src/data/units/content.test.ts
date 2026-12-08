@@ -13,9 +13,9 @@ function normalize(value: string): string {
 }
 
 describe("unit content integrity", () => {
-  it("has 6 units with unique ids", () => {
-    expect(units).toHaveLength(6);
-    expect(new Set(units.map((u) => u.id)).size).toBe(6);
+  it("has 12 units with unique ids", () => {
+    expect(units).toHaveLength(12);
+    expect(new Set(units.map((u) => u.id)).size).toBe(12);
   });
 
   it("item ids are unique across all units and the existing content", () => {

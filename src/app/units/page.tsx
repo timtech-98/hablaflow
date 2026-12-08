@@ -5,6 +5,8 @@ import Link from "next/link";
 import { units } from "@/data/units";
 import { loadUnitProgress, getNextUnit, isCompleted } from "@/lib/units/progress";
 import type { UnitProgress } from "@/lib/units/progress";
+import { sceneColors, sceneNumber } from "@/components/poster/scene";
+import Stamp from "@/components/poster/Stamp";
 
 export default function UnitsPage() {
   const [progress, setProgress] = useState<UnitProgress | null>(null);
@@ -16,62 +18,78 @@ export default function UnitsPage() {
 
   // Loading — consistent background, no false content
   if (progress === null) {
-    return <div className="min-h-dvh bg-stone-50" />;
+    return <div className="min-h-[calc(100dvh-3.5rem)] bg-ground" />;
   }
 
   const nextUnit = getNextUnit(units, progress);
+  const doneCount = units.filter((unit) => isCompleted(progress, unit.id)).length;
 
   return (
-    <div className="min-h-dvh bg-stone-50 px-4 py-6">
-      <main className="mx-auto w-full max-w-md">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center rounded-lg text-sm text-stone-500 transition-colors hover:text-stone-700"
-        >
-          ← Heute
-        </Link>
+    <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-16 sm:px-6 lg:pt-10">
+      <Link
+        href="/"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-stone-600 transition-colors hover:text-ink"
+      >
+        ← Heute
+      </Link>
 
-        <h1 className="mt-2 text-2xl font-semibold text-stone-900">
-          Lerneinheiten
-        </h1>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <h1 className="font-display text-[clamp(3.25rem,8vw,6rem)] text-ink">Lerneinheiten</h1>
+        <p className="font-label pb-2 text-sm text-stone-600">
+          {doneCount} von {units.length} geschafft
+        </p>
+      </div>
+      <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-700">
+        Jede Einheit ist eine Alltagsszene – mal in Spanien, mal in Lateinamerika, von Costa Rica
+        über Panamá und die Karibik bis Nicaragua: Du hörst einen Dialog, entdeckst die
+        Satzmuster, bildest eigene Sätze und spielst die Szene am Ende selbst. Du lernst
+        europäisches Spanisch; was man in Lateinamerika anders sagt, wird erklärt und zählt
+        ebenfalls als richtig.
+      </p>
 
-        <ul className="mt-6 space-y-3">
-          {units.map((unit, index) => {
-            const done = isCompleted(progress, unit.id);
-            const isNext = nextUnit?.id === unit.id;
-            return (
-              <li key={unit.id}>
-                <Link
-                  href={`/units/${unit.id}`}
-                  className="block rounded-2xl bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {units.map((unit, index) => {
+          const done = isCompleted(progress, unit.id);
+          const isNext = nextUnit?.id === unit.id;
+          const colors = sceneColors(index);
+          return (
+            <li key={unit.id}>
+              <Link
+                href={`/units/${unit.id}`}
+                className={`group relative flex min-h-[22rem] flex-col overflow-hidden p-6 shadow-paste transition-transform duration-200 ease-out hover:-translate-y-1 hover:-rotate-[0.6deg] ${colors.bg} ${colors.fg}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-display pointer-events-none absolute -right-3 -bottom-8 text-[11rem] opacity-10 select-none"
                 >
-                  <span className="flex items-start justify-between gap-3">
-                    <span className="text-sm text-stone-500">
-                      Einheit {index + 1}
+                  {sceneNumber(index)}
+                </span>
+                <span className="relative flex min-h-7 items-start justify-end gap-3">
+                  <span className="sr-only">Einheit {index + 1}</span>
+                  {done && <span className="sr-only">Erledigt</span>}
+                  {isNext && (
+                    <span className="font-label bg-ink px-2 py-1 text-[0.7rem] text-white">
+                      Als Nächstes
                     </span>
-                    {done && (
-                      <span className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700">
-                        <span aria-hidden="true">✓ </span>Erledigt
-                      </span>
-                    )}
-                    {isNext && (
-                      <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900">
-                        Als Nächstes
-                      </span>
-                    )}
+                  )}
+                </span>
+                <span lang="es" className="font-display relative mt-auto pt-10 text-[2.6rem] leading-[1] [overflow-wrap:break-word] [hyphens:manual]">
+                  {unit.titleEs}
+                </span>
+                <span className="relative mt-3 block text-lg font-bold">{unit.titleDe}</span>
+                <span className={`relative mt-1 line-clamp-3 block text-sm leading-relaxed ${colors.fgMuted}`}>
+                  {unit.goalDe}
+                </span>
+                {done && (
+                  <span className="absolute top-5 right-5">
+                    <Stamp cut={colors.hex} />
                   </span>
-                  <span className="mt-1 block text-lg font-semibold text-stone-900">
-                    {unit.titleDe}
-                  </span>
-                  <span className="mt-1 line-clamp-2 block text-sm text-stone-600">
-                    {unit.goalDe}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </main>
-    </div>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </main>
   );
 }

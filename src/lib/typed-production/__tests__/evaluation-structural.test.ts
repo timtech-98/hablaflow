@@ -69,8 +69,8 @@ describe("evaluateTypedAnswer structural matching", () => {
 
   it("accepts every declared candidate for every eligible item", async () => {
     const { allItems } = await import("@/data/content");
-    const { TYPED_PRODUCTION_EXCLUDED_IDS } = await import("../session");
-    const excluded = new Set<string>(TYPED_PRODUCTION_EXCLUDED_IDS);
+    const { SPEAK_ONLY_IDS } = await import("@/lib/review/practice");
+    const excluded = new Set<string>(SPEAK_ONLY_IDS);
     const eligible = allItems.filter((item) => !excluded.has(item.id));
 
     expect(eligible).toHaveLength(allItems.length - excluded.size);

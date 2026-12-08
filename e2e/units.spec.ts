@@ -4,18 +4,18 @@ const REVIEW_KEY = "hablaflow:voc-001:v1";
 const UNIT_KEY = "hablaflow:units:v1";
 
 test.describe("UNIT-001-T1: /units list and Today unit section", () => {
-  test("fresh learner: Today leads with the unit, /units lists 6 units", async ({ page }) => {
+  test("fresh learner: Today leads with the unit, /units lists 12 units", async ({ page }) => {
     await page.goto("/");
     const start = page.getByRole("link", { name: "Einheit starten", exact: true });
     await expect(start).toBeVisible();
     await expect(start).toHaveAttribute("href", "/units/u01");
     await expect(page.getByText("Einheit 1: Sich vorstellen")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Heute lernen" })).toBeVisible();
+    await expect(page.getByText("Noch nichts zu wiederholen.")).toBeVisible();
 
     await page.getByRole("link", { name: "Alle Lerneinheiten →" }).click();
     await expect(page).toHaveURL(/\/units$/);
     await expect(page.getByRole("heading", { name: "Lerneinheiten" })).toBeVisible();
-    await expect(page.getByRole("listitem")).toHaveCount(6);
+    await expect(page.getByRole("listitem")).toHaveCount(12);
     await expect(page.getByText("Als Nächstes")).toHaveCount(1);
 
     await page.getByRole("link", { name: "← Heute" }).click();
@@ -33,7 +33,7 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
     await expect(page.getByText("Einheit 2: Im Café bestellen")).toBeVisible();
   });
 
-  test("due review items keep 'Heute lernen' as the primary action", async ({ page }) => {
+  test("due review items make 'Jetzt wiederholen' the primary action", async ({ page }) => {
     await page.addInitScript(
       (d) => localStorage.setItem(d.key, JSON.stringify(d.value)),
       {
@@ -55,14 +55,14 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
       },
     );
     await page.goto("/");
-    await expect(page.getByRole("link", { name: "Heute lernen" })).toHaveClass(/bg-amber-600/);
+    await expect(page.getByRole("link", { name: "Jetzt wiederholen" })).toHaveAttribute("data-variant", "primary");
     await expect(page.getByRole("link", { name: "Einheit starten →" })).toBeVisible();
   });
 
-  test("unit review items stay out of /review until scheduled", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("link", { name: "Heute lernen" }).click();
-    await expect(page.getByText("1 von 3")).toBeVisible();
+  test("nothing scheduled: /review explains the path and links the next unit", async ({ page }) => {
+    await page.goto("/review");
+    await expect(page.getByRole("heading", { name: "Noch nichts zu wiederholen." })).toBeVisible();
+    await expect(page.getByRole("link", { name: /starten$/ })).toHaveAttribute("href", "/units/u01");
   });
 
   test("320px: no horizontal overflow, 44px targets on Today and /units", async ({ page }) => {
