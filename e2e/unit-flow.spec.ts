@@ -188,7 +188,7 @@ test.describe("UNIT-001-T3: unit flow steps 4-6", () => {
 
     // /units and Today
     await page.goto("/units");
-    await expect(page.getByText("Erledigt")).toHaveCount(1);
+    await expect(page.getByText("Erledigt", { exact: true })).toHaveCount(1);
     await page.goto("/");
     await expect(page.getByText("Einheit 2: Im Café bestellen")).toBeVisible();
   });

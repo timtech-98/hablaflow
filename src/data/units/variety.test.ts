@@ -81,12 +81,13 @@ describe("VAR-002 European model, Latin American accepted", () => {
     expect(rejectedForms(formsBefore as Record<string, string[]>, allItems)).toEqual([]);
   });
 
-  it("new units (CONT-001) alternate their main scene between Spain and Latin America", () => {
-    const spain = /\b(Sevilla|Valencia|Madrid|Bilbao|Málaga|Barcelona|Salamanca)\b/;
+  it("new units (CONT-001, CONT-002) alternate their main scene between Spain and Latin America", () => {
+    const spain = /\b(Sevilla|Valencia|Madrid|Bilbao|Málaga|Barcelona|Salamanca|Coruña)\b/;
     const newUnits = units.filter((unit) => Number(unit.id.slice(1)) >= 7);
-    expect(newUnits.map((unit) => spain.test(unit.scenarioDe))).toEqual([true, false, true, false, true, false]);
+    const alternating = newUnits.map((_, index) => index % 2 === 0);
+    expect(newUnits.map((unit) => spain.test(unit.scenarioDe))).toEqual(alternating);
     // and the role-play is set on the other side of the Atlantic
-    expect(newUnits.map((unit) => spain.test(unit.rolePlay.introDe))).toEqual([false, true, false, true, false, true]);
+    expect(newUnits.map((unit) => spain.test(unit.rolePlay.introDe))).toEqual(alternating.map((spainFirst) => !spainFirst));
   });
 
   it("every form accepted after VAR-001 (Latin American model) is still accepted", () => {

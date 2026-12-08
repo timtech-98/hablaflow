@@ -12,8 +12,14 @@ import { unit09 } from "./u09-piso";
 import { unit10 } from "./u10-tiempo-libre";
 import { unit11 } from "./u11-transporte";
 import { unit12 } from "./u12-farmacia";
+import { unit13 } from "./u13-oficina";
+import { unit14 } from "./u14-viaje";
+import { unit15 } from "./u15-planes";
+import { unit16 } from "./u16-mercado";
+import { unit17 } from "./u17-problema";
+import { unit18 } from "./u18-charla";
 
-/** All learning units in recommended order (European Spanish model, Latin American forms accepted, A1; ADR-010). */
+/** All learning units in recommended order (European Spanish model, Latin American forms accepted; A1 u01–u12, A2 u13–u18; ADR-010). */
 export const units: readonly LearningUnit[] = [
   unit01,
   unit02,
@@ -27,6 +33,12 @@ export const units: readonly LearningUnit[] = [
   unit10,
   unit11,
   unit12,
+  unit13,
+  unit14,
+  unit15,
+  unit16,
+  unit17,
+  unit18,
 ];
 
 /** Every drill and role-play item of a unit. */

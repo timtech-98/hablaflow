@@ -176,7 +176,7 @@ Planned order only. Each slice needs its own spec and human acceptance before im
 | 6 | **FLOW-001 — Ein Lernweg** ([spec](../specs/features/FLOW-001.md), [ADR-008](../docs/decisions/ADR-008.md)) | PASS (automated) — awaiting human acceptance | Units are the only path; one mixed review (Hören/Schreiben/Sprechen); nav Heute · Einheiten · Wiederholen |
 | 7 | VAR-001 — Latin American variety for all content + TTS/ASR voice ([ADR-009](../docs/decisions/ADR-009.md), [task](VAR-001.md)) | PASS (automated) — awaiting human acceptance | Spain forms accepted with contrast notes; scenes across Latin America, focus Costa Rica, Panamá, Caribbean, Nicaragua |
 | 7b | VAR-002 — European Spanish as model, Latin American forms accepted and explained ([ADR-010](../docs/decisions/ADR-010.md), [task](VAR-002.md)) | PASS (automated) — awaiting human acceptance | Spain model answers; Latin American scenes stay; TTS/ASR es-ES first |
-| 8 | CONT-001 — six new A1 units u07–u12 ([spec](../specs/features/CONT-001.md), [task](CONT-001.md)); later batches CONT-002… (A2) | CONT-001 PASS (automated) — awaiting human acceptance; A2 batch FAIL — not started | Familie, Tagesablauf, Wohnen, Freizeit, Unterwegs, Arzt; A2: Reise erzählen, Beruf, Pläne, Probleme lösen, Markt, Smalltalk |
+| 8 | CONT-001 — six new A1 units u07–u12 ([spec](../specs/features/CONT-001.md), [task](CONT-001.md)); A2 batch [CONT-002](CONT-002.md) u13–u18 | CONT-001 and CONT-002 PASS (automated) — awaiting human acceptance | Familie, Tagesablauf, Wohnen, Freizeit, Unterwegs, Arzt; A2: Reise erzählen, Beruf, Pläne, Probleme lösen, Markt, Smalltalk |
 | 9 | SPK-002 — AI conversation partner (with evals) | FAIL — not planned | Role-play; needs API, evals, privacy ADR |
 
 ## Decisions

@@ -68,7 +68,7 @@ export interface LearningUnit {
   scenarioDe: string;
   /** German can-do goal: "Nach dieser Einheit kannst du …". */
   goalDe: string;
-  cefrLevel: "A1";
+  cefrLevel: "A1" | "A2";
   /** German label of the partner role, e.g. "Kellnerin". */
   partnerRoleDe: string;
   /** Step 1: input dialogue (6–10 lines). */

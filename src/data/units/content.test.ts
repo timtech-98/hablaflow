@@ -13,9 +13,17 @@ function normalize(value: string): string {
 }
 
 describe("unit content integrity", () => {
-  it("has 12 units with unique ids", () => {
-    expect(units).toHaveLength(12);
-    expect(new Set(units.map((u) => u.id)).size).toBe(12);
+  it("has 18 units with unique ids", () => {
+    expect(units).toHaveLength(18);
+    expect(new Set(units.map((u) => u.id)).size).toBe(18);
+  });
+
+  it("orders A1 before A2 and gives every item its unit's level", () => {
+    const levels = units.map((u) => u.cefrLevel);
+    expect(levels).toEqual([...Array(12).fill("A1"), ...Array(6).fill("A2")]);
+    for (const unit of units) {
+      for (const item of unitItems(unit)) expect(item.cefrLevel, item.id).toBe(unit.cefrLevel);
+    }
   });
 
   it("item ids are unique across all units and the existing content", () => {

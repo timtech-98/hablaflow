@@ -4,7 +4,7 @@ const REVIEW_KEY = "hablaflow:voc-001:v1";
 const UNIT_KEY = "hablaflow:units:v1";
 
 test.describe("UNIT-001-T1: /units list and Today unit section", () => {
-  test("fresh learner: Today leads with the unit, /units lists 12 units", async ({ page }) => {
+  test("fresh learner: Today leads with the unit, /units lists 18 units", async ({ page }) => {
     await page.goto("/");
     const start = page.getByRole("link", { name: "Einheit starten", exact: true });
     await expect(start).toBeVisible();
@@ -15,7 +15,7 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
     await page.getByRole("link", { name: "Alle Lerneinheiten →" }).click();
     await expect(page).toHaveURL(/\/units$/);
     await expect(page.getByRole("heading", { name: "Lerneinheiten" })).toBeVisible();
-    await expect(page.getByRole("listitem")).toHaveCount(12);
+    await expect(page.getByRole("listitem")).toHaveCount(18);
     await expect(page.getByText("Als Nächstes")).toHaveCount(1);
 
     await page.getByRole("link", { name: "← Heute" }).click();
