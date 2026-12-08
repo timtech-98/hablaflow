@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { units } from "../src/data/units";
 
 const REVIEW_KEY = "hablaflow:voc-001:v1";
 const UNIT_KEY = "hablaflow:units:v1";
 
 test.describe("UNIT-001-T1: /units list and Today unit section", () => {
-  test("fresh learner: Today leads with the unit, /units lists 18 units", async ({ page }) => {
+  test("fresh learner: Today leads with the unit, /units lists every unit and repaso", async ({ page }) => {
     await page.goto("/");
     const start = page.getByRole("link", { name: "Einheit starten", exact: true });
     await expect(start).toBeVisible();
@@ -15,7 +16,8 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
     await page.getByRole("link", { name: "Alle Lerneinheiten →" }).click();
     await expect(page).toHaveURL(/\/units$/);
     await expect(page.getByRole("heading", { name: "Lerneinheiten" })).toBeVisible();
-    await expect(page.getByRole("listitem")).toHaveCount(18);
+    await expect(page.getByRole("listitem")).toHaveCount(units.length);
+    await expect(page.getByText("Repaso", { exact: true })).toHaveCount(units.filter((u) => u.kind === "repaso").length);
     await expect(page.getByText("Als Nächstes")).toHaveCount(1);
 
     await page.getByRole("link", { name: "← Heute" }).click();
@@ -30,7 +32,7 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
     await page.goto("/units");
     await expect(page.getByText(/Erledigt/)).toHaveCount(1);
     await page.goto("/");
-    await expect(page.getByText("Einheit 2: Im Café bestellen")).toBeVisible();
+    await expect(page.getByText("Einheit 2: Über die Familie sprechen")).toBeVisible();
   });
 
   test("due review items make 'Jetzt wiederholen' the primary action", async ({ page }) => {

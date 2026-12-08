@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItemA2 as item } from "./helpers";
+import { unitItemA2 as item, unitWordA2, formDrillA2 } from "./helpers";
 
 export const unit14: LearningUnit = {
   id: "u14",
@@ -22,6 +22,18 @@ export const unit14: LearningUnit = {
     { speaker: "learner", es: "El domingo visitamos otra isla y volvimos por la tarde.", de: "Am Sonntag haben wir eine andere Insel besucht und sind am Nachmittag zurückgefahren." },
     { speaker: "partner", es: "¡Qué envidia! ¿Te gustó?", de: "Wie beneidenswert! Hat es dir gefallen?" },
     { speaker: "learner", es: "Sí, me gustó muchísimo. Fue el mejor viaje del año.", de: "Ja, sehr. Es war die beste Reise des Jahres." },
+  ],
+  vocabulary: [
+    unitWordA2("u14-w01", "die Reise", "el viaje"),
+    unitWordA2("u14-w02", "der Strand", "la playa"),
+    unitWordA2("u14-w03", "die Insel", "la isla"),
+    unitWordA2("u14-w04", "das Museum", "el museo"),
+    unitWordA2("u14-w05", "das Wochenende", "el fin de semana"),
+    unitWordA2("u14-w06", "die Ferien, der Urlaub", "las vacaciones"),
+    unitWordA2("u14-w07", "der Sommer", "el verano"),
+    unitWordA2("u14-w08", "gestern Abend", "anoche"),
+    unitWordA2("u14-w09", "gestern", "ayer"),
+    unitWordA2("u14-w10", "die Stadt", "la ciudad"),
   ],
   comprehension: [
     {
@@ -132,6 +144,27 @@ export const unit14: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "ir",
+    meaningDe: "gehen, fahren",
+    tenseDe: "Indefinido",
+    forms: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+    noteDe:
+      "Dieselben Formen hat „ser“ im Indefinido: fue = er ging oder es war. Ohne Akzent.",
+    drills: [
+      formDrillA2("u14-f-d1", "ir", "wir", "___ a la playa.", "Fuimos a la playa.", "fuimos", ["Nosotros fuimos a la playa."]),
+      formDrillA2("u14-f-d2", "ir", "ihr", "¿Adónde ___ de vacaciones?", "¿Adónde fuisteis de vacaciones?", "fuisteis", ["¿Adónde fueron de vacaciones?"], "In Lateinamerika sagt man „ustedes fueron“ statt „vosotros fuisteis“ – beides zählt."),
+      formDrillA2("u14-f-d3", "ir", "sie (Mehrzahl)", "Mis padres ___ a Cuba.", "Mis padres fueron a Cuba.", "fueron"),
+      formDrillA2("u14-f-d4", "ir", "er/sie", "Mi hermana ___ a Granada.", "Mi hermana fue a Granada.", "fue"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl von deiner letzten Reise: Wohin bist du gefahren, was hast du gemacht, und wie war es?",
+    modelEs:
+      "El verano pasado fui a Portugal con unos amigos. Primero visitamos Lisboa y luego fuimos a la playa. Un día comimos un pescado buenísimo en un restaurante pequeño. Fue un viaje muy bonito. Me gustó mucho.",
+    modelDe:
+      "Letzten Sommer bin ich mit Freunden nach Portugal gefahren. Zuerst haben wir Lissabon besichtigt, dann sind wir an den Strand gefahren. Eines Tages haben wir in einem kleinen Restaurant super leckeren Fisch gegessen. Es war eine sehr schöne Reise. Sie hat mir sehr gefallen.",
   },
   reviewItemIds: ["u14-r1", "u14-r2", "u14-r3", "u14-r4", "u14-r5", "u14-p2-d1", "u14-p3-d2"],
 };

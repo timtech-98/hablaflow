@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit07: LearningUnit = {
   id: "u07",
@@ -22,6 +22,18 @@ export const unit07: LearningUnit = {
     { speaker: "learner", es: "¿Y tienes nietos?", de: "Und hast du Enkel?" },
     { speaker: "partner", es: "Sí, dos. Mis nietos son mi alegría.", de: "Ja, zwei. Meine Enkel sind meine ganze Freude." },
     { speaker: "learner", es: "¡Qué bonito!", de: "Wie schön!" },
+  ],
+  vocabulary: [
+    unitWord("u07-w01", "die Familie", "la familia"),
+    unitWord("u07-w02", "der Bruder", "el hermano"),
+    unitWord("u07-w03", "die Schwester", "la hermana"),
+    unitWord("u07-w04", "die Geschwister", "los hermanos", [], "„Hermanos“ = Brüder oder Geschwister."),
+    unitWord("u07-w05", "die Mutter", "la madre", ["la mamá"], "In Lateinamerika sagt man im Alltag oft „la mamá“."),
+    unitWord("u07-w06", "der Vater", "el padre", ["el papá"], "In Lateinamerika sagt man im Alltag oft „el papá“."),
+    unitWord("u07-w07", "die Eltern", "los padres"),
+    unitWord("u07-w08", "die Tochter", "la hija"),
+    unitWord("u07-w09", "der Ehemann", "el marido", ["el esposo"], "In Lateinamerika sagt man eher „el esposo“."),
+    unitWord("u07-w10", "der Enkel", "el nieto"),
   ],
   comprehension: [
     {
@@ -122,6 +134,27 @@ export const unit07: LearningUnit = {
         ], "„Sobrinos“ = Neffen (oder Neffen und Nichten). „¡Qué chévere!“ sagt man in Panamá, Venezuela und Kolumbien – in Spanien eher „¡Qué guay!“."),
       },
     ],
+  },
+  forms: {
+    verb: "tener",
+    meaningDe: "haben",
+    tenseDe: "Präsens",
+    forms: ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
+    noteDe:
+      "Unregelmäßig: tengo – und e → ie bei tienes, tiene, tienen. Nosotros und vosotros bleiben regelmäßig.",
+    drills: [
+      formDrill("u07-f-d1", "tener", "wir", "___ dos hijos.", "Tenemos dos hijos.", "tenemos", ["Nosotros tenemos dos hijos."]),
+      formDrill("u07-f-d2", "tener", "ihr", "¿___ hermanos?", "¿Tenéis hermanos?", "tenéis", ["¿Vosotros tenéis hermanos?", "¿Tienen hermanos?", "¿Ustedes tienen hermanos?"], "In Lateinamerika sagt man „ustedes tienen“ statt „vosotros tenéis“ – beides zählt."),
+      formDrill("u07-f-d3", "tener", "sie (Mehrzahl)", "Mis abuelos ___ ochenta años.", "Mis abuelos tienen ochenta años.", "tienen"),
+      formDrill("u07-f-d4", "tener", "er/sie", "Mi hermana ___ dos hijas.", "Mi hermana tiene dos hijas.", "tiene"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl von deiner Familie: Wer gehört dazu, wie heißen alle, wie alt sind sie und wo wohnen sie?",
+    modelEs:
+      "Tengo una familia pequeña. Mi madre se llama Petra y tiene cincuenta y ocho años. Mi padre se llama Thomas. Tengo una hermana, Lena; tiene veintiséis años y vive en Múnich. No tengo hijos.",
+    modelDe:
+      "Ich habe eine kleine Familie. Meine Mutter heißt Petra und ist achtundfünfzig. Mein Vater heißt Thomas. Ich habe eine Schwester, Lena; sie ist sechsundzwanzig und wohnt in München. Ich habe keine Kinder.",
   },
   reviewItemIds: ["u07-r1", "u07-r2", "u07-r3", "u07-r4", "u07-p1-d2", "u07-p2-d2"],
 };

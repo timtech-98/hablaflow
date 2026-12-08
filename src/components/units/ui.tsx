@@ -95,3 +95,26 @@ export function StopIcon() {
     </svg>
   );
 }
+
+/** Opening line of the repeat round for missed items (LOOP-001). */
+export function RepeatIntro({ count, noun = "Sätze" }: { count: number; noun?: "Sätze" | "Wörter" }) {
+  const subject =
+    noun === "Wörter"
+      ? count === 1
+        ? "Dieses Wort saß"
+        : `Diese ${count} Wörter saßen`
+      : count === 1
+        ? "Dieser Satz saß"
+        : `Diese ${count} Sätze saßen`;
+  return (
+    <p
+      role="status"
+      className="flex items-start gap-2 bg-ground px-4 py-3 text-base leading-relaxed text-ink"
+    >
+      <StatusIcon kind="info" />
+      <span>
+        {subject} beim ersten Mal nicht. Noch ein Versuch, dann geht es weiter.
+      </span>
+    </p>
+  );
+}

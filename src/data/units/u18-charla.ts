@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItemA2 as item } from "./helpers";
+import { unitItemA2 as item, unitWordA2, formDrillA2 } from "./helpers";
 
 export const unit18: LearningUnit = {
   id: "u18",
@@ -22,6 +22,18 @@ export const unit18: LearningUnit = {
     { speaker: "learner", es: "Llevo dos semanas. Estoy aprendiendo mucho español.", de: "Seit zwei Wochen. Ich lerne gerade viel Spanisch." },
     { speaker: "partner", es: "¡Y hablás muy bien!", de: "Und du sprichst sehr gut!" },
     { speaker: "learner", es: "Gracias, eres muy amable.", de: "Danke, das ist sehr nett von dir." },
+  ],
+  vocabulary: [
+    unitWordA2("u18-w01", "die Hitze", "el calor"),
+    unitWordA2("u18-w02", "die Kälte", "el frío"),
+    unitWordA2("u18-w03", "die Luftfeuchtigkeit", "la humedad"),
+    unitWordA2("u18-w04", "das Wetter", "el tiempo", ["el clima"], "In Lateinamerika sagt man oft „el clima“."),
+    unitWordA2("u18-w05", "regnen", "llover"),
+    unitWordA2("u18-w06", "das Buch", "el libro"),
+    unitWordA2("u18-w07", "das Land", "el país"),
+    unitWordA2("u18-w08", "freundlich, nett", "amable"),
+    unitWordA2("u18-w09", "wunderschön", "precioso"),
+    unitWordA2("u18-w10", "ziemlich", "bastante"),
   ],
   comprehension: [
     {
@@ -135,6 +147,27 @@ export const unit18: LearningUnit = {
         ], "La ciudad ist weiblich → bonita."),
       },
     ],
+  },
+  forms: {
+    verb: "hacer",
+    meaningDe: "machen, tun",
+    tenseDe: "Präsens",
+    forms: ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"],
+    noteDe:
+      "Nur „hago“ ist unregelmäßig. Beim Wetter steht immer „hace“: hace calor, hace frío.",
+    drills: [
+      formDrillA2("u18-f-d1", "hacer", "ihr", "¿Qué ___ este fin de semana?", "¿Qué hacéis este fin de semana?", "hacéis", ["¿Qué hacen este fin de semana?"], "In Lateinamerika sagt man „ustedes hacen“ statt „vosotros hacéis“ – beides zählt."),
+      formDrillA2("u18-f-d2", "hacer", "wir", "___ un curso de español.", "Hacemos un curso de español.", "hacemos", ["Nosotros hacemos un curso de español."]),
+      formDrillA2("u18-f-d3", "hacer", "sie (Mehrzahl)", "Mis amigos ___ senderismo.", "Mis amigos hacen senderismo.", "hacen"),
+      formDrillA2("u18-f-d4", "hacer", "du", "¿Qué ___ en tu tiempo libre?", "¿Qué haces en tu tiempo libre?", "haces"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Smalltalk: Erzähl, wie das Wetter heute bei dir ist, was du gerade machst und wie du deine Stadt findest.",
+    modelEs:
+      "Hoy hace mucho frío aquí y está lloviendo. Estoy trabajando en casa y estoy tomando un té. Llevo tres años en esta ciudad. Me parece una ciudad tranquila y bonita.",
+    modelDe:
+      "Heute ist es hier sehr kalt, und es regnet. Ich arbeite gerade zu Hause und trinke einen Tee. Ich wohne seit drei Jahren in dieser Stadt. Ich finde sie ruhig und schön.",
   },
   reviewItemIds: ["u18-r1", "u18-r2", "u18-r3", "u18-r4", "u18-p1-d2", "u18-p2-d1", "u18-p3-d3"],
 };

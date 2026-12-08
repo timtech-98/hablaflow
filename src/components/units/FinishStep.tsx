@@ -7,6 +7,7 @@ import { completeUnit, persistUnitCompletion } from "@/lib/units/completion";
 import { loadUnitProgress } from "@/lib/units/progress";
 import { loadReviewData } from "@/lib/review/persistence";
 import type { LearningUnit } from "@/lib/units/types";
+import { unitItems } from "@/lib/units/items";
 import { PRIMARY_BUTTON, StatusIcon } from "./ui";
 import Stamp from "@/components/poster/Stamp";
 import { sceneColors } from "@/components/poster/scene";
@@ -21,21 +22,40 @@ type SaveState = "saving" | "saved" | "failed";
 
 const SECONDARY_LINK = "btn-secondary w-full";
 
-function reviewSentence(count: number): string {
-  if (count === 0) return "Alle Sätze dieser Einheit sind schon in deiner Wiederholung.";
-  if (count === 1) return "1 Satz kommt in 24 Stunden in deine Wiederholung.";
-  return `${count} Sätze kommen in 24 Stunden in deine Wiederholung.`;
+interface Planned {
+  scheduledCount: number;
+  /** Vocabulary items among `scheduledCount` (VOC-009); missed items are always sentences. */
+  wordCount?: number;
+  missedCount: number;
+}
+
+export function reviewSentence({ scheduledCount, wordCount = 0, missedCount: missed }: Planned): string {
+  if (scheduledCount === 0) return "Alles aus dieser Einheit ist schon in deiner Wiederholung.";
+  const count = scheduledCount - wordCount;
+  const parts = [
+    ...(count > 0 ? [count === 1 ? "1 Satz" : `${count} Sätze`] : []),
+    ...(wordCount > 0 ? [wordCount === 1 ? "1 Wort" : `${wordCount} Wörter`] : []),
+  ];
+  const verb = scheduledCount === 1 ? "kommt" : "kommen";
+  const lead = `${parts.join(" und ")} ${verb} in 24 Stunden in deine Wiederholung`;
+  if (missed === 0) return `${lead}.`;
+  if (count === 1) return `${lead} – der Satz saß heute noch nicht.`;
+  if (missed === 1) return `${lead}, darunter ein Satz, der heute noch nicht saß.`;
+  if (missed === count) return `${lead} – alle Sätze saßen heute noch nicht.`;
+  return `${lead}, darunter ${missed} Sätze, die heute noch nicht saßen.`;
 }
 
 export default function FinishStep({ unit, firstTry }: FinishStepProps) {
   const [state, setState] = useState<SaveState>("saving");
-  const [scheduledCount, setScheduledCount] = useState(0);
+  const [planned, setPlanned] = useState<Planned>({ scheduledCount: 0, wordCount: 0, missedCount: 0 });
   const running = useRef(false);
-  const plannedCount = useRef<number | null>(null);
+  const plannedRef = useRef<Planned | null>(null);
+  // Missed on the first try → also scheduled for tomorrow (LOOP-001, ADR-011).
+  const missedIds = Object.entries(firstTry)
+    .filter(([, ok]) => !ok)
+    .map(([id]) => id);
 
-  const total =
-    unit.patterns.reduce((sum, pattern) => sum + pattern.drills.length, 0) +
-    unit.rolePlay.turns.length;
+  const total = unitItems(unit).length;
   const correct = Object.values(firstTry).filter(Boolean).length;
 
   function save() {
@@ -44,16 +64,18 @@ export default function FinishStep({ unit, firstTry }: FinishStepProps) {
     running.current = true;
     const now = Date.now();
     try {
-      if (plannedCount.current === null) {
-        plannedCount.current = completeUnit(
+      if (plannedRef.current === null) {
+        const { scheduledCount, wordCount, missedCount } = completeUnit(
           unit,
           loadReviewData(),
           loadUnitProgress(),
           now,
-        ).scheduledCount;
+          missedIds,
+        );
+        plannedRef.current = { scheduledCount, wordCount, missedCount };
       }
-      persistUnitCompletion(unit, now);
-      setScheduledCount(plannedCount.current);
+      persistUnitCompletion(unit, now, missedIds);
+      setPlanned(plannedRef.current);
       setState("saved");
     } catch {
       running.current = false;
@@ -117,7 +139,7 @@ export default function FinishStep({ unit, firstTry }: FinishStepProps) {
         {state === "saved" && (
           <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-stone-800">
             <StatusIcon kind="check" />
-            <span>{reviewSentence(scheduledCount)}</span>
+            <span>{reviewSentence(planned)}</span>
           </p>
         )}
       </section>

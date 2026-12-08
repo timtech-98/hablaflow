@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 /**
  * Accepted ways to order „thing“: bare, the Spain forms „¿Me pone(s)…?“ /
@@ -39,6 +39,18 @@ export const unit02: LearningUnit = {
     { speaker: "partner", es: "Son quince soles.", de: "Das macht fünfzehn Soles." },
     { speaker: "learner", es: "Aquí tiene.", de: "Bitte schön." },
     { speaker: "partner", es: "Gracias. Ahorita se lo traigo a la mesa.", de: "Danke. Ich bringe es Ihnen gleich an den Tisch." },
+  ],
+  vocabulary: [
+    unitWord("u02-w01", "der Milchkaffee", "el café con leche"),
+    unitWord("u02-w02", "das Wasser", "el agua", [], "„Agua“ ist weiblich, steht aber mit „el“: el agua fría."),
+    unitWord("u02-w03", "der Orangensaft", "el zumo de naranja", ["el jugo de naranja"], "In Lateinamerika sagt man „el jugo“."),
+    unitWord("u02-w04", "die Flasche", "la botella"),
+    unitWord("u02-w05", "das Glas (zum Trinken)", "el vaso"),
+    unitWord("u02-w06", "der Tisch", "la mesa"),
+    unitWord("u02-w07", "der Kuchen", "la tarta", ["el pastel", "la torta"], "In Lateinamerika sagt man eher „el pastel“ oder „la torta“."),
+    unitWord("u02-w08", "der Toast (geröstetes Brot)", "la tostada"),
+    unitWord("u02-w09", "die Karte (zum Bezahlen)", "la tarjeta"),
+    unitWord("u02-w10", "bezahlen", "pagar"),
   ],
   comprehension: [
     {
@@ -209,6 +221,27 @@ export const unit02: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "querer",
+    meaningDe: "wollen, möchten",
+    tenseDe: "Präsens",
+    forms: ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"],
+    noteDe:
+      "e → ie in allen Formen außer nosotros und vosotros. Beim Bestellen klingt „quería“ (ich hätte gern) höflicher als „quiero“.",
+    drills: [
+      formDrill("u02-f-d1", "querer", "wir", "___ dos cafés con leche.", "Queremos dos cafés con leche.", "queremos", ["Nosotros queremos dos cafés con leche."]),
+      formDrill("u02-f-d2", "querer", "ihr", "¿Qué ___ tomar?", "¿Qué queréis tomar?", "queréis", ["¿Qué quieren tomar?"], "In Lateinamerika sagt man „ustedes quieren“ statt „vosotros queréis“ – beides zählt."),
+      formDrill("u02-f-d3", "querer", "sie (Mehrzahl)", "Mis amigos ___ un zumo de naranja.", "Mis amigos quieren un zumo de naranja.", "quieren", ["Mis amigos quieren un jugo de naranja."]),
+      formDrill("u02-f-d4", "querer", "er/sie", "Mi amiga ___ un té.", "Mi amiga quiere un té.", "quiere"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Du bist im Café. Bestell für dich und eine Freundin etwas zu trinken und zu essen, sag, dass das alles ist, und frag, was es kostet.",
+    modelEs:
+      "Hola, buenos días. ¿Me pone un café con leche, por favor? Y para mi amiga, un té. También quería un cruasán y una tostada. Nada más, gracias. ¿Cuánto es?",
+    modelDe:
+      "Hallo, guten Morgen. Bringen Sie mir bitte einen Milchkaffee? Und für meine Freundin einen Tee. Außerdem hätte ich gern ein Croissant und einen Toast. Das ist alles, danke. Was macht das?",
   },
   reviewItemIds: ["u02-r1", "u02-r2", "u02-r3", "u02-r4", "u02-p1-d2", "u02-p2-d1"],
 };

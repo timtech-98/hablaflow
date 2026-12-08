@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { speakSpanish } from "@/lib/listening/tts";
 import type { LearningUnit } from "@/lib/units/types";
 import PromptExercise, { type ExerciseResult } from "./PromptExercise";
-import { PRIMARY_BUTTON, PlayIcon, SMALL_BUTTON } from "./ui";
+import { PRIMARY_BUTTON, PlayIcon, RepeatIntro, SMALL_BUTTON } from "./ui";
 import { useTtsAvailable } from "./useTtsAvailable";
 
 interface RolePlayStepProps {
@@ -91,6 +91,11 @@ export default function RolePlayStep({
   const index = lines.length;
   const finished = index >= turns.length;
   const current = finished ? null : turns[index];
+  // Repeat round (LOOP-001): turns missed on the first try, once, after the conversation.
+  const [missed, setMissed] = useState<number[]>([]);
+  const [repeated, setRepeated] = useState(0);
+  const repeatTurn = finished && repeated < missed.length ? turns[missed[repeated]] : null;
+  const done = finished && repeatTurn == null;
 
   const ttsOk = useTtsAvailable();
   const [audioError, setAudioError] = useState(false);
@@ -99,8 +104,8 @@ export default function RolePlayStep({
   const nextRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (finished) nextRef.current?.focus();
-  }, [finished]);
+    if (done) nextRef.current?.focus();
+  }, [done]);
 
   useEffect(() => {
     if (ttsOk !== true || finished || autoPlayed.current === index) return;
@@ -122,7 +127,12 @@ export default function RolePlayStep({
 
   function complete(result: ExerciseResult) {
     onTurnResult(turns[index].learner.id, result.firstTry);
+    if (!result.firstTry) setMissed((previous) => [...previous, index]);
     setLines((previous) => [...previous, result.line]);
+  }
+
+  function completeRepeat() {
+    setRepeated((count) => count + 1);
   }
 
   return (
@@ -134,6 +144,11 @@ export default function RolePlayStep({
         {!finished && (
           <p className="text-sm font-medium text-stone-600">
             Runde {index + 1} von {turns.length}
+          </p>
+        )}
+        {repeatTurn && (
+          <p className="text-sm font-medium text-stone-600">
+            Noch einmal · {repeated + 1} von {missed.length}
           </p>
         )}
       </div>
@@ -177,7 +192,34 @@ export default function RolePlayStep({
         />
       )}
 
-      {finished && (
+      {repeatTurn && (
+        <section aria-labelledby="roleplay-repeat" className="space-y-4 border-t-2 border-ink pt-5">
+          <h3 id="roleplay-repeat" className="font-display text-3xl text-ink">
+            Noch einmal
+          </h3>
+          <RepeatIntro count={missed.length} />
+          <ul aria-label="Noch einmal">
+            <PartnerBubble
+              key={`repeat-${repeated}`}
+              label={unit.partnerRoleDe}
+              es={repeatTurn.partnerEs}
+              de={repeatTurn.partnerDe}
+              onReplay={ttsOk === true ? () => replay(repeatTurn.partnerEs) : undefined}
+            />
+          </ul>
+          <PromptExercise
+            key={`repeat-${repeatTurn.learner.id}`}
+            item={repeatTurn.learner}
+            retryMessage={RETRY_MESSAGE}
+            focusInputOnMount
+            showPrivacyNote={showPrivacyNote}
+            onPrivacyNoteShown={onPrivacyNoteShown}
+            onComplete={completeRepeat}
+          />
+        </section>
+      )}
+
+      {done && (
         <button ref={nextRef} type="button" onClick={onNext} className={PRIMARY_BUTTON}>
           Weiter
         </button>

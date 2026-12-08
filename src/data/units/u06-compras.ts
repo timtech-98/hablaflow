@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit06: LearningUnit = {
   id: "u06",
@@ -23,6 +23,18 @@ export const unit06: LearningUnit = {
     { speaker: "partner", es: "Perfecto. ¿Algo más?", de: "Perfekt. Noch etwas?" },
     { speaker: "learner", es: "Sí, ¿cuánto cuestan estos calcetines?", de: "Ja, was kosten diese Socken?" },
     { speaker: "partner", es: "Tres dólares el par.", de: "Drei Dollar das Paar." },
+  ],
+  vocabulary: [
+    unitWord("u06-w01", "das T-Shirt", "la camiseta", ["la playera", "la remera"], "In Mexiko „la playera“, in Argentinien „la remera“."),
+    unitWord("u06-w02", "die Größe (Kleidung)", "la talla"),
+    unitWord("u06-w03", "die Socken", "los calcetines", ["las medias"], "In vielen Ländern Lateinamerikas: „las medias“."),
+    unitWord("u06-w04", "die Jacke", "la chaqueta"),
+    unitWord("u06-w05", "die Schuhe", "los zapatos"),
+    unitWord("u06-w06", "der Pullover", "el jersey", ["el suéter"], "In Lateinamerika sagt man „el suéter“."),
+    unitWord("u06-w07", "die Hose", "los pantalones", ["el pantalón"], "Meist in der Mehrzahl: los pantalones."),
+    unitWord("u06-w08", "das Geschenk", "el regalo"),
+    unitWord("u06-w09", "die Umkleidekabine", "el probador"),
+    unitWord("u06-w10", "blau", "azul"),
   ],
   comprehension: [
     {
@@ -154,6 +166,27 @@ export const unit06: LearningUnit = {
         ], "Mehrere Dinge, männlich → quedan, los. In Costa Rica hörst du dazu oft „¡Pura vida!“ – Klasse, alles gut."),
       },
     ],
+  },
+  forms: {
+    verb: "buscar",
+    meaningDe: "suchen",
+    tenseDe: "Präsens",
+    forms: ["busco", "buscas", "busca", "buscamos", "buscáis", "buscan"],
+    noteDe:
+      "Regelmäßig auf -ar. Bei Dingen ohne „a“: busco una chaqueta – bei Personen mit „a“: busco a mi amiga.",
+    drills: [
+      formDrill("u06-f-d1", "buscar", "wir", "___ un regalo.", "Buscamos un regalo.", "buscamos", ["Nosotros buscamos un regalo."]),
+      formDrill("u06-f-d2", "buscar", "ihr", "¿Qué ___?", "¿Qué buscáis?", "buscáis", ["¿Qué buscan?"], "In Lateinamerika sagt man „ustedes buscan“ statt „vosotros buscáis“ – beides zählt."),
+      formDrill("u06-f-d3", "buscar", "sie (Mehrzahl)", "Mis padres ___ zapatos.", "Mis padres buscan zapatos.", "buscan"),
+      formDrill("u06-f-d4", "buscar", "er/sie", "Mi amiga ___ una chaqueta.", "Mi amiga busca una chaqueta.", "busca"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Du suchst in einem Laden etwas zum Anziehen. Sag, was du suchst, frag nach den Preisen und entscheide dich.",
+    modelEs:
+      "Hola, busco una chaqueta negra, de la talla M. ¿Cuánto cuesta esta? ¿Y cuánto cuestan los pantalones azules? Vale, la chaqueta me gusta mucho. Me la llevo.",
+    modelDe:
+      "Hallo, ich suche eine schwarze Jacke in Größe M. Wie viel kostet diese hier? Und wie viel kosten die blauen Hosen? Gut, die Jacke gefällt mir sehr. Ich nehme sie.",
   },
   reviewItemIds: ["u06-r1", "u06-r2", "u06-r3", "u06-r4", "u06-p1-d2", "u06-p3-d2"],
 };

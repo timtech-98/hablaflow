@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit10: LearningUnit = {
   id: "u10",
@@ -22,6 +22,18 @@ export const unit10: LearningUnit = {
     { speaker: "learner", es: "¡Sí, me encantaría! ¿A qué hora?", de: "Ja, sehr gern! Um wie viel Uhr?" },
     { speaker: "partner", es: "A las ocho, antes del calor.", de: "Um acht, bevor es heiß wird." },
     { speaker: "learner", es: "¡Perfecto! Hasta mañana.", de: "Perfekt! Bis morgen." },
+  ],
+  vocabulary: [
+    unitWord("u10-w01", "die Freizeit", "el tiempo libre"),
+    unitWord("u10-w02", "lesen", "leer"),
+    unitWord("u10-w03", "schwimmen", "nadar"),
+    unitWord("u10-w04", "der Sport", "el deporte"),
+    unitWord("u10-w05", "der Fußball", "el fútbol"),
+    unitWord("u10-w06", "tanzen", "bailar"),
+    unitWord("u10-w07", "kochen", "cocinar"),
+    unitWord("u10-w08", "die Gitarre", "la guitarra"),
+    unitWord("u10-w09", "das Kino", "el cine"),
+    unitWord("u10-w10", "das Konzert", "el concierto"),
   ],
   comprehension: [
     {
@@ -138,6 +150,27 @@ export const unit10: LearningUnit = {
         ], "„¡Vale!“ = okay (Spanien). In vielen Ländern Lateinamerikas sagt man „¡Dale!“."),
       },
     ],
+  },
+  forms: {
+    verb: "jugar",
+    meaningDe: "spielen",
+    tenseDe: "Präsens",
+    forms: ["juego", "juegas", "juega", "jugamos", "jugáis", "juegan"],
+    noteDe:
+      "u → ue – das einzige Verb mit diesem Wechsel. Spiele mit „a“: juego al tenis. In Lateinamerika oft ohne: juego tenis.",
+    drills: [
+      formDrill("u10-f-d1", "jugar", "wir", "___ al tenis los sábados.", "Jugamos al tenis los sábados.", "jugamos", ["Jugamos tenis los sábados.", "Nosotros jugamos al tenis los sábados."]),
+      formDrill("u10-f-d2", "jugar", "ihr", "¿___ al fútbol?", "¿Jugáis al fútbol?", "jugáis", ["¿Jugáis fútbol?", "¿Vosotros jugáis al fútbol?", "¿Juegan al fútbol?", "¿Juegan fútbol?", "¿Ustedes juegan al fútbol?"], "In Lateinamerika sagt man „ustedes juegan“ statt „vosotros jugáis“ – beides zählt."),
+      formDrill("u10-f-d3", "jugar", "sie (Mehrzahl)", "Mis hijos ___ al baloncesto.", "Mis hijos juegan al baloncesto.", "juegan", ["Mis hijos juegan baloncesto."]),
+      formDrill("u10-f-d4", "jugar", "er/sie", "Mi hermana ___ al fútbol.", "Mi hermana juega al fútbol.", "juega", ["Mi hermana juega fútbol."]),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl, was du in deiner Freizeit machst – und lade jemanden zu etwas ein.",
+    modelEs:
+      "En mi tiempo libre me gusta leer y nadar. Los domingos juego al fútbol con unos amigos. También toco un poco la guitarra. ¿Quieres venir al cine conmigo el sábado?",
+    modelDe:
+      "In meiner Freizeit lese und schwimme ich gern. Sonntags spiele ich mit Freunden Fußball. Außerdem spiele ich ein bisschen Gitarre. Willst du am Samstag mit mir ins Kino gehen?",
   },
   reviewItemIds: ["u10-r1", "u10-r2", "u10-r3", "u10-r4", "u10-p1-d1", "u10-p2-d2", "u10-p3-d1"],
 };

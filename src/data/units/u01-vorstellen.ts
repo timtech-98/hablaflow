@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit01: LearningUnit = {
   id: "u01",
@@ -22,6 +22,18 @@ export const unit01: LearningUnit = {
     { speaker: "learner", es: "Porque quiero hablar con la gente aquí.", de: "Weil ich mit den Leuten hier sprechen will." },
     { speaker: "partner", es: "¡Pero hablas muy bien!", de: "Du sprichst aber sehr gut!" },
     { speaker: "learner", es: "Gracias, pero hablo solo un poco.", de: "Danke, aber ich spreche nur ein bisschen." },
+  ],
+  vocabulary: [
+    unitWord("u01-w01", "die Leute", "la gente", [], "„La gente“ ist Einzahl: la gente es simpática."),
+    unitWord("u01-w02", "die Firma", "la empresa"),
+    unitWord("u01-w03", "Deutsch (die Sprache)", "el alemán"),
+    unitWord("u01-w04", "Englisch (die Sprache)", "el inglés"),
+    unitWord("u01-w05", "Spanisch (die Sprache)", "el español", [], "In Lateinamerika sagt man oft auch „el castellano“."),
+    unitWord("u01-w06", "sprechen", "hablar"),
+    unitWord("u01-w07", "ein bisschen", "un poco"),
+    unitWord("u01-w08", "Freut mich! (als Mann gesagt)", "encantado", ["encantada", "mucho gusto"], "Eine Frau sagt „encantada“. „Mucho gusto“ passt für alle."),
+    unitWord("u01-w09", "das erste Mal", "la primera vez"),
+    unitWord("u01-w10", "Deutschland", "Alemania"),
   ],
   comprehension: [
     {
@@ -158,6 +170,27 @@ export const unit01: LearningUnit = {
         ], "„¡Qué chévere!“ = Wie cool! – so sagt man in Panamá, Venezuela, Kolumbien und der Karibik."),
       },
     ],
+  },
+  forms: {
+    verb: "hablar",
+    meaningDe: "sprechen",
+    tenseDe: "Präsens",
+    forms: ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
+    noteDe:
+      "Regelmäßiges Verb auf -ar: Stamm habl- + o, as, a, amos, áis, an. Genauso: trabajar, estudiar, llamarse.",
+    drills: [
+      formDrill("u01-f-d1", "hablar", "wir", "___ alemán en casa.", "Hablamos alemán en casa.", "hablamos", ["Nosotros hablamos alemán en casa."]),
+      formDrill("u01-f-d2", "hablar", "ihr", "¿___ español?", "¿Habláis español?", "habláis", ["¿Vosotros habláis español?", "¿Hablan español?", "¿Ustedes hablan español?"], "In Lateinamerika sagt man „ustedes hablan“ statt „vosotros habláis“ – beides zählt."),
+      formDrill("u01-f-d3", "hablar", "sie (Mehrzahl)", "Mis padres ___ inglés.", "Mis padres hablan inglés.", "hablan"),
+      formDrill("u01-f-d4", "hablar", "er/sie", "Lucía ___ tres idiomas.", "Lucía habla tres idiomas.", "habla"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Stell dich vor: Wie heißt du, woher kommst du, wo wohnst du, welche Sprachen sprichst du und wo arbeitest du?",
+    modelEs:
+      "Hola, me llamo Jonas. Soy de Alemania, de Colonia, pero vivo en Berlín. Hablo alemán, inglés y un poco de español. Trabajo en una empresa de software.",
+    modelDe:
+      "Hallo, ich heiße Jonas. Ich komme aus Deutschland, aus Köln, aber ich wohne in Berlin. Ich spreche Deutsch, Englisch und ein bisschen Spanisch. Ich arbeite in einer Softwarefirma.",
   },
   reviewItemIds: ["u01-r2", "u01-r3", "u01-r4", "u01-p2-d2", "u01-p2-d3", "u01-p3-d1"],
 };

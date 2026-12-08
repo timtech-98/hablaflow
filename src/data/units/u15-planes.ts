@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItemA2 as item } from "./helpers";
+import { unitItemA2 as item, unitWordA2, formDrillA2 } from "./helpers";
 
 export const unit15: LearningUnit = {
   id: "u15",
@@ -22,6 +22,18 @@ export const unit15: LearningUnit = {
     { speaker: "learner", es: "Sí, quiero hacer el nivel B1 el año que viene.", de: "Ja, nächstes Jahr will ich das Niveau B1 machen." },
     { speaker: "partner", es: "Me parece una idea estupenda. ¡Escríbeme!", de: "Das finde ich eine super Idee. Schreib mir!" },
     { speaker: "learner", es: "¡Claro! Te voy a mandar fotos.", de: "Klar! Ich schicke dir Fotos." },
+  ],
+  vocabulary: [
+    unitWordA2("u15-w01", "der Plan", "el plan"),
+    unitWordA2("u15-w02", "der Kurs", "el curso"),
+    unitWordA2("u15-w03", "nächstes Jahr", "el año que viene", ["el próximo año", "el año próximo"]),
+    unitWordA2("u15-w04", "die Großeltern", "los abuelos"),
+    unitWordA2("u15-w05", "das Auto", "el coche", ["el carro", "el auto"], "In Lateinamerika sagt man „el carro“ oder „el auto“."),
+    unitWordA2("u15-w06", "die Nachricht", "el mensaje"),
+    unitWordA2("u15-w07", "die Idee", "la idea"),
+    unitWordA2("u15-w08", "das Niveau", "el nivel"),
+    unitWordA2("u15-w09", "morgen", "mañana"),
+    unitWordA2("u15-w10", "zusammen", "juntos"),
   ],
   comprehension: [
     {
@@ -157,6 +169,27 @@ export const unit15: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "pensar",
+    meaningDe: "denken; vorhaben",
+    tenseDe: "Präsens",
+    forms: ["pienso", "piensas", "piensa", "pensamos", "pensáis", "piensan"],
+    noteDe:
+      "e → ie außer bei nosotros und vosotros. „Pensar“ + Infinitiv = vorhaben.",
+    drills: [
+      formDrillA2("u15-f-d1", "pensar", "wir", "___ viajar en agosto.", "Pensamos viajar en agosto.", "pensamos", ["Nosotros pensamos viajar en agosto."]),
+      formDrillA2("u15-f-d2", "pensar", "ihr", "¿Qué ___ hacer?", "¿Qué pensáis hacer?", "pensáis", ["¿Qué piensan hacer?"], "In Lateinamerika sagt man „ustedes piensan“ statt „vosotros pensáis“ – beides zählt."),
+      formDrillA2("u15-f-d3", "pensar", "sie (Mehrzahl)", "Mis amigos ___ venir el sábado.", "Mis amigos piensan venir el sábado.", "piensan"),
+      formDrillA2("u15-f-d4", "pensar", "er/sie", "Mi hermana ___ estudiar en Madrid.", "Mi hermana piensa estudiar en Madrid.", "piensa"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl von deinen Plänen fürs Wochenende und fürs nächste Jahr.",
+    modelEs:
+      "Este fin de semana voy a visitar a mis padres. El sábado vamos a comer juntos. El año que viene pienso hacer un curso de español en Valencia. Quiero hablar mejor y conocer gente nueva.",
+    modelDe:
+      "Dieses Wochenende besuche ich meine Eltern. Am Samstag essen wir zusammen. Nächstes Jahr habe ich vor, einen Spanischkurs in Valencia zu machen. Ich will besser sprechen und neue Leute kennenlernen.",
   },
   reviewItemIds: ["u15-r1", "u15-r2", "u15-r3", "u15-r4", "u15-p1-d1", "u15-p2-d1", "u15-p3-d1"],
 };

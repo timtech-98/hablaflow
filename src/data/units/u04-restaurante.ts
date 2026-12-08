@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 /**
  * „De primero, quería la ensalada.“ and its accepted forms: every course
@@ -35,6 +35,18 @@ export const unit04: LearningUnit = {
     { speaker: "partner", es: "Sí, claro. ¿Y para tomar?", de: "Ja, natürlich. Und zu trinken?" },
     { speaker: "learner", es: "Agua sin gas, por favor.", de: "Stilles Wasser, bitte." },
     { speaker: "partner", es: "Perfecto. Ya se lo traigo.", de: "Perfekt. Ich bringe es Ihnen sofort." },
+  ],
+  vocabulary: [
+    unitWord("u04-w01", "die Suppe", "la sopa"),
+    unitWord("u04-w02", "das Gemüse", "las verduras", [], "Gemüse steht im Spanischen meist in der Mehrzahl."),
+    unitWord("u04-w03", "das Eis (zum Essen)", "el helado"),
+    unitWord("u04-w04", "der Fisch (als Essen)", "el pescado", [], "Lebender Fisch: el pez. Auf dem Teller: el pescado."),
+    unitWord("u04-w05", "das Hähnchen", "el pollo"),
+    unitWord("u04-w06", "der Nachtisch", "el postre"),
+    unitWord("u04-w07", "die Pommes", "las patatas fritas", ["las papas fritas"], "In Lateinamerika sagt man „las papas fritas“."),
+    unitWord("u04-w08", "der Salat (Gericht)", "la ensalada"),
+    unitWord("u04-w09", "das Brot", "el pan"),
+    unitWord("u04-w10", "die Rechnung", "la cuenta"),
   ],
   comprehension: [
     {
@@ -175,6 +187,27 @@ export const unit04: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "pedir",
+    meaningDe: "bestellen, bitten um",
+    tenseDe: "Präsens",
+    forms: ["pido", "pides", "pide", "pedimos", "pedís", "piden"],
+    noteDe:
+      "e → i in allen Formen außer nosotros und vosotros.",
+    drills: [
+      formDrill("u04-f-d1", "pedir", "wir", "___ la cuenta.", "Pedimos la cuenta.", "pedimos", ["Nosotros pedimos la cuenta."]),
+      formDrill("u04-f-d2", "pedir", "ihr", "¿Qué ___ de primero?", "¿Qué pedís de primero?", "pedís", ["¿Qué piden de primero?"], "In Lateinamerika sagt man „ustedes piden“ statt „vosotros pedís“ – beides zählt."),
+      formDrill("u04-f-d3", "pedir", "sie (Mehrzahl)", "Ellos siempre ___ pescado.", "Ellos siempre piden pescado.", "piden"),
+      formDrill("u04-f-d4", "pedir", "ich", "___ una ensalada.", "Pido una ensalada.", "pido"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl, was du gern isst und was nicht – und bestell dann ein ganzes Essen: Vorspeise, Hauptgericht und etwas zu trinken.",
+    modelEs:
+      "Me gusta mucho el pescado, pero no me gustan las patatas fritas. De primero quería una ensalada mixta. De segundo, la merluza a la plancha. ¿Puede ser con verduras? Y para beber, agua sin gas, por favor.",
+    modelDe:
+      "Ich mag Fisch sehr, aber ich mag keine Pommes. Als Vorspeise hätte ich gern einen gemischten Salat. Als Hauptgericht den gegrillten Seehecht. Geht das mit Gemüse? Und zu trinken stilles Wasser, bitte.",
   },
   reviewItemIds: ["u04-r1", "u04-r2", "u04-r3", "u04-r4", "u04-r5", "u04-p2-d3", "u04-p3-d2"],
 };

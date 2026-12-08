@@ -2,13 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { speakSpanish } from "@/lib/listening/tts";
-import {
-  isRecordingSupported,
-  startRecording,
-  type RecordingSession,
-} from "@/lib/units/recording";
 import type { LearningUnit } from "@/lib/units/types";
 import { OUTLINE_BUTTON, PRIMARY_BUTTON, PlayIcon, StopIcon } from "./ui";
+import { useRecorder } from "./useRecorder";
 import { useTtsAvailable } from "./useTtsAvailable";
 
 interface ShadowStepProps {
@@ -16,100 +12,41 @@ interface ShadowStepProps {
   onNext: () => void;
 }
 
-type RowState = "idle" | "starting" | "recording";
-
 export default function ShadowStep({ unit, onNext }: ShadowStepProps) {
   const lines = unit.rolePlay.turns.map((turn) => turn.learner.targetEs);
   const ttsOk = useTtsAvailable();
-  const [canRecord, setCanRecord] = useState<boolean | null>(null);
-  const [active, setActive] = useState<{ index: number; state: RowState } | null>(null);
-  const [recordings, setRecordings] = useState<Record<number, string>>({});
-  const [audioError, setAudioError] = useState(false);
-
-  const session = useRef<RecordingSession | null>(null);
-  const urls = useRef<Record<number, string>>({});
-  const player = useRef<HTMLAudioElement | null>(null);
+  const [speakError, setSpeakError] = useState(false);
   const mounted = useRef(true);
-  const attempt = useRef(0);
   const speakRun = useRef(0);
+  const recorder = useRecorder(() => {
+    speakRun.current += 1;
+  });
+  const { canRecord, recordings } = recorder;
+  const audioError = speakError || recorder.playError;
 
   useEffect(() => {
     mounted.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser APIs are only readable after mount
-    setCanRecord(isRecordingSupported());
     return () => {
       mounted.current = false;
-      attempt.current += 1;
       speakRun.current += 1;
-      session.current?.cancel();
-      session.current = null;
-      player.current?.pause();
-      player.current = null;
-      Object.values(urls.current).forEach((url) => URL.revokeObjectURL(url));
-      urls.current = {};
     };
   }, []);
 
   function listen(text: string) {
-    setAudioError(false);
+    setSpeakError(false);
+    recorder.stopPlayback();
     const id = ++speakRun.current;
     speakSpanish(text).catch((error: unknown) => {
       if (speakRun.current !== id || !mounted.current) return;
       if (/interrupted|canceled/i.test(String((error as Error)?.message ?? error))) return;
-      setAudioError(true);
+      setSpeakError(true);
     });
   }
 
-  async function beginRecording(index: number) {
-    speakRun.current += 1;
-    window.speechSynthesis?.cancel?.();
-    player.current?.pause();
-    const id = ++attempt.current;
-    setActive({ index, state: "starting" });
-    try {
-      const started = await startRecording();
-      if (!mounted.current || attempt.current !== id) {
-        started.cancel();
-        return;
-      }
-      session.current = started;
-      setActive({ index, state: "recording" });
-    } catch {
-      if (!mounted.current || attempt.current !== id) return;
-      setActive(null);
-      setCanRecord(false);
-    }
-  }
-
-  async function endRecording(index: number) {
-    const current = session.current;
-    if (!current) return;
-    session.current = null;
-    try {
-      const blob = await current.stop();
-      if (!mounted.current) return;
-      const previous = urls.current[index];
-      if (previous) URL.revokeObjectURL(previous);
-      const url = URL.createObjectURL(blob);
-      urls.current[index] = url;
-      setRecordings((all) => ({ ...all, [index]: url }));
-    } catch {
-      if (!mounted.current) return;
-      setCanRecord(false);
-    } finally {
-      if (mounted.current) setActive(null);
-    }
-  }
-
-  function playRecording(index: number) {
-    const url = urls.current[index];
-    if (!url) return;
-    window.speechSynthesis?.cancel?.();
-    player.current?.pause();
-    const audio = new Audio(url);
-    player.current = audio;
-    audio.play()?.catch?.(() => setAudioError(true));
-  }
+  const active = recorder.active === null ? null : { index: recorder.active.key, state: recorder.active.state };
+  const beginRecording = recorder.begin;
+  const endRecording = recorder.end;
+  const playRecording = recorder.play;
 
   return (
     <div className="space-y-4">
@@ -131,7 +68,7 @@ export default function ShadowStep({ unit, onNext }: ShadowStepProps) {
 
       <ol className="space-y-3">
         {lines.map((line, index) => {
-          const state = active?.index === index ? active.state : "idle";
+          const state = active?.index === index ? active.state : ("idle" as const);
           const otherBusy = active !== null && active.index !== index;
           return (
             <li key={index} className="border-t-2 border-ink pt-5">

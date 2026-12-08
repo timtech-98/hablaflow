@@ -10,7 +10,7 @@ import { shoppingItems } from "./shopping";
 import { hotelItems } from "./hotel";
 import { transportItems } from "./transport";
 import { socialItems } from "./social";
-import { unitReviewItems } from "@/data/units";
+import { unitPracticeItems, unitReviewItems } from "@/data/units";
 
 /**
  * All review items, in deterministic order.
@@ -57,7 +57,8 @@ export const stageItems: ReviewItem[] = [
 
 /**
  * Every schedulable item: stage items first, then learning-unit review items
- * (ADR-007 §1). Unit items are not in curriculum stages, so the stage-based
- * introduction never offers them; they enter the schedule on unit completion.
+ * (ADR-007 §1), then the other unit items (ADR-011). Unit items are not in
+ * curriculum stages; they enter the schedule on unit completion — review
+ * items always, the others only when missed on the first try.
  */
-export const allItems: ReviewItem[] = [...stageItems, ...unitReviewItems];
+export const allItems: ReviewItem[] = [...stageItems, ...unitReviewItems, ...unitPracticeItems];

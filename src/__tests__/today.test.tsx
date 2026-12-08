@@ -99,8 +99,8 @@ describe("Today (FLOW-001)", () => {
   it("shows the next not-completed unit", async () => {
     localStorage.setItem(UNIT_KEY, JSON.stringify({ version: 1, completed: { u01: { completedAt: 1 } } }));
     render(<Home />);
-    expect(await screen.findByText("Einheit 2: Im Café bestellen")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Einheit starten" })).toHaveAttribute("href", "/units/u02");
+    expect(await screen.findByText("Einheit 2: Über die Familie sprechen")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Einheit starten" })).toHaveAttribute("href", "/units/u07");
   });
 
   it("all units completed: completion poster with one overview link", async () => {

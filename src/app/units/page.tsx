@@ -40,9 +40,10 @@ export default function UnitsPage() {
         </p>
       </div>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-700">
-        Jede Einheit ist eine Alltagsszene – mal in Spanien, mal in Lateinamerika, von Costa Rica
-        über Panamá und die Karibik bis Nicaragua: Du hörst einen Dialog, entdeckst die
-        Satzmuster, bildest eigene Sätze und spielst die Szene am Ende selbst. Du lernst
+        Jede Einheit ist eine Alltagsszene – mal in Spanien, mal in Lateinamerika, von Mexiko
+        über die Karibik bis nach Chile: Du hörst einen Dialog, lernst die wichtigsten
+        Wörter, entdeckst Satzmuster und Verbformen, bildest eigene Sätze, spielst die Szene und
+        erzählst am Ende frei. Nach je drei Szenen mischt ein Repaso alles in einer neuen Situation. Du lernst
         europäisches Spanisch; was man in Lateinamerika anders sagt, wird erklärt und zählt
         ebenfalls als richtig.
       </p>
@@ -67,6 +68,11 @@ export default function UnitsPage() {
                 <span className="relative flex min-h-7 items-start justify-end gap-3">
                   <span className="sr-only">Einheit {index + 1}</span>
                   {done && <span className="sr-only">Erledigt</span>}
+                  {unit.kind === "repaso" && (
+                    <span className="font-label mr-auto border-2 border-current px-2 py-0.5 text-[0.7rem]">
+                      Repaso
+                    </span>
+                  )}
                   {isNext && (
                     <span className="font-label bg-ink px-2 py-1 text-[0.7rem] text-white">
                       Als Nächstes

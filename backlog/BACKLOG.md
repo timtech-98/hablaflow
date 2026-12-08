@@ -156,6 +156,7 @@ Human-gate follow-up: Shared content correction for `voc-001-10`; 53/53 focused 
 | ID | Task | Status | Depends on | Detail | Evidence |
 |---|---|---|---|---|---|
 | RES-001 | Research-based review of learning concept vs. vision and implementation | PASS | VOC-007 | [RES-001](../docs/research/RES-001-lernforschung-und-konzept-check.md) | ~25 sources (meta-analyses, standard works, Instituto Cervantes, FSI); findings B1–B11, S1–S5, principles P1–P8, gap table, proposal §6 |
+| RES-002 | Quality check of units u01–u18: length, repetition, vocabulary recycling, order, vocabulary/conjugation | PASS | CONT-002 | [RES-002](../docs/research/RES-002-einheiten-qualitaetscheck.md) | Measured all 18 units (241 tasks, 715 word forms, 70 % in one unit only, 3 we-forms); recommendations E1–E7; E1 → LOOP-001; E2–E7 → row 8c |
 
 **Realignment accepted (2026-12-07):** learning unit becomes the central building block — see [ADR-006](../docs/decisions/ADR-006.md). Still open (RES-001 §7): Spanish variety (decide before PAT-001), AI API key (decide before SPK-002), process slimming.
 
@@ -177,6 +178,8 @@ Planned order only. Each slice needs its own spec and human acceptance before im
 | 7 | VAR-001 — Latin American variety for all content + TTS/ASR voice ([ADR-009](../docs/decisions/ADR-009.md), [task](VAR-001.md)) | PASS (automated) — awaiting human acceptance | Spain forms accepted with contrast notes; scenes across Latin America, focus Costa Rica, Panamá, Caribbean, Nicaragua |
 | 7b | VAR-002 — European Spanish as model, Latin American forms accepted and explained ([ADR-010](../docs/decisions/ADR-010.md), [task](VAR-002.md)) | PASS (automated) — awaiting human acceptance | Spain model answers; Latin American scenes stay; TTS/ASR es-ES first |
 | 8 | CONT-001 — six new A1 units u07–u12 ([spec](../specs/features/CONT-001.md), [task](CONT-001.md)); A2 batch [CONT-002](CONT-002.md) u13–u18 | CONT-001 and CONT-002 PASS (automated) — awaiting human acceptance | Familie, Tagesablauf, Wohnen, Freizeit, Unterwegs, Arzt; A2: Reise erzählen, Beruf, Pläne, Probleme lösen, Markt, Smalltalk |
+| 8b | LOOP-001 — error loop in units: missed items repeat once at the end of „Bilden“/„Anwenden“ and enter the review the next day ([spec](../specs/features/LOOP-001.md), [task](LOOP-001.md), [ADR-011](../docs/decisions/ADR-011.md)) | PASS (automated) — awaiting human acceptance | RES-002 E1; tsc, ESLint 0, Vitest 260/260, Playwright 14/14, build PASS, Impeccable detector 0, browser check 375 px + desktop |
+| 8c | RES-002 E7, E5, E2, E3, E4, E6 — unit content model v2 ([ADR-012](../docs/decisions/ADR-012.md)): [SPK-003](SPK-003.md) Frei sprechen · [ORD-001](ORD-001.md) order · [VOC-009](VOC-009.md) Wörter · [FORM-001](FORM-001.md) Verbformen · [REP-001](REP-001.md) Repaso r01–r08 · [CONT-003](CONT-003.md) A2 units u19–u24 | PASS (automated + browser check) — awaiting human acceptance | 8 steps per unit (~20 min); 24 units + 8 repasos; tsc, ESLint 0, Vitest 282/282, Playwright 15/15, build PASS, Impeccable detector 0, browser check 375 px + desktop (2026-12-08) |
 | 9 | SPK-002 — AI conversation partner (with evals) | FAIL — not planned | Role-play; needs API, evals, privacy ADR |
 
 ## Decisions
@@ -187,6 +190,8 @@ Planned order only. Each slice needs its own spec and human acceptance before im
 | ADR-008: One learning path — units + mixed review; retires `/learn`, `/listen`, `/write` and stage introduction | Approved — human, 2026-12-08 | [docs/decisions/ADR-008.md](../docs/decisions/ADR-008.md) |
 | ADR-009: Neutral Latin American Spanish, Spain forms accepted | Superseded in part by ADR-010 | [docs/decisions/ADR-009.md](../docs/decisions/ADR-009.md) |
 | ADR-010: European Spanish as model, Latin American forms accepted and explained | Approved — human, 2026-12-08 | [docs/decisions/ADR-010.md](../docs/decisions/ADR-010.md) |
+| ADR-011: Missed unit items enter the review schedule; all unit items schedulable (amends ADR-007) | Approved — human, 2026-12-08 | [docs/decisions/ADR-011.md](../docs/decisions/ADR-011.md) |
+| ADR-012: Unit content model v2 — free speaking, vocabulary, verb forms, repaso units (amends ADR-007 §1) | Approved — human, 2026-12-08 | [docs/decisions/ADR-012.md](../docs/decisions/ADR-012.md) |
 
 ## Rules
 - Only one implementation task should normally be active per builder agent.

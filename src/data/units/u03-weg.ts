@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 /**
  * "¿Hay …?" → polite openers: „Perdone/Perdona“ (Spain, model per ADR-010),
@@ -37,6 +37,18 @@ export const unit03: LearningUnit = {
     { speaker: "partner", es: "Sí, al lado de la farmacia.", de: "Ja, neben der Apotheke." },
     { speaker: "learner", es: "Muchas gracias.", de: "Vielen Dank." },
     { speaker: "partner", es: "A la orden. ¡Que le vaya bien!", de: "Gern geschehen. Alles Gute!" },
+  ],
+  vocabulary: [
+    unitWord("u03-w01", "die Straße", "la calle"),
+    unitWord("u03-w02", "die Apotheke", "la farmacia"),
+    unitWord("u03-w03", "der Supermarkt", "el supermercado"),
+    unitWord("u03-w04", "der Geldautomat", "el cajero", ["el cajero automático"]),
+    unitWord("u03-w05", "die Haltestelle", "la parada"),
+    unitWord("u03-w06", "der Bahnhof", "la estación"),
+    unitWord("u03-w07", "in der Nähe, nah", "cerca"),
+    unitWord("u03-w08", "weit weg", "lejos"),
+    unitWord("u03-w09", "rechts", "a la derecha"),
+    unitWord("u03-w10", "links", "a la izquierda"),
   ],
   comprehension: [
     {
@@ -159,6 +171,27 @@ export const unit03: LearningUnit = {
         ], "„Cuadra“ = Häuserblock – in Lateinamerika die übliche Wegangabe."),
       },
     ],
+  },
+  forms: {
+    verb: "estar",
+    meaningDe: "sein, sich befinden",
+    tenseDe: "Präsens",
+    forms: ["estoy", "estás", "está", "estamos", "estáis", "están"],
+    noteDe:
+      "Für Ort und Lage: wo etwas ist. Akzent auf estás, está, estáis, están.",
+    drills: [
+      formDrill("u03-f-d1", "estar", "wir", "___ en la estación.", "Estamos en la estación.", "estamos", ["Nosotros estamos en la estación."]),
+      formDrill("u03-f-d2", "estar", "ihr", "¿Dónde ___?", "¿Dónde estáis?", "estáis", ["¿Dónde están?"], "In Lateinamerika sagt man „ustedes están“ statt „vosotros estáis“ – beides zählt."),
+      formDrill("u03-f-d3", "estar", "sie (Mehrzahl)", "Las farmacias ___ cerca.", "Las farmacias están cerca.", "están"),
+      formDrill("u03-f-d4", "estar", "ich", "___ en la calle Mayor.", "Estoy en la calle Mayor.", "estoy"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Beschreib die Straße, in der du wohnst: Was gibt es in der Nähe, und wo ist es? Nenne mindestens drei Dinge.",
+    modelEs:
+      "En mi calle hay un supermercado y una farmacia. El supermercado está muy cerca, a la derecha. La farmacia está a la izquierda. La estación está un poco lejos, a quince minutos.",
+    modelDe:
+      "In meiner Straße gibt es einen Supermarkt und eine Apotheke. Der Supermarkt ist ganz nah, rechts. Die Apotheke ist links. Der Bahnhof ist etwas weiter weg, fünfzehn Minuten entfernt.",
   },
   reviewItemIds: ["u03-r1", "u03-r2", "u03-r3", "u03-r4", "u03-p1-d1", "u03-p2-d1", "u03-p3-d2"],
 };

@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit12: LearningUnit = {
   id: "u12",
@@ -22,6 +22,18 @@ export const unit12: LearningUnit = {
     { speaker: "learner", es: "¿Tiene algo para la tos también?", de: "Haben Sie auch etwas gegen den Husten?" },
     { speaker: "partner", es: "Sí, este jarabe. Si mañana no está mejor, vaya al médico.", de: "Ja, diesen Sirup. Wenn es morgen nicht besser ist, gehen Sie zum Arzt." },
     { speaker: "learner", es: "Muchas gracias.", de: "Vielen Dank." },
+  ],
+  vocabulary: [
+    unitWord("u12-w01", "der Hals (innen)", "la garganta"),
+    unitWord("u12-w02", "der Kopf", "la cabeza"),
+    unitWord("u12-w03", "das Fieber", "la fiebre"),
+    unitWord("u12-w04", "der Husten", "la tos"),
+    unitWord("u12-w05", "die Tablette", "la pastilla"),
+    unitWord("u12-w06", "der Sirup, der Hustensaft", "el jarabe"),
+    unitWord("u12-w07", "der Arzt", "el médico", ["el doctor"]),
+    unitWord("u12-w08", "der Rücken", "la espalda"),
+    unitWord("u12-w09", "der Bauch", "la barriga", ["la panza"], "In Lateinamerika hört man oft „la panza“."),
+    unitWord("u12-w10", "die Sonnencreme", "la crema solar"),
   ],
   comprehension: [
     {
@@ -141,6 +153,27 @@ export const unit12: LearningUnit = {
         ], "„¡Que se mejore!“ = Gute Besserung (zu jemandem, den man siezt). Duzt man: „¡Que te mejores!“"),
       },
     ],
+  },
+  forms: {
+    verb: "dormir",
+    meaningDe: "schlafen",
+    tenseDe: "Präsens",
+    forms: ["duermo", "duermes", "duerme", "dormimos", "dormís", "duermen"],
+    noteDe:
+      "o → ue außer bei nosotros und vosotros – wie bei doler: me duele.",
+    drills: [
+      formDrill("u12-f-d1", "dormir", "wir", "___ poco.", "Dormimos poco.", "dormimos", ["Nosotros dormimos poco."]),
+      formDrill("u12-f-d2", "dormir", "ihr", "¿___ bien?", "¿Dormís bien?", "dormís", ["¿Vosotros dormís bien?", "¿Duermen bien?", "¿Ustedes duermen bien?"], "In Lateinamerika sagt man „ustedes duermen“ statt „vosotros dormís“ – beides zählt."),
+      formDrill("u12-f-d3", "dormir", "sie (Mehrzahl)", "Los niños ___ mal.", "Los niños duermen mal.", "duermen"),
+      formDrill("u12-f-d4", "dormir", "er/sie", "Mi padre ___ mucho.", "Mi padre duerme mucho.", "duerme"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Du bist erkältet. Erzähl in der Apotheke, was dir wehtut und seit wann, und frag nach einem Mittel.",
+    modelEs:
+      "Buenos días. No me encuentro bien. Me duele la cabeza y me duele mucho la garganta. Tengo tos desde el lunes. ¿Tiene algo para la tos?",
+    modelDe:
+      "Guten Tag. Mir geht es nicht gut. Ich habe Kopfschmerzen und starke Halsschmerzen. Ich habe seit Montag Husten. Haben Sie etwas gegen Husten?",
   },
   reviewItemIds: ["u12-r1", "u12-r2", "u12-r3", "u12-r4", "u12-p1-d2", "u12-p2-d1", "u12-p3-d1"],
 };

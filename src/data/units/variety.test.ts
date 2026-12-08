@@ -81,9 +81,11 @@ describe("VAR-002 European model, Latin American accepted", () => {
     expect(rejectedForms(formsBefore as Record<string, string[]>, allItems)).toEqual([]);
   });
 
-  it("new units (CONT-001, CONT-002) alternate their main scene between Spain and Latin America", () => {
-    const spain = /\b(Sevilla|Valencia|Madrid|Bilbao|Málaga|Barcelona|Salamanca|Coruña)\b/;
-    const newUnits = units.filter((unit) => Number(unit.id.slice(1)) >= 7);
+  it("new units (CONT-001 to CONT-003) alternate their main scene between Spain and Latin America", () => {
+    const spain = /\b(Sevilla|Valencia|Madrid|Bilbao|Málaga|Barcelona|Salamanca|Coruña|Cádiz|Zaragoza|Santander)\b/;
+    const newUnits = units
+      .filter((unit) => unit.kind !== "repaso" && Number(unit.id.slice(1)) >= 7)
+      .sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)));
     const alternating = newUnits.map((_, index) => index % 2 === 0);
     expect(newUnits.map((unit) => spain.test(unit.scenarioDe))).toEqual(alternating);
     // and the role-play is set on the other side of the Atlantic

@@ -9,25 +9,49 @@ import UnderstandStep from "@/components/units/UnderstandStep";
 import FinishStep from "@/components/units/FinishStep";
 import RolePlayStep from "@/components/units/RolePlayStep";
 import ShadowStep from "@/components/units/ShadowStep";
+import FreeSpeakStep from "@/components/units/FreeSpeakStep";
+import WordsStep from "@/components/units/WordsStep";
 import { ExitIcon } from "@/components/units/ui";
-import { units } from "@/data/units";
+import { units, unitWords } from "@/data/units";
 import { sceneColors, sceneNumber } from "@/components/poster/scene";
 
-export const STEP_NAMES = [
-  "Verstehen",
-  "Bemerken",
-  "Bilden",
-  "Anwenden",
-  "Flüssig sprechen",
-  "Abschluss",
-] as const;
+export type StepKey =
+  | "understand"
+  | "words"
+  | "notice"
+  | "build"
+  | "apply"
+  | "fluency"
+  | "free"
+  | "finish";
+
+export const STEP_LABELS: Record<StepKey, string> = {
+  understand: "Verstehen",
+  words: "Wörter",
+  notice: "Bemerken",
+  build: "Bilden",
+  apply: "Anwenden",
+  fluency: "Flüssig sprechen",
+  free: "Frei sprechen",
+  finish: "Abschluss",
+};
+
+/** The steps of a unit, in order (ADR-012 §3). */
+export function stepsFor(unit: LearningUnit): StepKey[] {
+  const steps: StepKey[] = ["understand"];
+  if (unitWords(unit).length > 0) steps.push("words");
+  steps.push("notice", "build", "apply", "fluency", "free", "finish");
+  return steps;
+}
 
 interface UnitSessionProps {
   unit: LearningUnit;
 }
 
 export default function UnitSession({ unit }: UnitSessionProps) {
+  const steps = stepsFor(unit);
   const [step, setStep] = useState(0);
+  const current = steps[step];
   /** First-try correctness per drill / role-play item id, for the step-6 summary. */
   const [firstTry, setFirstTry] = useState<Record<string, boolean>>({});
   const [speechNoteSeen, setSpeechNoteSeen] = useState(false);
@@ -41,8 +65,8 @@ export default function UnitSession({ unit }: UnitSessionProps) {
 
   const next = useCallback(() => {
     hasAdvanced.current = true;
-    setStep((current) => Math.min(current + 1, STEP_NAMES.length - 1));
-  }, []);
+    setStep((index) => Math.min(index + 1, steps.length - 1));
+  }, [steps.length]);
 
   const recordResult = useCallback((itemId: string, firstTry: boolean) => {
     setFirstTry((previous) => ({ ...previous, [itemId]: firstTry }));
@@ -76,15 +100,20 @@ export default function UnitSession({ unit }: UnitSessionProps) {
           <h1 className="mt-3 text-xl font-bold sm:text-2xl">{unit.titleDe}</h1>
           <div className="font-label mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
             <p>
-              Schritt {step + 1} von {STEP_NAMES.length} · {STEP_NAMES[step]}
+              Schritt {step + 1} von {steps.length} · {STEP_LABELS[current]}
             </p>
             <p className={colors.fgMuted}>
               Szene {sceneNumber(unitIndex)} · {unit.cefrLevel}
+              {unit.kind === "repaso" ? " · Repaso" : ""}
             </p>
           </div>
-          <ol aria-hidden="true" className="mt-3 grid grid-cols-6 gap-1.5 sm:gap-2">
-            {STEP_NAMES.map((name, index) => (
-              <li key={name} className="min-w-0">
+          <ol
+            aria-hidden="true"
+            className="mt-3 grid gap-1.5 sm:gap-2"
+            style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
+          >
+            {steps.map((key, index) => (
+              <li key={key} className="min-w-0">
                 <span
                   className={`block h-2 transition-colors duration-300 ${
                     index <= step ? "bg-current" : "bg-current opacity-25"
@@ -95,7 +124,7 @@ export default function UnitSession({ unit }: UnitSessionProps) {
                     index === step ? "" : "opacity-70"
                   }`}
                 >
-                  {index + 1} {name}
+                  {index + 1} {STEP_LABELS[key]}
                 </span>
               </li>
             ))}
@@ -105,9 +134,12 @@ export default function UnitSession({ unit }: UnitSessionProps) {
 
       <main className="px-4 pb-16 sm:px-6">
         <div ref={regionRef} className="sheet mx-auto -mt-10 w-full max-w-2xl p-5 sm:p-10">
-          {step === 0 && <UnderstandStep unit={unit} onNext={next} />}
-          {step === 1 && <NoticeStep unit={unit} onNext={next} />}
-          {step === 2 && (
+          {current === "understand" && <UnderstandStep unit={unit} onNext={next} />}
+          {current === "words" && (
+            <WordsStep words={unitWords(unit)} recycled={unit.kind === "repaso"} onNext={next} />
+          )}
+          {current === "notice" && <NoticeStep unit={unit} onNext={next} />}
+          {current === "build" && (
             <BuildStep
               unit={unit}
               showPrivacyNote={!speechNoteSeen}
@@ -116,7 +148,7 @@ export default function UnitSession({ unit }: UnitSessionProps) {
               onNext={next}
             />
           )}
-          {step === 3 && (
+          {current === "apply" && (
             <RolePlayStep
               unit={unit}
               showPrivacyNote={!speechNoteSeen}
@@ -125,8 +157,9 @@ export default function UnitSession({ unit }: UnitSessionProps) {
               onNext={next}
             />
           )}
-          {step === 4 && <ShadowStep unit={unit} onNext={next} />}
-          {step === 5 && <FinishStep unit={unit} firstTry={firstTry} />}
+          {current === "fluency" && <ShadowStep unit={unit} onNext={next} />}
+          {current === "free" && <FreeSpeakStep unit={unit} onNext={next} />}
+          {current === "finish" && <FinishStep unit={unit} firstTry={firstTry} />}
         </div>
       </main>
     </div>

@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItemA2 as item } from "./helpers";
+import { unitItemA2 as item, unitWordA2, formDrillA2 } from "./helpers";
 
 export const unit13: LearningUnit = {
   id: "u13",
@@ -22,6 +22,18 @@ export const unit13: LearningUnit = {
     { speaker: "learner", es: "No, nunca he trabajado en una empresa tan grande.", de: "Nein, ich habe noch nie in einer so großen Firma gearbeitet." },
     { speaker: "partner", es: "Pues ya verás, aquí siempre hay mucho trabajo.", de: "Na, du wirst sehen, hier gibt es immer viel Arbeit." },
     { speaker: "learner", es: "No pasa nada. Me gusta mucho mi trabajo.", de: "Kein Problem. Meine Arbeit gefällt mir sehr." },
+  ],
+  vocabulary: [
+    unitWordA2("u13-w01", "die Besprechung", "la reunión"),
+    unitWordA2("u13-w02", "das Projekt", "el proyecto"),
+    unitWordA2("u13-w03", "das Team", "el equipo"),
+    unitWordA2("u13-w04", "der Kunde", "el cliente"),
+    unitWordA2("u13-w05", "der Chef", "el jefe"),
+    unitWordA2("u13-w06", "die E-Mail", "el correo", ["el correo electrónico", "el email"]),
+    unitWordA2("u13-w07", "der Bericht", "el informe", ["el reporte"], "In Lateinamerika sagt man oft „el reporte“."),
+    unitWordA2("u13-w08", "das Vorstellungsgespräch", "la entrevista", ["la entrevista de trabajo"]),
+    unitWordA2("u13-w09", "die Kollegin", "la compañera", ["la colega"]),
+    unitWordA2("u13-w10", "im Ausland", "en el extranjero"),
   ],
   comprehension: [
     {
@@ -161,6 +173,27 @@ export const unit13: LearningUnit = {
         ], "„Le llamamos“ = Wir rufen Sie an – das Präsens steht oft für die nahe Zukunft."),
       },
     ],
+  },
+  forms: {
+    verb: "haber",
+    meaningDe: "Hilfsverb des Perfekts",
+    tenseDe: "Perfekt",
+    forms: ["he", "has", "ha", "hemos", "habéis", "han"],
+    noteDe:
+      "Perfekt = haber + Partizip: -ar → -ado, -er/-ir → -ido; unregelmäßig sind hecho, escrito, visto. Das Partizip ändert sich nie.",
+    drills: [
+      formDrillA2("u13-f-d1", "haber", "wir", "___ terminado el proyecto.", "Hemos terminado el proyecto.", "hemos", ["Nosotros hemos terminado el proyecto."]),
+      formDrillA2("u13-f-d2", "haber", "ihr", "¿___ hablado con el jefe?", "¿Habéis hablado con el jefe?", "habéis", ["¿Vosotros habéis hablado con el jefe?", "¿Han hablado con el jefe?", "¿Ustedes han hablado con el jefe?"], "In Lateinamerika sagt man „ustedes han“ statt „vosotros habéis“ – beides zählt."),
+      formDrillA2("u13-f-d3", "haber", "sie (Mehrzahl)", "Los clientes ___ llamado dos veces.", "Los clientes han llamado dos veces.", "han"),
+      formDrillA2("u13-f-d4", "haber", "er/sie", "Mi compañera ___ escrito el informe.", "Mi compañera ha escrito el informe.", "ha"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl, was du diese Woche schon gemacht hast und was noch nicht – und eine Sache, die du noch nie gemacht hast.",
+    modelEs:
+      "Esta semana he trabajado mucho. He escrito muchos correos y he hablado con dos clientes. Todavía no he terminado el informe. Hoy he comido con una compañera. Nunca he trabajado en otro país.",
+    modelDe:
+      "Diese Woche habe ich viel gearbeitet. Ich habe viele E-Mails geschrieben und mit zwei Kunden gesprochen. Den Bericht habe ich noch nicht fertig. Heute habe ich mit einer Kollegin zu Mittag gegessen. Ich habe noch nie im Ausland gearbeitet.",
   },
   reviewItemIds: ["u13-r1", "u13-r2", "u13-r3", "u13-r4", "u13-r5", "u13-p1-d1", "u13-p2-d2"],
 };

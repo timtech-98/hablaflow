@@ -50,7 +50,7 @@ describe("/units list", () => {
       UNIT_KEY,
       JSON.stringify({
         version: 1,
-        completed: { u01: { completedAt: 1 }, u03: { completedAt: 2 } },
+        completed: { u01: { completedAt: 1 }, u02: { completedAt: 2 } },
       }),
     );
     render(<UnitsPage />);
@@ -75,5 +75,13 @@ describe("/units list", () => {
     localStorage.setItem(UNIT_KEY, "{broken");
     render(<UnitsPage />);
     expect(await screen.findByText("Als Nächstes")).toBeInTheDocument();
+  });
+
+  it("labels repaso units (REP-001)", async () => {
+    render(<UnitsPage />);
+    await screen.findAllByRole("listitem");
+    expect(screen.getAllByText("Repaso", { exact: true })).toHaveLength(
+      units.filter((u) => u.kind === "repaso").length,
+    );
   });
 });

@@ -92,7 +92,7 @@ function NextScenePoster({
           Einheit {nextUnitIndex + 1}: {unit.titleDe}
         </p>
         <p className={`mt-2 max-w-xl text-base leading-relaxed ${colors.fgMuted}`}>{unit.goalDe}</p>
-        <p className="font-label mt-4 text-[0.78rem]">Hören · Schreiben · Sprechen · ca. 15 Min.</p>
+        <p className="font-label mt-4 text-[0.78rem]">Hören · Schreiben · Sprechen · ca. 20 Min.</p>
       </div>
 
       <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -111,6 +111,7 @@ function NextScenePoster({
         </Link>
         <p className="font-label relative ml-auto text-[0.7rem]">
           Szene {sceneNumber(nextUnitIndex)} von {units.length} · {unit.cefrLevel}
+          {unit.kind === "repaso" ? " · Repaso" : ""}
         </p>
       </div>
     </section>
@@ -191,7 +192,7 @@ export default function Home() {
             <div className="mt-2">
               <p className="font-display text-[2.6rem] text-ink">Noch nichts zu wiederholen.</p>
               <p className="mt-3 text-sm leading-relaxed text-pretty text-stone-600">
-                Nach jeder Einheit kommen ihre wichtigsten Sätze hierher zurück – nach einem Tag, dann nach zwei,
+                Nach jeder Einheit kommen ihre wichtigsten Sätze hierher zurück, dazu alles, was noch nicht saß – nach einem Tag, dann nach zwei,
                 vier und mehr Tagen. Gemischt zum Hören, Schreiben und Sprechen.
               </p>
             </div>

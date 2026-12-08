@@ -3,11 +3,18 @@ import { StrictMode } from "react";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import UnitSession from "@/components/UnitSession";
-import BuildStep from "@/components/units/BuildStep";
+import BuildStep, { drillOrder } from "@/components/units/BuildStep";
+import { reviewSentence } from "@/components/units/FinishStep";
 import UnitPage from "@/app/units/[unitId]/page";
 import UnitNotFound from "@/app/units/not-found";
 import { SPEECH_PRIVACY_NOTE } from "@/components/units/SpeakControl";
-import { units } from "@/data/units";
+import { units, unitItems, unitWords } from "@/data/units";
+import type { LearningUnit } from "@/lib/units/types";
+
+/** Drills of „Bilden“ in order: pattern drills, then form drills (FORM-001). */
+function buildDrills(u: LearningUnit) {
+  return [...drillOrder(u).map((d) => d.drill), ...(u.forms?.drills ?? [])];
+}
 import { FakeRecognition } from "@/__tests__/helpers/fake-recognition";
 
 vi.mock("next/link", () => ({
@@ -73,9 +80,11 @@ async function answerQuestions(choices: number[] = [0, 0]) {
   }
 }
 
+/** 2 = Bemerken, 3 = Bilden (the Wörter step is skipped). */
 async function goToStep(target: 2 | 3) {
   await answerQuestions();
   await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+  await userEvent.click(screen.getByRole("button", { name: "Abfrage überspringen" }));
   if (target === 3) {
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
   }
@@ -84,7 +93,7 @@ async function goToStep(target: 2 | 3) {
 describe("/units/[unitId] page", () => {
   it("renders the unit session for a known id", async () => {
     render(await UnitPage({ params: Promise.resolve({ unitId: "u02" }) }));
-    expect(screen.getByRole("heading", { level: 1, name: units[1].titleDe })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: units.find((u) => u.id === "u02")!.titleDe })).toBeInTheDocument();
   });
 
   it("calls notFound() for an unknown id", async () => {
@@ -97,9 +106,9 @@ describe("/units/[unitId] page", () => {
     const view = render(await UnitPage({ params: Promise.resolve({ unitId: "u01" }) }));
     await answerQuestions();
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
-    expect(screen.getByText(/Schritt 2 von 6/)).toBeInTheDocument();
+    expect(screen.getByText(/Schritt 2 von 8/)).toBeInTheDocument();
     view.rerender(await UnitPage({ params: Promise.resolve({ unitId: "u02" }) }));
-    expect(screen.getByText(/Schritt 1 von 6/)).toBeInTheDocument();
+    expect(screen.getByText(/Schritt 1 von 8/)).toBeInTheDocument();
   });
 
   it("not-found UI links back to /units", () => {
@@ -114,7 +123,7 @@ describe("UnitSession header", () => {
     render(<UnitSession unit={unit} />);
     expect(screen.getByRole("link", { name: "Einheit verlassen" })).toHaveAttribute("href", "/units");
     expect(screen.getByRole("heading", { level: 1, name: unit.titleDe })).toBeInTheDocument();
-    expect(screen.getByText("Schritt 1 von 6 · Verstehen")).toBeInTheDocument();
+    expect(screen.getByText("Schritt 1 von 8 · Verstehen")).toBeInTheDocument();
   });
 });
 
@@ -216,15 +225,150 @@ describe("Step 1 — Verstehen", () => {
     expect(next).toBeEnabled();
   });
 
-  it("Weiter moves to step 2 and focuses its heading", async () => {
+  it("Weiter moves to step 2 (Wörter) and focuses its heading", async () => {
+    render(<UnitSession unit={unit} />);
+    await answerQuestions();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(screen.getByText("Schritt 2 von 8 · Wörter")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Wörter" })).toHaveFocus();
+  });
+
+  it("skipping the word quiz moves to Bemerken", async () => {
     render(<UnitSession unit={unit} />);
     await goToStep(2);
-    expect(screen.getByText("Schritt 2 von 6 · Bemerken")).toBeInTheDocument();
+    expect(screen.getByText("Schritt 3 von 8 · Bemerken")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Bemerken" })).toHaveFocus();
   });
 });
 
-describe("Step 2 — Bemerken", () => {
+describe("Forms (FORM-001)", () => {
+  it("„Bemerken“ shows the verb table with six persons and the ustedes hint", async () => {
+    render(<UnitSession unit={unit} />);
+    await goToStep(2);
+    const forms = unit.forms!;
+    const table = screen.getByRole("table", { name: `Formen von ${forms.verb}, ${forms.tenseDe}` });
+    expect(within(table).getAllByRole("row")).toHaveLength(6);
+    for (const form of forms.forms) expect(within(table).getByText(form)).toHaveAttribute("lang", "es");
+    expect(screen.getByText(forms.noteDe)).toBeInTheDocument();
+    expect(screen.getByText(/statt „vosotros“ „ustedes“/)).toBeInTheDocument();
+  });
+
+  it("„Bilden“ asks the form drills after the pattern drills with the verb chip and a forms hint", async () => {
+    const onDrillResult = vi.fn();
+    render(
+      <BuildStep
+        unit={unit}
+        showPrivacyNote={false}
+        onPrivacyNoteShown={() => {}}
+        onDrillResult={onDrillResult}
+        onNext={() => {}}
+      />,
+    );
+    const patternDrills = unit.patterns.flatMap((p) => p.drills);
+    for (const drill of patternDrills) {
+      await submit(drill.targetEs);
+      await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    }
+    const forms = unit.forms!;
+    const first = forms.drills[0];
+    expect(screen.getByText(first.promptDe)).toBeInTheDocument();
+    expect(screen.getByText(`${forms.verb} · ${forms.tenseDe}`)).toBeInTheDocument();
+    await submit("Hola");
+    expect(screen.getByRole("status")).toHaveTextContent(`Noch nicht ganz. Schau auf die Formen von ${forms.verb}.`);
+    // the bare form is accepted
+    const form = first.acceptedVariants![0];
+    await submit(form);
+    expect(screen.getByRole("heading", { name: "Richtig." })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(onDrillResult).toHaveBeenLastCalledWith(first.id, false);
+  });
+});
+
+describe("Repaso units (REP-001)", () => {
+  const repaso = units.find((u) => u.kind === "repaso")!;
+
+  it("labels the header, recycles words of its three units and names the source unit of each frame", async () => {
+    render(<UnitSession unit={repaso} />);
+    expect(screen.getByText(/· Repaso/)).toBeInTheDocument();
+    const sections = await screen.findAllByRole("region");
+    for (const q of repaso.comprehension) {
+      const section = sections.find((sec) => within(sec).queryByRole("heading", { name: q.questionDe }) != null)!;
+      await userEvent.click(within(section).getAllByRole("button")[0]);
+    }
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(screen.getByText(/Wörter aus den letzten Einheiten/)).toBeInTheDocument();
+    const words = unitWords(repaso);
+    expect(words).toHaveLength(12);
+    for (const word of words) expect(screen.getByText(word.targetEs)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Abfrage überspringen" }));
+    const source = units.find((u) => u.id === repaso.patterns[0].sourceUnitId)!;
+    expect(screen.getAllByText(source.titleEs, { exact: false }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("interleaves the drills across patterns in „Bilden“", async () => {
+    render(
+      <BuildStep
+        unit={repaso}
+        showPrivacyNote={false}
+        onPrivacyNoteShown={() => {}}
+        onDrillResult={() => {}}
+        onNext={() => {}}
+      />,
+    );
+    const expected = [repaso.patterns[0].drills[0], repaso.patterns[1].drills[0], repaso.patterns[2].drills[0]];
+    for (const drill of expected) {
+      expect(screen.getByText(drill.promptDe)).toBeInTheDocument();
+      await submit(drill.targetEs);
+      await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    }
+    expect(screen.getByText(repaso.patterns[0].drills[1].promptDe)).toBeInTheDocument();
+  });
+});
+
+describe("Step 2 — Wörter (VOC-009)", () => {
+  async function goToWords() {
+    render(<UnitSession unit={unit} />);
+    await answerQuestions();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+  }
+
+  it("lists every word with article, meaning and a listen button", async () => {
+    await goToWords();
+    for (const word of unit.vocabulary) {
+      expect(screen.getByText(word.targetEs)).toHaveAttribute("lang", "es");
+      expect(screen.getByText(word.promptDe)).toBeInTheDocument();
+    }
+    await userEvent.click(screen.getByRole("button", { name: `„${unit.vocabulary[0].targetEs}“ anhören` }));
+    expect(mockSpeak).toHaveBeenCalledWith(unit.vocabulary[0].targetEs);
+  });
+
+  it("recall: German first, reveal plays the word, „Noch nicht“ words come back once, then the score", async () => {
+    await goToWords();
+    await userEvent.click(screen.getByRole("button", { name: "Abfragen" }));
+    const n = unit.vocabulary.length;
+    for (let i = 0; i < n; i += 1) {
+      expect(screen.getByText(`Wort ${i + 1} von ${n}`)).toBeInTheDocument();
+      const prompt = screen.getByText(unit.vocabulary[i].promptDe);
+      expect(prompt).toHaveFocus();
+      expect(screen.queryByText(unit.vocabulary[i].targetEs)).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Aufdecken" }));
+      expect(screen.getByText(unit.vocabulary[i].targetEs)).toHaveFocus();
+      expect(mockSpeak).toHaveBeenLastCalledWith(unit.vocabulary[i].targetEs);
+      await userEvent.click(screen.getByRole("button", { name: i === 1 ? "Noch nicht" : "Gewusst" }));
+    }
+    expect(screen.getByText("Noch einmal · 1 von 1")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Dieses Wort saß beim ersten Mal nicht.");
+    expect(screen.getByText(unit.vocabulary[1].promptDe)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Aufdecken" }));
+    await userEvent.click(screen.getByRole("button", { name: "Noch nicht" }));
+    expect(screen.getByText(`${n - 1} von ${n} gewusst.`)).toHaveFocus();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(screen.getByText("Schritt 3 von 8 · Bemerken")).toBeInTheDocument();
+  });
+});
+
+describe("Step 3 — Bemerken", () => {
   it("shows every pattern with meaning, note and highlighted dialogue examples", async () => {
     render(<UnitSession unit={unit} />);
     await goToStep(2);
@@ -248,7 +392,7 @@ describe("Step 2 — Bemerken", () => {
   it("Weiter moves to step 3", async () => {
     render(<UnitSession unit={unit} />);
     await goToStep(3);
-    expect(screen.getByText("Schritt 3 von 6 · Bilden")).toBeInTheDocument();
+    expect(screen.getByText("Schritt 4 von 8 · Bilden")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Bilden" })).toHaveFocus();
   });
 });
@@ -384,7 +528,7 @@ describe("Step 3 — Bilden", () => {
 
   it("Weiter advances through all drills in content order and then to step 4", async () => {
     await renderStep3();
-    const drills = unit.patterns.flatMap((p) => p.drills);
+    const drills = buildDrills(unit);
     for (let i = 0; i < drills.length; i += 1) {
       expect(screen.getByText(`Übung ${i + 1} von ${drills.length}`)).toBeInTheDocument();
       expect(screen.getByText(drills[i].promptDe)).toBeInTheDocument();
@@ -394,7 +538,7 @@ describe("Step 3 — Bilden", () => {
         await waitFor(() => expect(screen.getByLabelText("Deine Antwort auf Spanisch")).toHaveFocus());
       }
     }
-    expect(screen.getByText("Schritt 4 von 6 · Anwenden")).toBeInTheDocument();
+    expect(screen.getByText("Schritt 5 von 8 · Anwenden")).toBeInTheDocument();
   });
 
   it("speech mode: best alternative wins, 'Gehört' is shown, no writing notices", async () => {
@@ -464,7 +608,7 @@ describe("BuildStep first-try counting", () => {
         onNext={onNext}
       />,
     );
-    const drills = unit.patterns.flatMap((p) => p.drills);
+    const drills = buildDrills(unit);
 
     // drill 1: correct on first try
     await submit(drills[0].targetEs);
@@ -487,10 +631,75 @@ describe("BuildStep first-try counting", () => {
   });
 });
 
+describe("BuildStep repeat round (LOOP-001)", () => {
+  function renderBuild() {
+    const onDrillResult = vi.fn();
+    const onNext = vi.fn();
+    render(
+      <BuildStep
+        unit={unit}
+        showPrivacyNote={false}
+        onPrivacyNoteShown={() => {}}
+        onDrillResult={onDrillResult}
+        onNext={onNext}
+      />,
+    );
+    return { onDrillResult, onNext };
+  }
+
+  it("asks missed drills once more after the last drill, in order, without reporting them again", async () => {
+    const { onDrillResult, onNext } = renderBuild();
+    const drills = buildDrills(unit);
+    const missed = [1, 3];
+    for (let i = 0; i < drills.length; i += 1) {
+      if (missed.includes(i)) {
+        await submit("Hola");
+        await submit("Adiós");
+      } else {
+        await submit(drills[i].targetEs);
+      }
+      await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    }
+    expect(onNext).not.toHaveBeenCalled();
+    expect(screen.getByText("Noch einmal · 1 von 2")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Diese 2 Sätze saßen beim ersten Mal nicht. Noch ein Versuch, dann geht es weiter.",
+    );
+    expect(screen.getByText(drills[1].promptDe)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText("Deine Antwort auf Spanisch")).toHaveFocus());
+
+    // a miss in the repeat round reveals as usual and adds no further round
+    await submit("Hola");
+    await submit("Adiós");
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(screen.getByText("Noch einmal · 2 von 2")).toBeInTheDocument();
+    expect(screen.getByText(drills[3].promptDe)).toBeInTheDocument();
+    await submit(drills[3].targetEs);
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(onDrillResult).toHaveBeenCalledTimes(drills.length);
+    expect(onDrillResult.mock.calls.filter(([, ok]) => !ok).map(([id]) => id)).toEqual([
+      drills[1].id,
+      drills[3].id,
+    ]);
+  });
+
+  it("goes straight on when nothing was missed", async () => {
+    const { onNext } = renderBuild();
+    for (const drill of buildDrills(unit)) {
+      await submit(drill.targetEs);
+      await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    }
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/Noch einmal/)).not.toBeInTheDocument();
+  });
+});
+
 const turns = unit.rolePlay.turns;
 
 async function finishDrills(wrongOnFirst = false) {
-  const drills = unit.patterns.flatMap((p) => p.drills);
+  const drills = buildDrills(unit);
   for (let i = 0; i < drills.length; i += 1) {
     if (wrongOnFirst && i === 0) {
       await submit("Hola");
@@ -498,6 +707,11 @@ async function finishDrills(wrongOnFirst = false) {
     } else {
       await submit(drills[i].targetEs);
     }
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+  }
+  if (wrongOnFirst) {
+    // LOOP-001: the missed drill comes back once.
+    await submit(drills[0].targetEs);
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
   }
 }
@@ -522,7 +736,7 @@ async function goToShadowing() {
 describe("Step 4 — Anwenden", () => {
   it("shows the intro, the first partner bubble, the German cue and no pattern frame", async () => {
     await goToRolePlay();
-    expect(screen.getByText("Schritt 4 von 6 · Anwenden")).toBeInTheDocument();
+    expect(screen.getByText("Schritt 5 von 8 · Anwenden")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Anwenden" })).toHaveFocus();
     expect(screen.getByText(unit.rolePlay.introDe)).toBeInTheDocument();
     expect(screen.getByText(turns[0].partnerEs)).toHaveAttribute("lang", "es");
@@ -598,7 +812,40 @@ describe("Step 4 — Anwenden", () => {
     const next = screen.getByRole("button", { name: "Weiter" });
     expect(next).toHaveFocus();
     await userEvent.click(next);
-    expect(screen.getByText("Schritt 5 von 6 · Flüssig sprechen")).toBeInTheDocument();
+    expect(screen.getByText("Schritt 6 von 8 · Flüssig sprechen")).toBeInTheDocument();
+  });
+});
+
+describe("Step 4 — Anwenden repeat round (LOOP-001)", () => {
+  it("asks a missed turn again after the conversation, with its partner line; Weiter only afterwards", async () => {
+    await goToRolePlay();
+    await submit("Hola");
+    await submit("Adiós");
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    for (let i = 1; i < turns.length; i += 1) await playTurn(i);
+
+    const section = screen.getByRole("region", { name: "Noch einmal" });
+    expect(screen.getByText("Noch einmal · 1 von 1")).toBeInTheDocument();
+    expect(within(section).getByRole("status")).toHaveTextContent(
+      "Dieser Satz saß beim ersten Mal nicht.",
+    );
+    expect(within(section).getByText(turns[0].partnerEs)).toHaveAttribute("lang", "es");
+    expect(within(section).getByText(turns[0].learner.promptDe)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Weiter" })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText("Deine Antwort auf Spanisch")).toHaveFocus());
+
+    await submit(turns[0].learner.targetEs);
+    expect(within(section).getByRole("heading", { name: "Richtig." })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+
+    expect(screen.queryByRole("region", { name: "Noch einmal" })).not.toBeInTheDocument();
+    const next = screen.getByRole("button", { name: "Weiter" });
+    expect(next).toHaveFocus();
+    // the conversation keeps the first-round line
+    const log = screen.getByRole("list", { name: "Gespräch" });
+    expect(within(log).getAllByText("Du")).toHaveLength(turns.length);
+    await userEvent.click(next);
+    expect(screen.getByText("Schritt 6 von 8 · Flüssig sprechen")).toBeInTheDocument();
   });
 });
 
@@ -731,32 +978,119 @@ describe("Step 5 — Flüssig sprechen", () => {
   });
 });
 
-describe("Step 6 — Abschluss", () => {
+describe("Step 6 — Frei sprechen (SPK-003)", () => {
+  async function goToFreeSpeaking() {
+    await goToShadowing();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+  }
+
+  it("shows the task and the unit's frames; the model answer is hidden until requested", async () => {
+    await goToFreeSpeaking();
+    expect(screen.getByText("Schritt 7 von 8 · Frei sprechen")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Frei sprechen" })).toHaveFocus();
+    expect(screen.getByText(unit.freeSpeaking.promptDe)).toBeInTheDocument();
+    for (const pattern of unit.patterns) {
+      expect(screen.getByText(pattern.frame, { selector: "li" })).toHaveAttribute("lang", "es");
+    }
+    expect(screen.queryByText(unit.freeSpeaking.modelEs)).not.toBeInTheDocument();
+    expect(screen.getByText("Sprich laut – Aufnehmen ist hier nicht verfügbar.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Aufnehmen" })).not.toBeInTheDocument();
+  });
+
+  it("reveals the model with listen button, translation toggle and frame self-check", async () => {
+    await goToFreeSpeaking();
+    await userEvent.click(screen.getByRole("button", { name: "Beispielantwort zeigen" }));
+    expect(screen.getByRole("heading", { name: "Beispielantwort" })).toHaveFocus();
+    expect(screen.getByText(unit.freeSpeaking.modelEs)).toHaveAttribute("lang", "es");
+    expect(screen.queryByText(unit.freeSpeaking.modelDe)).not.toBeInTheDocument();
+
+    const toggle = screen.getByRole("button", { name: "Übersetzung zeigen" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(toggle);
+    expect(screen.getByText(unit.freeSpeaking.modelDe)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Anhören" }));
+    expect(mockSpeak).toHaveBeenCalledWith(unit.freeSpeaking.modelEs);
+
+    const group = screen.getByRole("group", { name: "Vergleiche: Welche Bausteine hast du benutzt?" });
+    const boxes = within(group).getAllByRole("checkbox");
+    expect(boxes).toHaveLength(unit.patterns.length);
+    await userEvent.click(boxes[0]);
+    expect(screen.getByText(`1 von ${unit.patterns.length} Bausteinen benutzt.`)).toBeInTheDocument();
+  });
+
+  it("records and plays back one take; a new take replaces the old one", async () => {
+    mockSupported.mockReturnValue(true);
+    let n = 0;
+    const createUrl = vi.fn(() => `blob:take-${++n}`);
+    const revokeUrl = vi.fn();
+    vi.stubGlobal("URL", { ...URL, createObjectURL: createUrl, revokeObjectURL: revokeUrl });
+    const play = vi.fn(() => Promise.resolve());
+    const audioCtor = vi.fn(function (this: { play: () => Promise<void>; pause: () => void }) {
+      this.play = play;
+      this.pause = vi.fn();
+    });
+    vi.stubGlobal("Audio", audioCtor);
+    mockStartRecording.mockImplementation(async () => ({
+      stop: vi.fn(() => Promise.resolve(new Blob(["x"]))),
+      cancel: vi.fn(),
+    }));
+    await goToFreeSpeaking();
+    await userEvent.click(await screen.findByRole("button", { name: "Aufnehmen" }));
+    expect(screen.getByRole("button", { name: "Beispielantwort zeigen" })).toBeDisabled();
+    await userEvent.click(await screen.findByRole("button", { name: "Stopp" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Meine Aufnahme" }));
+    expect(audioCtor).toHaveBeenCalledWith("blob:take-1");
+
+    await userEvent.click(screen.getByRole("button", { name: "Neu aufnehmen" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Stopp" }));
+    await screen.findByRole("button", { name: "Meine Aufnahme" });
+    expect(revokeUrl).toHaveBeenCalledWith("blob:take-1");
+    vi.unstubAllGlobals();
+  });
+
+  it("Weiter leads to Abschluss without revealing anything", async () => {
+    await goToFreeSpeaking();
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    expect(screen.getByText("Schritt 8 von 8 · Abschluss")).toBeInTheDocument();
+  });
+});
+
+describe("Step 7 — Abschluss", () => {
   async function goToFinish(options?: { strict?: boolean; wrongOnFirst?: boolean }) {
     await goToRolePlay(options);
     for (let i = 0; i < turns.length; i += 1) await playTurn(i);
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
   }
 
   it("shows the summary with first-try counts (a revealed drill does not count)", async () => {
     await goToFinish({ wrongOnFirst: true });
-    const total = unit.patterns.reduce((n, p) => n + p.drills.length, 0) + turns.length;
-    expect(screen.getByText("Schritt 6 von 6 · Abschluss")).toBeInTheDocument();
+    const total = unitItems(unit).length;
+    expect(screen.getByText("Schritt 8 von 8 · Abschluss")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Einheit geschafft" })).toHaveFocus();
     expect(screen.getByText(unit.goalDe)).toBeInTheDocument();
     expect(screen.getByText("Beim ersten Versuch richtig")).toBeInTheDocument();
     expect(screen.getByText(`${total - 1} von ${total}`)).toBeInTheDocument();
+    // LOOP-001: the missed drill (not a review item) is planned for tomorrow too.
+    expect(unit.reviewItemIds).not.toContain(unit.patterns[0].drills[0].id);
     expect(
-      screen.getByText(`${unit.reviewItemIds.length} Sätze kommen in 24 Stunden in deine Wiederholung.`),
+      screen.getByText(
+        `${unit.reviewItemIds.length + 1} Sätze und ${unit.vocabulary.length} Wörter kommen in 24 Stunden in deine Wiederholung, darunter ein Satz, der heute noch nicht saß.`,
+      ),
     ).toBeInTheDocument();
+    const schedule = loadReviewData().schedules[unit.patterns[0].drills[0].id];
+    expect(schedule.nextReview - schedule.lastReviewed!).toBe(86_400_000);
   });
 
   it("persists once: schedules due tomorrow, unit marked completed, no attempts", async () => {
     const before = Date.now();
     await goToFinish({ strict: true });
     const review = loadReviewData();
-    expect(Object.keys(review.schedules).sort()).toEqual([...unit.reviewItemIds].sort());
+    expect(Object.keys(review.schedules).sort()).toEqual(
+      [...unit.reviewItemIds, ...unit.vocabulary.map((word) => word.id)].sort(),
+    );
     expect(review.attempts).toEqual([]);
     for (const schedule of Object.values(review.schedules)) {
       expect(schedule.nextReview - schedule.lastReviewed!).toBe(86_400_000);
@@ -795,7 +1129,7 @@ describe("Step 6 — Abschluss", () => {
     );
     await goToFinish();
     expect(
-      screen.getByText(`${unit.reviewItemIds.length - 1} Sätze kommen in 24 Stunden in deine Wiederholung.`),
+      screen.getByText(`${unit.reviewItemIds.length - 1} Sätze und ${unit.vocabulary.length} Wörter kommen in 24 Stunden in deine Wiederholung.`),
     ).toBeInTheDocument();
     expect(loadReviewData().schedules[existing].intervalDays).toBe(7);
   });
@@ -812,7 +1146,7 @@ describe("Step 6 — Abschluss", () => {
     await userEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(
-      screen.getByText(`${unit.reviewItemIds.length} Sätze kommen in 24 Stunden in deine Wiederholung.`),
+      screen.getByText(`${unit.reviewItemIds.length} Sätze und ${unit.vocabulary.length} Wörter kommen in 24 Stunden in deine Wiederholung.`),
     ).toBeInTheDocument();
     expect(loadUnitProgress().completed[unit.id]).toBeDefined();
   });
@@ -827,7 +1161,7 @@ describe("Step 6 — Abschluss", () => {
 
   it("links to the next unit and to Heute", async () => {
     await goToFinish();
-    expect(screen.getByRole("link", { name: "Nächste Einheit" })).toHaveAttribute("href", "/units/u02");
+    expect(screen.getByRole("link", { name: "Nächste Einheit" })).toHaveAttribute("href", "/units/u07");
     expect(screen.getByRole("link", { name: "← Heute" })).toHaveAttribute("href", "/");
   });
 
@@ -840,8 +1174,9 @@ describe("Step 6 — Abschluss", () => {
       await userEvent.click(within(section).getAllByRole("button")[0]);
     }
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await userEvent.click(screen.getByRole("button", { name: "Abfrage überspringen" }));
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
-    for (const drill of last.patterns.flatMap((p) => p.drills)) {
+    for (const drill of buildDrills(last)) {
       await submit(drill.targetEs);
       await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
     }
@@ -851,7 +1186,38 @@ describe("Step 6 — Abschluss", () => {
     }
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
     await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
     expect(screen.getByRole("link", { name: "Zur Übersicht" })).toHaveAttribute("href", "/units");
     expect(screen.queryByRole("link", { name: "Nächste Einheit" })).not.toBeInTheDocument();
   });
 });
+
+describe("reviewSentence (LOOP-001, VOC-009)", () => {
+  it("names planned sentences and words, and how many sentences did not work today", () => {
+    expect(reviewSentence({ scheduledCount: 0, missedCount: 0 })).toBe(
+      "Alles aus dieser Einheit ist schon in deiner Wiederholung.",
+    );
+    expect(reviewSentence({ scheduledCount: 1, missedCount: 0 })).toBe(
+      "1 Satz kommt in 24 Stunden in deine Wiederholung.",
+    );
+    expect(reviewSentence({ scheduledCount: 1, missedCount: 1 })).toBe(
+      "1 Satz kommt in 24 Stunden in deine Wiederholung – der Satz saß heute noch nicht.",
+    );
+    expect(reviewSentence({ scheduledCount: 7, missedCount: 0 })).toBe(
+      "7 Sätze kommen in 24 Stunden in deine Wiederholung.",
+    );
+    expect(reviewSentence({ scheduledCount: 9, missedCount: 3 })).toBe(
+      "9 Sätze kommen in 24 Stunden in deine Wiederholung, darunter 3 Sätze, die heute noch nicht saßen.",
+    );
+    expect(reviewSentence({ scheduledCount: 2, missedCount: 2 })).toBe(
+      "2 Sätze kommen in 24 Stunden in deine Wiederholung – alle Sätze saßen heute noch nicht.",
+    );
+    expect(reviewSentence({ scheduledCount: 17, wordCount: 10, missedCount: 1 })).toBe(
+      "7 Sätze und 10 Wörter kommen in 24 Stunden in deine Wiederholung, darunter ein Satz, der heute noch nicht saß.",
+    );
+    expect(reviewSentence({ scheduledCount: 1, wordCount: 1, missedCount: 0 })).toBe(
+      "1 Wort kommt in 24 Stunden in deine Wiederholung.",
+    );
+  });
+});
+

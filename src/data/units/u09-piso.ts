@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit09: LearningUnit = {
   id: "u09",
@@ -22,6 +22,18 @@ export const unit09: LearningUnit = {
     { speaker: "learner", es: "¿Cuánto es el alquiler?", de: "Wie hoch ist die Miete?" },
     { speaker: "partner", es: "Cuatrocientos euros al mes, con gastos incluidos.", de: "Vierhundert Euro im Monat, Nebenkosten inklusive." },
     { speaker: "learner", es: "Perfecto. Me gusta mucho.", de: "Perfekt. Es gefällt mir sehr." },
+  ],
+  vocabulary: [
+    unitWord("u09-w01", "die Wohnung", "el piso", ["el apartamento", "el departamento"], "In Lateinamerika sagt man „el apartamento“ oder „el departamento“."),
+    unitWord("u09-w02", "das Bad", "el baño"),
+    unitWord("u09-w03", "die Küche", "la cocina"),
+    unitWord("u09-w04", "der Flur", "el pasillo"),
+    unitWord("u09-w05", "der Balkon", "el balcón"),
+    unitWord("u09-w06", "das Fenster", "la ventana"),
+    unitWord("u09-w07", "die Miete", "el alquiler", ["la renta"], "In Mexiko „la renta“."),
+    unitWord("u09-w08", "die Waschmaschine", "la lavadora"),
+    unitWord("u09-w09", "das Wohnzimmer", "el salón", ["la sala"], "In Lateinamerika sagt man „la sala“."),
+    unitWord("u09-w10", "die Nebenkosten", "los gastos"),
   ],
   comprehension: [
     {
@@ -159,6 +171,27 @@ export const unit09: LearningUnit = {
         ], "„Me lo quedo“ = ich nehme es. Statt „vale“ (Spanien) hörst du in Nicaragua eher „está bien“ oder „dale“."),
       },
     ],
+  },
+  forms: {
+    verb: "vivir",
+    meaningDe: "wohnen, leben",
+    tenseDe: "Präsens",
+    forms: ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
+    noteDe:
+      "Regelmäßiges Verb auf -ir: wie die -er-Verben, nur nosotros -imos und vosotros -ís.",
+    drills: [
+      formDrill("u09-f-d1", "vivir", "wir", "___ en un piso pequeño.", "Vivimos en un piso pequeño.", "vivimos", ["Vivimos en un apartamento pequeño.", "Nosotros vivimos en un piso pequeño."]),
+      formDrill("u09-f-d2", "vivir", "ihr", "¿Dónde ___?", "¿Dónde vivís?", "vivís", ["¿Dónde viven?"], "In Lateinamerika sagt man „ustedes viven“ statt „vosotros vivís“ – beides zählt."),
+      formDrill("u09-f-d3", "vivir", "sie (Mehrzahl)", "Mis amigos ___ en el centro.", "Mis amigos viven en el centro.", "viven"),
+      formDrill("u09-f-d4", "vivir", "er/sie", "Mi hermano ___ solo.", "Mi hermano vive solo.", "vive"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Beschreib deine Wohnung: Welche Zimmer gibt es, was liegt wo, und was ist in der Miete inbegriffen?",
+    modelEs:
+      "Mi piso es pequeño pero bonito. Hay dos habitaciones, un salón, una cocina y un baño. La cocina está al lado del salón. El agua está incluida en el alquiler, pero la luz no.",
+    modelDe:
+      "Meine Wohnung ist klein, aber schön. Es gibt zwei Schlafzimmer, ein Wohnzimmer, eine Küche und ein Bad. Die Küche liegt neben dem Wohnzimmer. Das Wasser ist in der Miete inbegriffen, der Strom nicht.",
   },
   reviewItemIds: ["u09-r1", "u09-r2", "u09-r3", "u09-r4", "u09-r5", "u09-p2-d1", "u09-p3-d2"],
 };

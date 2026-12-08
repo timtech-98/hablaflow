@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItemA2 as item } from "./helpers";
+import { unitItemA2 as item, unitWordA2, formDrillA2 } from "./helpers";
 
 export const unit16: LearningUnit = {
   id: "u16",
@@ -22,6 +22,18 @@ export const unit16: LearningUnit = {
     { speaker: "learner", es: "Vale, me llevo dos libras de esos.", de: "Okay, ich nehme zwei Pfund davon." },
     { speaker: "partner", es: "Aquí tiene. ¿Algo más?", de: "Bitte schön. Noch etwas?" },
     { speaker: "learner", es: "No, eso es todo. ¿Cuánto le debo?", de: "Nein, das ist alles. Was schulde ich Ihnen?" },
+  ],
+  vocabulary: [
+    unitWordA2("u16-w01", "die Avocado", "el aguacate", ["la palta"], "In Chile, Argentinien und Peru: „la palta“."),
+    unitWordA2("u16-w02", "die Mango", "el mango"),
+    unitWordA2("u16-w03", "die Tomate", "el tomate"),
+    unitWordA2("u16-w04", "die Erdbeere", "la fresa", ["la frutilla"], "In Argentinien und Chile: „la frutilla“."),
+    unitWordA2("u16-w05", "die Banane", "el plátano", ["la banana", "el banano"], "In vielen Ländern Lateinamerikas: „la banana“ oder „el banano“."),
+    unitWordA2("u16-w06", "das Ei", "el huevo"),
+    unitWordA2("u16-w07", "der Kopfsalat", "la lechuga"),
+    unitWordA2("u16-w08", "ein halbes Kilo", "medio kilo"),
+    unitWordA2("u16-w09", "teuer", "caro"),
+    unitWordA2("u16-w10", "billig", "barato"),
   ],
   comprehension: [
     {
@@ -157,6 +169,27 @@ export const unit16: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "poner",
+    meaningDe: "stellen, legen; geben (beim Einkaufen)",
+    tenseDe: "Präsens",
+    forms: ["pongo", "pones", "pone", "ponemos", "ponéis", "ponen"],
+    noteDe:
+      "Nur „pongo“ ist unregelmäßig. Auf dem Markt: „¿Qué le pongo?“ = Was darf es sein? – „Póngame …“ = Geben Sie mir …",
+    drills: [
+      formDrillA2("u16-f-d1", "poner", "ich", "¿Le ___ algo más?", "¿Le pongo algo más?", "pongo"),
+      formDrillA2("u16-f-d2", "poner", "wir", "___ la mesa.", "Ponemos la mesa.", "ponemos", ["Nosotros ponemos la mesa."]),
+      formDrillA2("u16-f-d3", "poner", "ihr", "¿Dónde ___ la fruta?", "¿Dónde ponéis la fruta?", "ponéis", ["¿Dónde ponen la fruta?"], "In Lateinamerika sagt man „ustedes ponen“ statt „vosotros ponéis“ – beides zählt."),
+      formDrillA2("u16-f-d4", "poner", "sie (Mehrzahl)", "Ellos ___ los tomates aquí.", "Ellos ponen los tomates aquí.", "ponen"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Du kaufst auf dem Markt für ein Abendessen ein. Frag nach Preisen, vergleiche zwei Sachen und kauf ein.",
+    modelEs:
+      "Buenos días. ¿A cuánto están los tomates? Estas fresas son más dulces que las otras, ¿verdad? Póngame un kilo de tomates y medio kilo de fresas. Y me llevo también esta lechuga.",
+    modelDe:
+      "Guten Morgen. Was kosten die Tomaten? Diese Erdbeeren sind süßer als die anderen, oder? Geben Sie mir ein Kilo Tomaten und ein halbes Kilo Erdbeeren. Und ich nehme auch diesen Salat.",
   },
   reviewItemIds: ["u16-r1", "u16-r2", "u16-r3", "u16-r4", "u16-p1-d3", "u16-p2-d1", "u16-p3-d2"],
 };

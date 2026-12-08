@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit11: LearningUnit = {
   id: "u11",
@@ -22,6 +22,18 @@ export const unit11: LearningUnit = {
     { speaker: "partner", es: "En la Puerta de Alcalá. Son cuatro paradas.", de: "An der Puerta de Alcalá. Das sind vier Haltestellen." },
     { speaker: "learner", es: "Muchas gracias, muy amable.", de: "Vielen Dank, sehr nett." },
     { speaker: "partner", es: "De nada. ¡Mire, ahí viene el veinte!", de: "Gern. Schauen Sie, da kommt die Zwanzig!" },
+  ],
+  vocabulary: [
+    unitWord("u11-w01", "der Bus", "el autobús", ["el bus"], "In Lateinamerika oft „el bus“, in der Karibik „la guagua“."),
+    unitWord("u11-w02", "die Fahrkarte", "el billete", ["el boleto", "el pasaje"], "In Lateinamerika sagt man „el boleto“ oder „el pasaje“."),
+    unitWord("u11-w03", "der Zug", "el tren"),
+    unitWord("u11-w04", "die U-Bahn", "el metro"),
+    unitWord("u11-w05", "das Fahrrad (kurz)", "la bici", ["la bicicleta"]),
+    unitWord("u11-w06", "der Flughafen", "el aeropuerto"),
+    unitWord("u11-w07", "die Linie (Bus, U-Bahn)", "la línea"),
+    unitWord("u11-w08", "umsteigen", "cambiar"),
+    unitWord("u11-w09", "bar (bezahlen)", "en efectivo"),
+    unitWord("u11-w10", "das Zentrum", "el centro"),
   ],
   comprehension: [
     {
@@ -155,6 +167,27 @@ export const unit11: LearningUnit = {
         ], "„Aquí tiene“ = bitte schön (beim Geben). Auf „gracias“ antwortet man in Costa Rica oft „con mucho gusto“."),
       },
     ],
+  },
+  forms: {
+    verb: "ir",
+    meaningDe: "gehen, fahren",
+    tenseDe: "Präsens",
+    forms: ["voy", "vas", "va", "vamos", "vais", "van"],
+    noteDe:
+      "Ganz unregelmäßig. Mit „a“: voy a la estación – „a + el“ wird „al“: vamos al aeropuerto.",
+    drills: [
+      formDrill("u11-f-d1", "ir", "wir", "___ al aeropuerto.", "Vamos al aeropuerto.", "vamos", ["Nosotros vamos al aeropuerto."]),
+      formDrill("u11-f-d2", "ir", "ihr", "¿Adónde ___?", "¿Adónde vais?", "vais", ["¿Adónde van?"], "In Lateinamerika sagt man „ustedes van“ statt „vosotros vais“ – beides zählt."),
+      formDrill("u11-f-d3", "ir", "sie (Mehrzahl)", "Estos autobuses ___ al centro.", "Estos autobuses van al centro.", "van"),
+      formDrill("u11-f-d4", "ir", "er/sie", "Mi compañera ___ en metro.", "Mi compañera va en metro.", "va"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Erzähl, wie du zur Arbeit oder in die Stadt kommst: Welches Verkehrsmittel, wo musst du umsteigen, was darf man mitnehmen?",
+    modelEs:
+      "Para ir al trabajo cojo el autobús número doce. Tengo que cambiar en la estación central. A veces voy en bici. En el metro se puede llevar la bici, pero en el autobús no. Tengo que salir de casa a las ocho.",
+    modelDe:
+      "Zur Arbeit nehme ich den Bus Nummer zwölf. Am Hauptbahnhof muss ich umsteigen. Manchmal fahre ich mit dem Fahrrad. In der U-Bahn darf man das Fahrrad mitnehmen, im Bus nicht. Ich muss um acht von zu Hause los.",
   },
   reviewItemIds: ["u11-r1", "u11-r2", "u11-r3", "u11-r4", "u11-p1-d2", "u11-p2-d2", "u11-p3-d3"],
 };

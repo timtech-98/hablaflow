@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { allItems, stageItems } from "@/data/content";
-import { unitReviewItems } from "@/data/units";
+import { unitPracticeItems, unitReviewItems } from "@/data/units";
 
 const ORIGINAL_SEED_IDS = [
   "voc-001-01",
@@ -46,11 +46,12 @@ describe("content registry", () => {
     expect(stageItems).toHaveLength(60);
   });
 
-  it("allItems = 60 stage items followed by the unit review items (UNIT-001)", () => {
+  it("allItems = 60 stage items, then unit review items, then the other unit items (UNIT-001, ADR-011)", () => {
     expect(unitReviewItems.length).toBeGreaterThan(0);
-    expect(allItems).toHaveLength(stageItems.length + unitReviewItems.length);
+    expect(unitPracticeItems.length).toBeGreaterThan(0);
+    expect(allItems).toHaveLength(stageItems.length + unitReviewItems.length + unitPracticeItems.length);
     expect(allItems.slice(0, stageItems.length)).toEqual(stageItems);
-    expect(allItems.slice(stageItems.length)).toEqual([...unitReviewItems]);
+    expect(allItems.slice(stageItems.length)).toEqual([...unitReviewItems, ...unitPracticeItems]);
   });
 
   it("allItems ids are unique", () => {

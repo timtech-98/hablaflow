@@ -73,7 +73,7 @@ export default function ReviewPage() {
     return (
       <EmptyState title="Noch nichts zu wiederholen.">
         <p className="mt-3 text-base leading-relaxed text-pretty text-stone-600">
-          Nach jeder Lerneinheit kommen ihre wichtigsten Sätze hierher zurück – nach einem Tag, dann nach zwei,
+          Nach jeder Lerneinheit kommen ihre wichtigsten Sätze hierher zurück, dazu alles, was noch nicht saß – nach einem Tag, dann nach zwei,
           vier und mehr Tagen. So bleiben sie hängen.
         </p>
         <Link

@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit08: LearningUnit = {
   id: "u08",
@@ -22,6 +22,18 @@ export const unit08: LearningUnit = {
     { speaker: "learner", es: "Por la tarde trabajo hasta las cinco y después voy al gimnasio.", de: "Nachmittags arbeite ich bis fünf und danach gehe ich ins Fitnessstudio." },
     { speaker: "partner", es: "¿Y a qué hora te acostás?", de: "Und wann gehst du ins Bett?" },
     { speaker: "learner", es: "Normalmente me acuesto a las once.", de: "Normalerweise gehe ich um elf ins Bett." },
+  ],
+  vocabulary: [
+    unitWord("u08-w01", "ich stehe auf", "me levanto"),
+    unitWord("u08-w02", "ich dusche (mich)", "me ducho"),
+    unitWord("u08-w03", "ich gehe ins Bett", "me acuesto"),
+    unitWord("u08-w04", "das Fitnessstudio", "el gimnasio"),
+    unitWord("u08-w05", "morgens, vormittags", "por la mañana"),
+    unitWord("u08-w06", "nachmittags", "por la tarde"),
+    unitWord("u08-w07", "abends, nachts", "por la noche"),
+    unitWord("u08-w08", "früh", "temprano"),
+    unitWord("u08-w09", "normalerweise", "normalmente"),
+    unitWord("u08-w10", "halb sieben", "las seis y media"),
   ],
   comprehension: [
     {
@@ -148,6 +160,27 @@ export const unit08: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "levantarse",
+    meaningDe: "aufstehen",
+    tenseDe: "Präsens",
+    forms: ["me levanto", "te levantas", "se levanta", "nos levantamos", "os levantáis", "se levantan"],
+    noteDe:
+      "Reflexiv: das Pronomen me, te, se, nos, os, se steht vor dem Verb. Genauso ducharse; acostarse mit o → ue: me acuesto.",
+    drills: [
+      formDrill("u08-f-d1", "levantarse", "wir", "___ a las siete.", "Nos levantamos a las siete.", "nos levantamos", ["Nosotros nos levantamos a las siete."]),
+      formDrill("u08-f-d2", "levantarse", "ihr", "¿A qué hora ___?", "¿A qué hora os levantáis?", "os levantáis", ["¿A qué hora se levantan?"], "In Lateinamerika sagt man „ustedes se levantan“ statt „vosotros os levantáis“ – beides zählt."),
+      formDrill("u08-f-d3", "levantarse", "sie (Mehrzahl)", "Mis hijos ___ muy temprano.", "Mis hijos se levantan muy temprano.", "se levantan"),
+      formDrill("u08-f-d4", "levantarse", "er/sie", "Mi padre ___ a las seis.", "Mi padre se levanta a las seis.", "se levanta"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Beschreib einen normalen Tag: Wann stehst du auf, und was machst du morgens, nachmittags und abends?",
+    modelEs:
+      "Me levanto a las siete. Primero me ducho, luego desayuno un café y una tostada. Por la mañana trabajo en casa. Por la tarde voy al gimnasio o paseo. Por la noche ceno en casa y me acuesto a las once.",
+    modelDe:
+      "Ich stehe um sieben auf. Zuerst dusche ich, dann frühstücke ich einen Kaffee und einen Toast. Vormittags arbeite ich zu Hause. Nachmittags gehe ich ins Fitnessstudio oder spazieren. Abends esse ich zu Hause und gehe um elf ins Bett.",
   },
   reviewItemIds: ["u08-r1", "u08-r2", "u08-r3", "u08-r4", "u08-r5", "u08-p1-d2", "u08-p3-d2"],
 };

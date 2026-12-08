@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItemA2 as item } from "./helpers";
+import { unitItemA2 as item, unitWordA2, formDrillA2 } from "./helpers";
 
 export const unit17: LearningUnit = {
   id: "u17",
@@ -22,6 +22,18 @@ export const unit17: LearningUnit = {
     { speaker: "learner", es: "¿Podría enviarla a mi hotel?", de: "Könnten Sie ihn an mein Hotel schicken?" },
     { speaker: "partner", es: "Claro. ¿Me da la dirección del hotel, por favor?", de: "Natürlich. Geben Sie mir bitte die Adresse des Hotels?" },
     { speaker: "learner", es: "Sí, es el Hotel Sol, en la calle Atocha, número doce.", de: "Ja, es ist das Hotel Sol, Calle Atocha Nummer zwölf." },
+  ],
+  vocabulary: [
+    unitWordA2("u17-w01", "der Flug", "el vuelo"),
+    unitWordA2("u17-w02", "das Band (am Koffer)", "la cinta"),
+    unitWordA2("u17-w03", "die Adresse", "la dirección"),
+    unitWordA2("u17-w04", "das Handy", "el móvil", ["el celular"], "In Lateinamerika sagt man „el celular“."),
+    unitWordA2("u17-w05", "die Brieftasche", "la cartera", ["la billetera"], "In Lateinamerika sagt man oft „la billetera“."),
+    unitWordA2("u17-w06", "der Aufkleber", "la pegatina", ["la calcomanía"], "In Lateinamerika sagt man „la calcomanía“."),
+    unitWordA2("u17-w07", "das Rad, die Rolle", "la rueda"),
+    unitWordA2("u17-w08", "das Telefon", "el teléfono"),
+    unitWordA2("u17-w09", "ich habe verloren", "he perdido", ["perdí"], "In Lateinamerika eher „perdí“."),
+    unitWordA2("u17-w10", "man hat mir … gestohlen", "me han robado", ["me robaron"], "In Lateinamerika eher „me robaron“."),
   ],
   comprehension: [
     {
@@ -164,6 +176,27 @@ export const unit17: LearningUnit = {
         ]),
       },
     ],
+  },
+  forms: {
+    verb: "perder",
+    meaningDe: "verlieren; verpassen",
+    tenseDe: "Präsens",
+    forms: ["pierdo", "pierdes", "pierde", "perdemos", "perdéis", "pierden"],
+    noteDe:
+      "e → ie außer bei nosotros und vosotros. Im Perfekt: he perdido.",
+    drills: [
+      formDrillA2("u17-f-d1", "perder", "ich", "Siempre ___ las llaves.", "Siempre pierdo las llaves.", "pierdo"),
+      formDrillA2("u17-f-d2", "perder", "wir", "Nunca ___ el tren.", "Nunca perdemos el tren.", "perdemos"),
+      formDrillA2("u17-f-d3", "perder", "ihr", "¿Por qué ___ siempre el autobús?", "¿Por qué perdéis siempre el autobús?", "perdéis", ["¿Por qué pierden siempre el autobús?"], "In Lateinamerika sagt man „ustedes pierden“ statt „vosotros perdéis“ – beides zählt."),
+      formDrillA2("u17-f-d4", "perder", "sie (Mehrzahl)", "Los turistas ___ muchas cosas.", "Los turistas pierden muchas cosas.", "pierden"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Am Flughafen ist dein Koffer nicht angekommen. Erklär das Problem, beschreib den Koffer und bitte um Hilfe.",
+    modelEs:
+      "Perdone, mi maleta no ha llegado. He venido en el vuelo de Fráncfort. Es una maleta grande y azul. Tiene ruedas y una cinta roja. ¿Podría llamarme, por favor? Este es mi número de teléfono.",
+    modelDe:
+      "Entschuldigung, mein Koffer ist nicht angekommen. Ich bin mit dem Flug aus Frankfurt gekommen. Es ist ein großer, blauer Koffer. Er hat Rollen und ein rotes Band. Könnten Sie mich bitte anrufen? Das ist meine Telefonnummer.",
   },
   reviewItemIds: ["u17-r1", "u17-r2", "u17-r3", "u17-r4", "u17-p1-d1", "u17-p2-d1", "u17-p3-d2"],
 };

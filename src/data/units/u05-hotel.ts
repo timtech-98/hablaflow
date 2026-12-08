@@ -1,5 +1,5 @@
 import type { LearningUnit } from "@/lib/units/types";
-import { unitItem } from "./helpers";
+import { unitItem, unitWord, formDrill } from "./helpers";
 
 export const unit05: LearningUnit = {
   id: "u05",
@@ -22,6 +22,18 @@ export const unit05: LearningUnit = {
     { speaker: "learner", es: "Perfecto. ¿Puedo dejar la maleta aquí el último día?", de: "Perfekt. Kann ich den Koffer am letzten Tag hier lassen?" },
     { speaker: "partner", es: "Sí, claro, sin problema.", de: "Ja, natürlich, kein Problem." },
     { speaker: "learner", es: "Muchas gracias.", de: "Vielen Dank." },
+  ],
+  vocabulary: [
+    unitWord("u05-w01", "die Reservierung", "la reserva", ["la reservación"], "In Lateinamerika sagt man oft „la reservación“."),
+    unitWord("u05-w02", "das Zimmer (im Hotel)", "la habitación", ["el cuarto"], "„El cuarto“ hört man in Lateinamerika oft."),
+    unitWord("u05-w03", "das Frühstück", "el desayuno"),
+    unitWord("u05-w04", "der Koffer", "la maleta", ["la valija"], "In Argentinien und Uruguay: „la valija“."),
+    unitWord("u05-w05", "der zweite Stock", "el segundo piso"),
+    unitWord("u05-w06", "der Pool, das Schwimmbad", "la piscina", ["la pileta", "la alberca"], "In Argentinien „la pileta“, in Mexiko „la alberca“."),
+    unitWord("u05-w07", "das Abendessen", "la cena"),
+    unitWord("u05-w08", "das Passwort", "la clave", ["la contraseña"]),
+    unitWord("u05-w09", "auf den Namen", "a nombre de"),
+    unitWord("u05-w10", "der Ausflug", "la excursión"),
   ],
   comprehension: [
     {
@@ -132,6 +144,27 @@ export const unit05: LearningUnit = {
         ], "„La clave“ = das Passwort – in Lateinamerika üblich, in Spanien eher „la contraseña“."),
       },
     ],
+  },
+  forms: {
+    verb: "poder",
+    meaningDe: "können, dürfen",
+    tenseDe: "Präsens",
+    forms: ["puedo", "puedes", "puede", "podemos", "podéis", "pueden"],
+    noteDe:
+      "o → ue außer bei nosotros und vosotros. Danach folgt der Infinitiv: ¿Puedo pagar con tarjeta?",
+    drills: [
+      formDrill("u05-f-d1", "poder", "wir", "¿___ dejar las maletas aquí?", "¿Podemos dejar las maletas aquí?", "podemos", ["¿Nosotros podemos dejar las maletas aquí?"]),
+      formDrill("u05-f-d2", "poder", "ihr", "___ desayunar hasta las diez.", "Podéis desayunar hasta las diez.", "podéis", ["Vosotros podéis desayunar hasta las diez.", "Pueden desayunar hasta las diez.", "Ustedes pueden desayunar hasta las diez."], "In Lateinamerika sagt man „ustedes pueden“ statt „vosotros podéis“ – beides zählt."),
+      formDrill("u05-f-d3", "poder", "sie (Mehrzahl)", "Los clientes ___ usar la piscina.", "Los clientes pueden usar la piscina.", "pueden"),
+      formDrill("u05-f-d4", "poder", "Sie", "¿___ repetir, por favor?", "¿Puede repetir, por favor?", "puede"),
+    ],
+  },
+  freeSpeaking: {
+    promptDe: "Du kommst im Hotel an. Sag, dass du reserviert hast und wie lange du bleibst, frag nach dem Frühstück und ob du etwas darfst – zum Beispiel den Koffer dalassen.",
+    modelEs:
+      "Buenas tardes. Tengo una reserva a nombre de Weber, para tres noches. ¿A qué hora es el desayuno? ¿Puedo dejar la maleta aquí? Y una pregunta más: ¿la habitación tiene wifi?",
+    modelDe:
+      "Guten Tag. Ich habe eine Reservierung auf den Namen Weber, für drei Nächte. Um wie viel Uhr ist das Frühstück? Kann ich den Koffer hier lassen? Und noch eine Frage: Hat das Zimmer WLAN?",
   },
   reviewItemIds: ["u05-r1", "u05-r2", "u05-r3", "u05-r4", "u05-p1-d3", "u05-p2-d3"],
 };
