@@ -76,6 +76,16 @@ describe("PracticeSession (FLOW-001)", () => {
     expect(screen.getByText("Sprechen · 2 von 2")).toBeInTheDocument();
   });
 
+  it("write card: a missing accent counts as right and is marked in the accepted form (INP-001)", async () => {
+    const user = userEvent.setup();
+    render(<PracticeSession cards={[{ item: itemA, mode: "write" }]} canPlay={false} />);
+    await user.type(screen.getByLabelText("Deine Antwort auf Spanisch"), "Vivo en Berlin");
+    await user.click(screen.getByRole("button", { name: "Antwort prüfen" }));
+    expect(screen.getByText("So schreibt man es")).toBeInTheDocument();
+    expect(screen.getByText(/^Akzente und ñ prüfen/)).toHaveTextContent("Akzente und ñ prüfen: Berlín");
+    expect(screen.getByText("í", { selector: "mark" }).closest("dd")).toHaveTextContent("Vivo en Berlín.");
+  });
+
   it("write card: a not-accepted answer lets the learner decide", async () => {
     const user = userEvent.setup();
     render(<PracticeSession cards={[{ item: itemB, mode: "write" }]} canPlay={false} />);

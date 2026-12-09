@@ -71,6 +71,22 @@ export const unit15: LearningUnit = {
           "Esta noche vamos a hacer paella.",
           "Vamos a hacer paella esta noche.",
         ]),
+        item("u15-p1-d4", "Sag, dass du um neun den Zug nimmst.", "Voy a coger el tren a las nueve.", [
+          "A las nueve voy a coger el tren.",
+          "Voy a tomar el tren a las nueve.",
+          "A las nueve voy a tomar el tren.",
+        ], "In Lateinamerika: „tomar el tren“."),
+        item("u15-p1-d5", "Sag, dass ihr im Sommer einen Hund adoptieren werdet.", "En verano vamos a adoptar un perro.", [
+          "Vamos a adoptar un perro en verano.",
+        ]),
+        item("u15-p1-d6", "Frag jemanden (du), wann er oder sie zurückkommt.", "¿Cuándo vas a volver?", ["¿Cuándo vas a regresar?"], "„Regresar“ hörst du in Lateinamerika öfter als „volver“."),
+        item("u15-p1-d7", "Sag, dass du nächste Woche tauchen lernst.", "La semana que viene voy a aprender a bucear.", [
+          "Voy a aprender a bucear la semana que viene.",
+          "La próxima semana voy a aprender a bucear.",
+          "Voy a aprender a bucear la próxima semana.",
+        ], "„Aprender a“ + Grundform: aprender a bucear."),
+        item("u15-p1-d8", "Sag, dass es morgen regnet.", "Mañana va a llover.", ["Va a llover mañana."]),
+        item("u15-p1-d9", "Sag, dass du drei Wochen bleibst.", "Voy a quedarme tres semanas.", ["Me voy a quedar tres semanas."], "Das „me“ von „quedarse“ steht vorn oder hängt an der Grundform."),
       ],
     },
     {
@@ -95,6 +111,23 @@ export const unit15: LearningUnit = {
           "No pienso ir en carro.",
           "No pienso ir en auto.",
         ], "In Lateinamerika sagt man „carro“ oder „auto“ statt „coche“."),
+        item("u15-p2-d4", "Sag, dass du vorhast, im Juli nach Costa Rica zu fliegen.", "Pienso volar a Costa Rica en julio.", [
+          "En julio pienso volar a Costa Rica.",
+          "Pienso ir a Costa Rica en julio.",
+          "En julio pienso ir a Costa Rica.",
+        ]),
+        item("u15-p2-d5", "Sag, dass du Wale sehen willst.", "Quiero ver ballenas.", ["Quiero ver las ballenas."], "La ballena = der Wal."),
+        item("u15-p2-d6", "Frag jemanden (du), was er oder sie vorhat.", "¿Qué piensas hacer?"),
+        item("u15-p2-d7", "Sag, dass du nicht vorhast, früh aufzustehen.", "No pienso levantarme temprano.", [
+          "No pienso levantarme pronto.",
+          "No me pienso levantar temprano.",
+        ]),
+        item("u15-p2-d8", "Sag, dass ihr ein Haus mit Garten kaufen wollt.", "Queremos comprar una casa con jardín."),
+        item("u15-p2-d9", "Sag, dass du zwei Monate durch Lateinamerika reisen willst.", "Quiero viajar dos meses por Latinoamérica.", [
+          "Quiero viajar por Latinoamérica dos meses.",
+          "Quiero viajar dos meses por América Latina.",
+          "Quiero viajar por América Latina dos meses.",
+        ]),
       ],
     },
     {
@@ -122,6 +155,29 @@ export const unit15: LearningUnit = {
           "¿Me vas a enviar las fotos?",
           "¿Vas a enviarme las fotos?",
         ]),
+        item("u15-p3-d4", "Sag zu einer Freundin, dass du sie um acht abholst.", "Te voy a recoger a las ocho.", [
+          "Voy a recogerte a las ocho.",
+          "Te recojo a las ocho.",
+          "Te voy a buscar a las ocho.",
+          "Voy a buscarte a las ocho.",
+        ], "Abholen: „recoger“ (Spanien), in Lateinamerika oft „buscar“."),
+        item("u15-p3-d5", "Sag zu einem Freund, dass du ihm ein Foto von deiner Katze schickst.", "Te voy a mandar una foto de mi gato.", [
+          "Voy a mandarte una foto de mi gato.",
+          "Te voy a enviar una foto de mi gato.",
+          "Te voy a mandar una foto de mi gata.",
+          "Voy a mandarte una foto de mi gata.",
+        ]),
+        item("u15-p3-d6", "Sag zu einer Freundin, dass du ihr hilfst.", "Te voy a ayudar.", ["Voy a ayudarte.", "Te ayudo."]),
+        item("u15-p3-d7", "Frag einen Freund, ob er dich morgen anruft.", "¿Me vas a llamar mañana?", [
+          "¿Vas a llamarme mañana?",
+          "¿Mañana me vas a llamar?",
+          "¿Me llamas mañana?",
+        ]),
+        item("u15-p3-d8", "Sag zu einem Freund, dass du ihm die Stadt zeigst.", "Te voy a enseñar la ciudad.", [
+          "Voy a enseñarte la ciudad.",
+          "Te voy a mostrar la ciudad.",
+          "Voy a mostrarte la ciudad.",
+        ], "Zeigen: „enseñar“ (Spanien) oder „mostrar“ (überall)."),
       ],
     },
   ],
@@ -176,12 +232,25 @@ export const unit15: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["pienso", "piensas", "piensa", "pensamos", "pensáis", "piensan"],
     noteDe:
-      "e → ie außer bei nosotros und vosotros. „Pensar“ + Infinitiv = vorhaben.",
+      "e → ie außer bei nosotros und vosotros. „Pensar“ + Infinitiv = vorhaben. Genauso querer (wollen) und empezar (anfangen).",
+    paradigms: [
+      { verb: "querer", meaningDe: "wollen", forms: ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"] },
+      { verb: "empezar", meaningDe: "anfangen", forms: ["empiezo", "empiezas", "empieza", "empezamos", "empezáis", "empiezan"] },
+    ],
     drills: [
       formDrillA2("u15-f-d1", "pensar", "wir", "___ viajar en agosto.", "Pensamos viajar en agosto.", "pensamos", ["Nosotros pensamos viajar en agosto."]),
       formDrillA2("u15-f-d2", "pensar", "ihr", "¿Qué ___ hacer?", "¿Qué pensáis hacer?", "pensáis", ["¿Qué piensan hacer?"], "In Lateinamerika sagt man „ustedes piensan“ statt „vosotros pensáis“ – beides zählt."),
       formDrillA2("u15-f-d3", "pensar", "sie (Mehrzahl)", "Mis amigos ___ venir el sábado.", "Mis amigos piensan venir el sábado.", "piensan"),
       formDrillA2("u15-f-d4", "pensar", "er/sie", "Mi hermana ___ estudiar en Madrid.", "Mi hermana piensa estudiar en Madrid.", "piensa"),
+      formDrillA2("u15-f-d5", "querer", "wir", "___ ir a la playa.", "Queremos ir a la playa.", "queremos", ["Nosotros queremos ir a la playa."]),
+      formDrillA2("u15-f-d6", "empezar", "ihr", "¿Cuándo ___ el curso?", "¿Cuándo empezáis el curso?", "empezáis", ["¿Cuándo empezáis vosotros el curso?", "¿Cuándo empiezan el curso?", "¿Cuándo empiezan ustedes el curso?"], "In Lateinamerika: „ustedes empiezan“ – beides zählt."),
+      formDrillA2("u15-f-d7", "empezar", "sie (Mehrzahl)", "Las clases ___ a las nueve.", "Las clases empiezan a las nueve.", "empiezan"),
+      formDrillA2("u15-f-d8", "querer", "du", "¿___ venir con nosotros?", "¿Quieres venir con nosotros?", "quieres", ["¿Tú quieres venir con nosotros?"]),
+      formDrillA2("u15-f-d9", "pensar", "ich", "___ quedarme dos semanas.", "Pienso quedarme dos semanas.", "pienso", ["Yo pienso quedarme dos semanas."]),
+      formDrillA2("u15-f-d10", "querer", "ihr", "¿___ ver las tortugas?", "¿Queréis ver las tortugas?", "queréis", ["¿Vosotros queréis ver las tortugas?", "¿Quieren ver las tortugas?", "¿Ustedes quieren ver las tortugas?"], "In Lateinamerika: „ustedes quieren“ – beides zählt."),
+      formDrillA2("u15-f-d11", "empezar", "ich", "Mañana ___ un trabajo nuevo.", "Mañana empiezo un trabajo nuevo.", "empiezo", ["Mañana yo empiezo un trabajo nuevo."]),
+      formDrillA2("u15-f-d12", "querer", "sie (Mehrzahl)", "Mis hijos ___ un gato.", "Mis hijos quieren un gato.", "quieren"),
+      formDrillA2("u15-f-d13", "empezar", "er/sie", "La película ___ a las ocho y media.", "La película empieza a las ocho y media.", "empieza"),
     ],
   },
   freeSpeaking: {
@@ -191,5 +260,7 @@ export const unit15: LearningUnit = {
     modelDe:
       "Dieses Wochenende besuche ich meine Eltern. Am Samstag essen wir zusammen. Nächstes Jahr habe ich vor, einen Spanischkurs in Valencia zu machen. Ich will besser sprechen und neue Leute kennenlernen.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u15-r1", "u15-r2", "u15-r3", "u15-r4", "u15-p1-d1", "u15-p2-d1", "u15-p3-d1"],
 };

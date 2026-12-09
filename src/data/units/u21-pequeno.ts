@@ -72,6 +72,21 @@ export const unit21: LearningUnit = {
           "Cuando era pequeño, no me gustaban las verduras.",
           ...childhood("no me gustaban las verduras."),
         ], "gustar im Imperfekt: me gustaba (eine Sache), me gustaban (mehrere)."),
+        item("u21-p1-d4", "Sag: Als ich klein war, hatte ich zwei Katzen.", "Cuando era pequeño, tenía dos gatos.", childhood("tenía dos gatos.")),
+        item("u21-p1-d5", "Sag: Als ich klein war, bin ich um acht ins Bett gegangen.", "Cuando era pequeño, me acostaba a las ocho.", childhood("me acostaba a las ocho."), "acostarse → me acostaba: im Imperfekt kein o → ue."),
+        item("u21-p1-d6", "Sag: Als ich klein war, wollte ich Tierarzt werden.", "Cuando era pequeño, quería ser veterinario.", [
+          ...childhood("quería ser veterinario."),
+          ...childhood("quería ser veterinaria."),
+        ], "El veterinario / la veterinaria = Tierarzt / Tierärztin."),
+        item("u21-p1-d7", "Sag: Als ich klein war, hatte ich Angst vor Hunden.", "Cuando era pequeño, tenía miedo de los perros.", [
+          ...childhood("tenía miedo de los perros."),
+          "Cuando era pequeño, me daban miedo los perros.",
+          ...childhood("me daban miedo los perros."),
+        ], "„Tener miedo de …“ oder „me dan miedo …“ (wie gustar)."),
+        item("u21-p1-d8", "Sag: Als ich klein war, habe ich viel gelesen.", "Cuando era pequeño, leía mucho.", childhood("leía mucho."), "leer → leía."),
+        item("u21-p1-d9", "Sag: Als ich zehn war, haben wir in Spanien gewohnt.", "Cuando tenía diez años, vivíamos en España.", [
+          "Cuando yo tenía diez años, vivíamos en España.",
+        ], "Alter in der Vergangenheit: cuando tenía diez años."),
       ],
     },
     {
@@ -98,6 +113,14 @@ export const unit21: LearningUnit = {
           "Antes comíamos siempre en casa de mi abuela los domingos.",
           "Antes los domingos comíamos en casa de mi abuela.",
         ], "„En casa de mi abuela“ = bei meiner Oma."),
+        item("u21-p2-d4", "Sag: Früher bin ich um sechs aufgestanden.", "Antes me levantaba a las seis.", ["Antes yo me levantaba a las seis."]),
+        item("u21-p2-d5", "Sag: Früher hatten wir ein Pferd.", "Antes teníamos un caballo.", ["Antes nosotros teníamos un caballo."]),
+        item("u21-p2-d6", "Sag: Früher hat das Kino drei Euro gekostet.", "Antes el cine costaba tres euros.", [
+          "Antes la entrada del cine costaba tres euros.",
+          "El cine antes costaba tres euros.",
+        ], "costar → costaba: im Imperfekt kein o → ue."),
+        item("u21-p2-d7", "Sag: Früher habe ich viel Kaffee getrunken.", "Antes tomaba mucho café.", ["Antes bebía mucho café."]),
+        item("u21-p2-d8", "Sag: Früher haben meine Eltern auf dem Land gewohnt.", "Antes mis padres vivían en el campo.", ["Mis padres antes vivían en el campo."]),
       ],
     },
     {
@@ -121,6 +144,16 @@ export const unit21: LearningUnit = {
           "Había un jardín muy grande en el colegio.",
           "Había un jardín muy grande en la escuela.",
         ], "Schule: „el colegio“ (Spanien), „la escuela“ überall."),
+        item("u21-p3-d4", "Sag: Auf dem Bauernhof gab es Kühe und Hühner.", "En la granja había vacas y gallinas.", [
+          "En la finca había vacas y gallinas.",
+        ], "La granja = der Bauernhof, in Lateinamerika oft „la finca“. La vaca = die Kuh, la gallina = das Huhn."),
+        item("u21-p3-d5", "Sag: Es gab keinen Supermarkt.", "No había supermercado.", ["No había ningún supermercado."], "Verneint meist ohne Artikel."),
+        item("u21-p3-d6", "Sag: In meiner Klasse gab es dreißig Kinder.", "En mi clase había treinta niños.", [
+          "En mi clase había treinta alumnos.",
+        ], "„Había“ bleibt auch bei mehreren Dingen gleich: había treinta niños."),
+        item("u21-p3-d7", "Sag: Im Park gab es viele Vögel.", "En el parque había muchos pájaros.", [], "El pájaro = der Vogel."),
+        item("u21-p3-d8", "Sag: Früher gab es kein Internet.", "Antes no había internet.", ["No había internet antes."]),
+        item("u21-p3-d9", "Sag: Im Fluss gab es viele Fische.", "En el río había muchos peces.", [], "Lebende Fische: el pez, los peces – auf dem Teller: el pescado."),
       ],
     },
   ],
@@ -171,12 +204,25 @@ export const unit21: LearningUnit = {
     meaningDe: "spielen",
     tenseDe: "Imperfekt",
     forms: ["jugaba", "jugabas", "jugaba", "jugábamos", "jugabais", "jugaban"],
-    noteDe: "Regelmäßig auf -aba, ohne den Stammwechsel aus dem Präsens (juego). Nur „wir“ hat einen Akzent: jugábamos.",
+    noteDe: "Regelmäßig auf -aba, ohne den Stammwechsel aus dem Präsens (juego). Nur „wir“ hat einen Akzent: jugábamos. -er/-ir-Verben enden auf -ía: tenía. Nur drei sind unregelmäßig: ser (era), ir (iba), ver (veía).",
+    paradigms: [
+      { verb: "tener", meaningDe: "haben", forms: ["tenía", "tenías", "tenía", "teníamos", "teníais", "tenían"] },
+      { verb: "ser", meaningDe: "sein", forms: ["era", "eras", "era", "éramos", "erais", "eran"] },
+    ],
     drills: [
       formDrillA2("u21-f-d1", "jugar", "ich", "De pequeño ___ mucho en la calle.", "De pequeño jugaba mucho en la calle.", "jugaba", ["De pequeña jugaba mucho en la calle."]),
       formDrillA2("u21-f-d2", "jugar", "wir", "Mi hermano y yo ___ al fútbol todos los días.", "Mi hermano y yo jugábamos al fútbol todos los días.", "jugábamos"),
       formDrillA2("u21-f-d3", "jugar", "ihr", "¿A qué ___ de niños?", "¿A qué jugabais de niños?", "jugabais", ["¿A qué jugaban de niños?"], "In Lateinamerika sagt man „ustedes jugaban“ statt „vosotros jugabais“ – beides zählt."),
       formDrillA2("u21-f-d4", "jugar", "sie (Mehrzahl)", "Los niños ___ en la plaza.", "Los niños jugaban en la plaza.", "jugaban"),
+      formDrillA2("u21-f-d5", "ser", "ich", "De pequeño ___ muy tímido.", "De pequeño era muy tímido.", "era", ["De pequeña era muy tímida."]),
+      formDrillA2("u21-f-d6", "tener", "wir", "___ un perro y dos gatos.", "Teníamos un perro y dos gatos.", "teníamos", ["Nosotros teníamos un perro y dos gatos."]),
+      formDrillA2("u21-f-d7", "ser", "sie (Mehrzahl)", "Mis abuelos ___ muy simpáticos.", "Mis abuelos eran muy simpáticos.", "eran"),
+      formDrillA2("u21-f-d8", "tener", "ihr", "¿___ mascotas de niños?", "¿Teníais mascotas de niños?", "teníais", ["¿Vosotros teníais mascotas de niños?", "¿Tenían mascotas de niños?", "¿Ustedes tenían mascotas de niños?"], "In Lateinamerika: „ustedes tenían“ – beides zählt."),
+      formDrillA2("u21-f-d9", "tener", "er/sie", "Mi abuela ___ una casa en el campo.", "Mi abuela tenía una casa en el campo.", "tenía"),
+      formDrillA2("u21-f-d10", "ser", "wir", "___ cinco hermanos.", "Éramos cinco hermanos.", "éramos", ["Nosotros éramos cinco hermanos."], "„Éramos cinco“ = wir waren zu fünft."),
+      formDrillA2("u21-f-d11", "jugar", "du", "¿Con quién ___ de pequeño?", "¿Con quién jugabas de pequeño?", "jugabas", ["¿Con quién jugabas de pequeña?", "¿Con quién jugabas de niño?", "¿Con quién jugabas de niña?"]),
+      formDrillA2("u21-f-d12", "ser", "ihr", "¿___ buenos estudiantes?", "¿Erais buenos estudiantes?", "erais", ["¿Vosotros erais buenos estudiantes?", "¿Eran buenos estudiantes?", "¿Ustedes eran buenos estudiantes?"], "In Lateinamerika: „ustedes eran“ – beides zählt."),
+      formDrillA2("u21-f-d13", "tener", "sie (Mehrzahl)", "Mis vecinos ___ un caballo.", "Mis vecinos tenían un caballo.", "tenían"),
     ],
   },
   freeSpeaking: {
@@ -186,5 +232,7 @@ export const unit21: LearningUnit = {
     modelDe:
       "Als ich klein war, habe ich in einem Dorf bei München gewohnt. Es war ein sehr ruhiges Dorf, und es gab einen sehr schönen See. Im Sommer bin ich mit meinen Freunden an den See gegangen. Im Winter haben wir im Schnee gespielt. Ich habe sehr gern gelesen.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u21-r1", "u21-r2", "u21-r3", "u21-r4", "u21-p1-d1", "u21-p2-d1", "u21-p3-d2"],
 };

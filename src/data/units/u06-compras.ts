@@ -66,6 +66,27 @@ export const unit06: LearningUnit = {
           "¿Cuánto cuesta este suéter?",
           "¿Cuánto cuesta ese suéter?",
         ], "„Jersey“ sagt man in Spanien, in Lateinamerika „suéter“ – beides ist richtig."),
+        unitItem("u06-p1-d4", "Frag, was dieses T-Shirt kostet.", "¿Cuánto cuesta esta camiseta?", [
+          "¿Cuánto cuesta esa camiseta?",
+          "¿Cuánto cuesta esta playera?",
+          "¿Cuánto cuesta esta remera?",
+        ], "„La camiseta“ ist weiblich → esta. In Mexiko sagt man „playera“, in Argentinien „remera“."),
+        unitItem("u06-p1-d5", "Frag, was diese Hose kostet.", "¿Cuánto cuestan estos pantalones?", [
+          "¿Cuánto cuestan esos pantalones?",
+          "¿Cuánto cuesta este pantalón?",
+          "¿Cuánto cuesta ese pantalón?",
+        ], "Hose ist meist Mehrzahl: los pantalones → cuestan, estos."),
+        unitItem("u06-p1-d6", "Frag, was diese Tasche kostet.", "¿Cuánto cuesta esta bolsa?", [
+          "¿Cuánto cuesta esa bolsa?",
+          "¿Cuánto cuesta este bolso?",
+          "¿Cuánto cuesta ese bolso?",
+        ], "„El bolso“ ist die Handtasche, „la bolsa“ eher Tüte oder Tasche – beides zählt."),
+        unitItem("u06-p1-d7", "Frag, was diese Sonnenbrille kostet.", "¿Cuánto cuestan estas gafas de sol?", [
+          "¿Cuánto cuestan esas gafas de sol?",
+          "¿Cuánto cuestan estos lentes de sol?",
+          "¿Cuánto cuestan estos anteojos de sol?",
+        ], "Brille ist im Spanischen Mehrzahl: las gafas (Spanien), los lentes oder los anteojos (Lateinamerika)."),
+        unitItem("u06-p1-d8", "Frag, was dieser Hut kostet.", "¿Cuánto cuesta este sombrero?", ["¿Cuánto cuesta ese sombrero?"]),
       ],
     },
     {
@@ -86,6 +107,18 @@ export const unit06: LearningUnit = {
         unitItem("u06-p2-d3", "Sag, dass du deine Freundin suchst (eine Freundin, nicht Partnerin).", "Busco a mi amiga.", [
           "Estoy buscando a mi amiga.",
         ], "Bei bestimmten Personen steht „a“ vor dem Objekt: busco a…"),
+        unitItem("u06-p2-d4", "Sag, dass du Schuhe suchst.", "Busco unos zapatos.", [
+          "Busco zapatos.",
+          "Estoy buscando unos zapatos.",
+          "Estoy buscando zapatos.",
+        ]),
+        unitItem("u06-p2-d5", "Sag, dass du einen Schal suchst.", "Busco una bufanda.", ["Estoy buscando una bufanda."]),
+        unitItem("u06-p2-d6", "Sag, dass du deinen Bruder suchst.", "Busco a mi hermano.", ["Estoy buscando a mi hermano."],
+          "Eine bestimmte Person → „a“: busco a mi hermano."),
+        unitItem("u06-p2-d7", "Sag, dass du eine Nummer größer suchst.", "Busco una talla más grande.", [
+          "Estoy buscando una talla más grande.",
+        ], "„La talla“ = Kleidergröße."),
+        unitItem("u06-p2-d8", "Sag, dass du die Kasse suchst.", "Busco la caja.", ["Estoy buscando la caja."]),
       ],
     },
     {
@@ -104,6 +137,20 @@ export const unit06: LearningUnit = {
           "¿Me puedo probar la chaqueta?",
           "¿Puedo probarme la chaqueta?",
         ], "Das Pronomen kann vor „puedo“ stehen oder an den Infinitiv angehängt werden: probármela."),
+        unitItem("u06-p3-d4", "Du hältst zwei T-Shirts (las camisetas) in der Hand. Sag, dass du sie nimmst.", "Me las llevo.", ["Las compro."],
+          "Mehrere weibliche Dinge → las."),
+        unitItem("u06-p3-d5", "Du hältst Schuhe (los zapatos) in der Hand. Sag, dass du sie nimmst.", "Me los llevo.", ["Los compro."],
+          "Mehrere männliche Dinge → los."),
+        unitItem("u06-p3-d6", "Frag, ob du den Pullover (el jersey) anprobieren kannst – ohne „jersey“ zu wiederholen.", "¿Me lo puedo probar?", [
+          "¿Puedo probármelo?",
+          "¿Puedo probarlo?",
+        ]),
+        unitItem("u06-p3-d7", "Die Jacke (la chaqueta) gefällt dir nicht. Sag, dass du sie nicht nimmst.", "No me la llevo.", ["No la compro."],
+          "„No“ steht vor allen kleinen Wörtern: no me la llevo."),
+        unitItem("u06-p3-d8", "Frag, ob du die Hose (los pantalones) anprobieren kannst – ohne „pantalones“ zu wiederholen.", "¿Me los puedo probar?", [
+          "¿Puedo probármelos?",
+          "¿Puedo probarlos?",
+        ]),
       ],
     },
   ],
@@ -173,12 +220,25 @@ export const unit06: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["busco", "buscas", "busca", "buscamos", "buscáis", "buscan"],
     noteDe:
-      "Regelmäßig auf -ar. Bei Dingen ohne „a“: busco una chaqueta – bei Personen mit „a“: busco a mi amiga.",
+      "Regelmäßig: buscar (-ar), vender (-er), abrir (-ir). Bei Dingen ohne „a“: busco una chaqueta – bei Personen mit „a“: busco a mi amiga.",
+    paradigms: [
+      { verb: "vender", meaningDe: "verkaufen", forms: ["vendo", "vendes", "vende", "vendemos", "vendéis", "venden"] },
+      { verb: "abrir", meaningDe: "öffnen", forms: ["abro", "abres", "abre", "abrimos", "abrís", "abren"] },
+    ],
     drills: [
       formDrill("u06-f-d1", "buscar", "wir", "___ un regalo.", "Buscamos un regalo.", "buscamos", ["Nosotros buscamos un regalo."]),
       formDrill("u06-f-d2", "buscar", "ihr", "¿Qué ___?", "¿Qué buscáis?", "buscáis", ["¿Qué buscan?"], "In Lateinamerika sagt man „ustedes buscan“ statt „vosotros buscáis“ – beides zählt."),
       formDrill("u06-f-d3", "buscar", "sie (Mehrzahl)", "Mis padres ___ zapatos.", "Mis padres buscan zapatos.", "buscan"),
       formDrill("u06-f-d4", "buscar", "er/sie", "Mi amiga ___ una chaqueta.", "Mi amiga busca una chaqueta.", "busca"),
+      formDrill("u06-f-d5", "vender", "er/sie", "La tienda ___ ropa de segunda mano.", "La tienda vende ropa de segunda mano.", "vende"),
+      formDrill("u06-f-d6", "vender", "sie (Mehrzahl)", "En el mercado ___ fruta.", "En el mercado venden fruta.", "venden"),
+      formDrill("u06-f-d7", "abrir", "sie (Mehrzahl)", "¿A qué hora ___ las tiendas?", "¿A qué hora abren las tiendas?", "abren"),
+      formDrill("u06-f-d8", "abrir", "wir", "Los domingos no ___.", "Los domingos no abrimos.", "abrimos", ["Los domingos nosotros no abrimos."]),
+      formDrill("u06-f-d9", "comprar", "ihr", "¿Qué ___?", "¿Qué compráis?", "compráis", ["¿Vosotros qué compráis?", "¿Qué compran?", "¿Ustedes qué compran?"], "In Lateinamerika: „ustedes compran“ – beides zählt."),
+      formDrill("u06-f-d10", "pagar", "ich", "___ con tarjeta.", "Pago con tarjeta.", "pago", ["Yo pago con tarjeta."]),
+      formDrill("u06-f-d11", "mirar", "wir", "Solo ___, gracias.", "Solo miramos, gracias.", "miramos", ["Solo estamos mirando, gracias."], "Im Laden: „Solo estoy mirando“ = Ich schaue nur."),
+      formDrill("u06-f-d12", "vender", "ihr", "¿___ también zapatos?", "¿Vendéis también zapatos?", "vendéis", ["¿Venden también zapatos?", "¿Vosotros vendéis también zapatos?", "¿Ustedes venden también zapatos?"], "In Lateinamerika: „ustedes venden“ – beides zählt."),
+      formDrill("u06-f-d13", "necesitar", "du", "¿___ una bolsa?", "¿Necesitas una bolsa?", "necesitas", ["¿Tú necesitas una bolsa?"]),
     ],
   },
   freeSpeaking: {
@@ -188,5 +248,7 @@ export const unit06: LearningUnit = {
     modelDe:
       "Hallo, ich suche eine schwarze Jacke in Größe M. Wie viel kostet diese hier? Und wie viel kosten die blauen Hosen? Gut, die Jacke gefällt mir sehr. Ich nehme sie.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u06-r1", "u06-r2", "u06-r3", "u06-r4", "u06-p1-d2", "u06-p3-d2"],
 };

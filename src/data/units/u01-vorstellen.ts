@@ -75,6 +75,24 @@ export const unit01: LearningUnit = {
           "Perdone, ¿cómo se llama?",
           "Perdone, ¿cómo se llama usted?",
         ]),
+        unitItem("u01-p1-d4", "Sag, dass du Laura heißt, und frag zurück: Und du?", "Me llamo Laura. ¿Y tú?", [
+          "Yo me llamo Laura. ¿Y tú?",
+          "Soy Laura. ¿Y tú?",
+        ]),
+        unitItem("u01-p1-d5", "Stell deine Freundin vor: Sag, dass sie Marta heißt.", "Mi amiga se llama Marta.", [
+          "Ella se llama Marta.",
+          "Se llama Marta.",
+        ], "Für er oder sie heißt es „se llama“: Mi amiga se llama Marta."),
+        unitItem("u01-p1-d6", "Sag über einen Kollegen: Er heißt Daniel.", "Se llama Daniel.", [
+          "Él se llama Daniel.",
+        ]),
+        unitItem("u01-p1-d7", "Sag „Hallo“ und dass du Sara heißt.", "Hola, me llamo Sara.", [
+          "Hola, soy Sara.",
+          "Hola, yo me llamo Sara.",
+        ]),
+        unitItem("u01-p1-d8", "Frag deine Nachbarin (du), ob sie Lucía heißt.", "¿Te llamas Lucía?", [
+          "¿Tú te llamas Lucía?",
+        ]),
       ],
     },
     {
@@ -98,6 +116,23 @@ export const unit01: LearningUnit = {
           "¿Tú dónde vives?",
           "¿Y dónde vives?",
         ]),
+        unitItem("u01-p2-d5", "Sag, dass du aus der Schweiz kommst.", "Soy de Suiza.", ["Yo soy de Suiza."],
+          "Die Schweiz heißt auf Spanisch „Suiza“ – ohne Artikel."),
+        unitItem("u01-p2-d6", "Sag, dass du in Wien wohnst.", "Vivo en Viena.", ["Yo vivo en Viena."],
+          "Wien heißt auf Spanisch „Viena“."),
+        unitItem("u01-p2-d7", "Sag, dass du aus Deutschland kommst, aber in Madrid wohnst.", "Soy de Alemania, pero vivo en Madrid.", [
+          "Yo soy de Alemania, pero vivo en Madrid.",
+          "Soy alemán, pero vivo en Madrid.",
+          "Soy alemana, pero vivo en Madrid.",
+        ]),
+        unitItem("u01-p2-d8", "Frag eine ältere Dame höflich (Sie), woher sie kommt.", "¿De dónde es usted?", [
+          "¿De dónde es?",
+          "¿Usted de dónde es?",
+          "Perdone, ¿de dónde es usted?",
+        ], "Bei „usted“ steht das Verb in der er/sie-Form: es, vive, habla."),
+        unitItem("u01-p2-d9", "Sag: Lucía kommt aus Costa Rica.", "Lucía es de Costa Rica.", [
+          "Ella es de Costa Rica.",
+        ]),
       ],
     },
     {
@@ -118,6 +153,28 @@ export const unit01: LearningUnit = {
         ]),
         unitItem("u01-p3-d3", "Sag, dass du in einem Hotel arbeitest.", "Trabajo en un hotel.", [
           "Yo trabajo en un hotel.",
+        ]),
+        unitItem("u01-p3-d4", "Sag, dass du ein bisschen Spanisch sprichst.", "Hablo un poco de español.", [
+          "Yo hablo un poco de español.",
+          "Hablo un poquito de español.",
+        ]),
+        unitItem("u01-p3-d5", "Sag, dass du in einer Bank arbeitest.", "Trabajo en un banco.", [
+          "Yo trabajo en un banco.",
+        ]),
+        unitItem("u01-p3-d6", "Frag jemanden (du), wo er oder sie arbeitet.", "¿Dónde trabajas?", [
+          "¿Y tú dónde trabajas?",
+          "¿Tú dónde trabajas?",
+          "¿Y dónde trabajas?",
+        ]),
+        unitItem("u01-p3-d7", "Sag, dass du Französisch sprichst.", "Hablo francés.", ["Yo hablo francés."],
+          "Sprachen schreibt man auf Spanisch klein: francés, alemán, inglés."),
+        unitItem("u01-p3-d8", "Sag, dass du in einer Firma in Hamburg arbeitest.", "Trabajo en una empresa en Hamburgo.", [
+          "Yo trabajo en una empresa en Hamburgo.",
+          "Trabajo en una empresa de Hamburgo.",
+        ]),
+        unitItem("u01-p3-d9", "Frag eine Kollegin höflich (Sie), ob sie Deutsch spricht.", "¿Habla usted alemán?", [
+          "¿Habla alemán?",
+          "¿Usted habla alemán?",
         ]),
       ],
     },
@@ -177,12 +234,28 @@ export const unit01: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
     noteDe:
-      "Regelmäßiges Verb auf -ar: Stamm habl- + o, as, a, amos, áis, an. Genauso: trabajar, estudiar, llamarse.",
+      "Regelmäßige Verben gibt es mit drei Endungen: -ar, -er, -ir. Stamm + Endung: habl-o, com-o, viv-o. -er und -ir unterscheiden sich nur bei wir und ihr: comemos – vivimos, coméis – vivís.",
+    paradigms: [
+      { verb: "comer", meaningDe: "essen", forms: ["como", "comes", "come", "comemos", "coméis", "comen"] },
+      { verb: "vivir", meaningDe: "wohnen, leben", forms: ["vivo", "vives", "vive", "vivimos", "vivís", "viven"] },
+    ],
     drills: [
       formDrill("u01-f-d1", "hablar", "wir", "___ alemán en casa.", "Hablamos alemán en casa.", "hablamos", ["Nosotros hablamos alemán en casa."]),
       formDrill("u01-f-d2", "hablar", "ihr", "¿___ español?", "¿Habláis español?", "habláis", ["¿Vosotros habláis español?", "¿Hablan español?", "¿Ustedes hablan español?"], "In Lateinamerika sagt man „ustedes hablan“ statt „vosotros habláis“ – beides zählt."),
       formDrill("u01-f-d3", "hablar", "sie (Mehrzahl)", "Mis padres ___ inglés.", "Mis padres hablan inglés.", "hablan"),
       formDrill("u01-f-d4", "hablar", "er/sie", "Lucía ___ tres idiomas.", "Lucía habla tres idiomas.", "habla"),
+      formDrill("u01-f-d5", "trabajar", "wir", "___ en un hotel.", "Trabajamos en un hotel.", "trabajamos", ["Nosotros trabajamos en un hotel."]),
+      formDrill("u01-f-d6", "comer", "ihr", "¿___ en casa hoy?", "¿Coméis en casa hoy?", "coméis", ["¿Vosotros coméis en casa hoy?", "¿Comen en casa hoy?", "¿Ustedes comen en casa hoy?"], "In Lateinamerika: „ustedes comen“ – beides zählt."),
+      formDrill("u01-f-d7", "vivir", "sie (Mehrzahl)", "Ana y Luis ___ en Sevilla.", "Ana y Luis viven en Sevilla.", "viven"),
+      formDrill("u01-f-d8", "estudiar", "ich", "___ español por la tarde.", "Estudio español por la tarde.", "estudio", ["Yo estudio español por la tarde."]),
+      formDrill("u01-f-d9", "escribir", "du", "¿___ muchos correos?", "¿Escribes muchos correos?", "escribes", ["¿Tú escribes muchos correos?"]),
+      formDrill("u01-f-d10", "leer", "er/sie", "Lucía ___ el periódico.", "Lucía lee el periódico.", "lee"),
+      formDrill("u01-f-d11", "vivir", "wir", "___ cerca del centro.", "Vivimos cerca del centro.", "vivimos", ["Nosotros vivimos cerca del centro."]),
+      formDrill("u01-f-d12", "beber", "ihr", "¿___ café o té?", "¿Bebéis café o té?", "bebéis", ["¿Vosotros bebéis café o té?", "¿Beben café o té?", "¿Ustedes beben café o té?"], "In Lateinamerika: „ustedes beben“ – beides zählt. Dort sagt man oft auch „tomar“: ¿Toman café?"),
+      formDrill("u01-f-d13", "cocinar", "sie (Mehrzahl)", "Mis amigos ___ muy bien.", "Mis amigos cocinan muy bien.", "cocinan"),
+      formDrill("u01-f-d14", "trabajar", "ihr", "¿___ los sábados?", "¿Trabajáis los sábados?", "trabajáis", ["¿Vosotros trabajáis los sábados?", "¿Trabajan los sábados?", "¿Ustedes trabajan los sábados?"], "In Lateinamerika: „ustedes trabajan“ – beides zählt."),
+      formDrill("u01-f-d15", "escribir", "sie (Mehrzahl)", "Ellos ___ en español.", "Ellos escriben en español.", "escriben"),
+      formDrill("u01-f-d16", "comer", "wir", "___ a las dos.", "Comemos a las dos.", "comemos", ["Nosotros comemos a las dos."]),
     ],
   },
   freeSpeaking: {
@@ -192,5 +265,7 @@ export const unit01: LearningUnit = {
     modelDe:
       "Hallo, ich heiße Jonas. Ich komme aus Deutschland, aus Köln, aber ich wohne in Berlin. Ich spreche Deutsch, Englisch und ein bisschen Spanisch. Ich arbeite in einer Softwarefirma.",
   },
+  // VAR-003 pilot: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u01-r2", "u01-r3", "u01-r4", "u01-p2-d2", "u01-p2-d3", "u01-p3-d1"],
 };

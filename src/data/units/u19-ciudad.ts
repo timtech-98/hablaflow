@@ -70,6 +70,26 @@ export const unit19: LearningUnit = {
           "En Bilbao la gente es muy abierta.",
           "La gente en Bilbao es muy abierta.",
         ], "„La gente“ ist Einzahl und weiblich: la gente es abierta."),
+        item("u19-p1-d4", "Sag, dass der Hund deines Nachbarn riesig, aber sehr lieb ist.", "El perro de mi vecino es enorme, pero muy cariñoso.", [
+          "El perro de mi vecino es enorme pero muy cariñoso.",
+          "El perro de mi vecino es enorme, pero es muy cariñoso.",
+        ], "Cariñoso = lieb, verschmust."),
+        item("u19-p1-d5", "Sag, dass Valencia eine Stadt mit 800.000 Einwohnern ist.", "Valencia es una ciudad de ochocientos mil habitantes.", [
+          "Valencia es una ciudad con ochocientos mil habitantes.",
+        ], "Tausend = mil, ohne „un“: mil, dos mil, ochocientos mil. Eine Million = un millón."),
+        item("u19-p1-d6", "Sag, dass dein Bruder groß und dunkelhaarig ist.", "Mi hermano es alto y moreno.", [
+          "Mi hermano es alto y tiene el pelo oscuro.",
+        ], "„Moreno“ = dunkelhaarig oder dunkler Teint; „rubio“ = blond."),
+        item("u19-p1-d7", "Sag, dass das Viertel sehr lebendig ist.", "El barrio es muy animado.", ["El barrio tiene mucha vida."]),
+        item("u19-p1-d8", "Sag, dass deine Katze sehr faul ist.", "Mi gato es muy perezoso.", [
+          "Mi gata es muy perezosa.",
+          "Mi gato es muy flojo.",
+          "Mi gata es muy floja.",
+        ], "Perezoso = faul – daher heißt das Faultier „el perezoso“. In Mexiko und Chile sagt man auch „flojo“."),
+        item("u19-p1-d9", "Sag, dass deine Großeltern schon sehr alt, aber sehr aktiv sind.", "Mis abuelos son muy mayores, pero muy activos.", [
+          "Mis abuelos son muy mayores pero muy activos.",
+          "Mis abuelos son muy mayores, pero son muy activos.",
+        ], "Für Menschen ist „mayor“ höflicher als „viejo“."),
       ],
     },
     {
@@ -95,6 +115,19 @@ export const unit19: LearningUnit = {
           "Estamos muy contentos con el departamento.",
           "Estamos muy contentas con el departamento.",
         ], "Wohnung: „el piso“ (Spanien), „el apartamento“ oder „el departamento“ (Lateinamerika)."),
+        item("u19-p2-d4", "Sag, dass du nervös bist.", "Estoy nervioso.", [
+          "Estoy nerviosa.",
+          "Estoy un poco nervioso.",
+          "Estoy un poco nerviosa.",
+        ], "Frauen sagen „nerviosa“."),
+        item("u19-p2-d5", "Sag, dass dein Hund krank ist.", "Mi perro está enfermo.", ["Mi perra está enferma."], "Krank sein ist ein Zustand → estar."),
+        item("u19-p2-d6", "Frag jemanden (du), wie es ihm oder ihr heute geht.", "¿Cómo estás hoy?", ["¿Qué tal estás hoy?", "¿Cómo estás?"]),
+        item("u19-p2-d7", "Sag, dass das Museum heute geschlossen ist.", "Hoy el museo está cerrado.", [
+          "El museo está cerrado hoy.",
+          "El museo hoy está cerrado.",
+        ]),
+        item("u19-p2-d8", "Sag, dass deine Eltern im Urlaub sind.", "Mis padres están de vacaciones.", [], "„Estar de vacaciones“ = im Urlaub sein."),
+        item("u19-p2-d9", "Sag, dass die Suppe kalt ist.", "La sopa está fría.", [], "Wie das Essen gerade ist → estar."),
       ],
     },
     {
@@ -114,6 +147,19 @@ export const unit19: LearningUnit = {
           "Mi departamento está cerca de la estación.",
           "Mi piso está cerca de la estación de tren.",
         ], "Wohnung: „el piso“ (Spanien), „el apartamento“ oder „el departamento“ (Lateinamerika)."),
+        item("u19-p3-d4", "Sag, dass der Zoo am Stadtrand liegt.", "El zoo está en las afueras de la ciudad.", [
+          "El zoológico está en las afueras de la ciudad.",
+          "El zoo está en las afueras.",
+        ], "„Las afueras“ = der Stadtrand."),
+        item("u19-p3-d5", "Frag, wo das Rathaus ist.", "¿Dónde está el ayuntamiento?", [
+          "¿Dónde está la alcaldía?",
+          "¿Dónde está la municipalidad?",
+        ], "Rathaus: „el ayuntamiento“ (Spanien), „la alcaldía“ oder „la municipalidad“ (Lateinamerika)."),
+        item("u19-p3-d6", "Sag, dass Panamá zwischen Costa Rica und Kolumbien liegt.", "Panamá está entre Costa Rica y Colombia."),
+        item("u19-p3-d7", "Sag, dass der Strand zehn Minuten vom Zentrum entfernt ist.", "La playa está a diez minutos del centro.", [], "Entfernung mit „a“: está a diez minutos, está a dos kilómetros."),
+        item("u19-p3-d8", "Sag, dass die Bäckerei gegenüber der Kirche liegt.", "La panadería está enfrente de la iglesia.", [
+          "La panadería está frente a la iglesia.",
+        ]),
       ],
     },
   ],
@@ -161,11 +207,23 @@ export const unit19: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["soy", "eres", "es", "somos", "sois", "son"],
     noteDe: "Ganz unregelmäßig. „Ser“ sagt, wie jemand ist; „estar“, wie es ihm gerade geht und wo er ist.",
+    paradigms: [
+      { verb: "estar", meaningDe: "sein (Zustand, Ort)", forms: ["estoy", "estás", "está", "estamos", "estáis", "están"] },
+    ],
     drills: [
       formDrillA2("u19-f-d1", "ser", "ich", "___ bastante tímido.", "Soy bastante tímido.", "soy", ["Soy bastante tímida."]),
       formDrillA2("u19-f-d2", "ser", "wir", "___ de Alemania y de Austria.", "Somos de Alemania y de Austria.", "somos"),
       formDrillA2("u19-f-d3", "ser", "ihr", "¿___ hermanos?", "¿Sois hermanos?", "sois", ["¿Son hermanos?"], "In Lateinamerika sagt man „ustedes son“ statt „vosotros sois“ – beides zählt."),
       formDrillA2("u19-f-d4", "ser", "sie (Mehrzahl)", "Los museos de Bilbao ___ muy famosos.", "Los museos de Bilbao son muy famosos.", "son"),
+      formDrillA2("u19-f-d5", "estar", "ich", "Hoy ___ muy contento.", "Hoy estoy muy contento.", "estoy", ["Hoy estoy muy contenta."]),
+      formDrillA2("u19-f-d6", "estar", "ihr", "¿Cómo ___?", "¿Cómo estáis?", "estáis", ["¿Cómo estáis vosotros?", "¿Cómo están?", "¿Cómo están ustedes?"], "In Lateinamerika: „¿Cómo están?“ – beides zählt."),
+      formDrillA2("u19-f-d7", "ser", "du", "¿De dónde ___?", "¿De dónde eres?", "eres", ["¿Tú de dónde eres?", "¿De dónde eres tú?"]),
+      formDrillA2("u19-f-d8", "estar", "sie (Mehrzahl)", "Las llaves ___ en la mesa.", "Las llaves están en la mesa.", "están"),
+      formDrillA2("u19-f-d9", "ser", "er/sie", "Mi gata ___ muy cariñosa.", "Mi gata es muy cariñosa.", "es"),
+      formDrillA2("u19-f-d10", "estar", "wir", "___ en el centro de Bilbao.", "Estamos en el centro de Bilbao.", "estamos", ["Nosotros estamos en el centro de Bilbao."]),
+      formDrillA2("u19-f-d11", "ser", "sie (Mehrzahl)", "Mis vecinos ___ de Colombia.", "Mis vecinos son de Colombia.", "son"),
+      formDrillA2("u19-f-d12", "estar", "er/sie", "Mi hermano ___ enfermo.", "Mi hermano está enfermo.", "está"),
+      formDrillA2("u19-f-d13", "ser", "wir", "En mi familia ___ cuatro.", "En mi familia somos cuatro.", "somos", ["Somos cuatro en mi familia."], "„Somos cuatro“ = wir sind zu viert."),
     ],
   },
   freeSpeaking: {
@@ -175,5 +233,7 @@ export const unit19: LearningUnit = {
     modelDe:
       "Meine Stadt ist klein, aber sehr schön. Sie liegt im Süden Deutschlands, nah an einem Fluss. Die Leute sind ruhig und ziemlich sympathisch. Heute bin ich ein bisschen müde, aber ich bin zufrieden.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u19-r1", "u19-r2", "u19-r3", "u19-r4", "u19-p1-d1", "u19-p2-d2", "u19-p3-d1"],
 };

@@ -76,6 +76,32 @@ export const unit11: LearningUnit = {
           "Perdone, ¿esta línea va al aeropuerto?",
           "¿Este metro va al aeropuerto?",
         ], "„La línea“ ist weiblich → esta."),
+        unitItem("u11-p1-d4", "Frag, ob dieser Bus zum Strand fährt.", "¿Este autobús va a la playa?", [
+          "Perdone, ¿este autobús va a la playa?",
+          "Disculpe, ¿este autobús va a la playa?",
+          "¿Este bus va a la playa?",
+          "¿Esta guagua va a la playa?",
+        ], "In der Karibik ist der Bus „la guagua“ – weiblich, also: esta guagua."),
+        unitItem("u11-p1-d5", "Frag, ob die Linie 12 zum Krankenhaus fährt.", "¿El doce va al hospital?", [
+          "¿La línea doce va al hospital?",
+          "¿El autobús doce va al hospital?",
+          "¿El bus doce va al hospital?",
+        ], "Buslinien nennt man mit „el“ + Zahl: el doce = der Bus Nummer zwölf."),
+        unitItem("u11-p1-d6", "Frag, ob dieser Zug nach Sevilla fährt.", "¿Este tren va a Sevilla?", [
+          "Perdone, ¿este tren va a Sevilla?",
+          "Disculpe, ¿este tren va a Sevilla?",
+          "¿Va a Sevilla este tren?",
+        ]),
+        unitItem("u11-p1-d7", "Frag, ob dieser Bus zum Zoo fährt.", "¿Este autobús va al zoo?", [
+          "¿Este bus va al zoo?",
+          "¿Este autobús va al zoológico?",
+          "¿Este bus va al zoológico?",
+        ]),
+        unitItem("u11-p1-d8", "Frag, ob dieser Bus zur Universität fährt.", "¿Este autobús va a la universidad?", [
+          "¿Este bus va a la universidad?",
+          "¿Este autobús va a la uni?",
+          "¿Este bus va a la uni?",
+        ]),
       ],
     },
     {
@@ -100,6 +126,26 @@ export const unit11: LearningUnit = {
           "Tengo que hacer transbordo.",
           "Tengo que cambiar de bus.",
         ]),
+        unitItem("u11-p2-d4", "Sag, dass du um acht am Bahnhof sein musst.", "Tengo que estar en la estación a las ocho.", [
+          "A las ocho tengo que estar en la estación.",
+        ]),
+        unitItem("u11-p2-d5", "Sag, dass du an der dritten Haltestelle aussteigen musst.", "Tengo que bajarme en la tercera parada.", [
+          "Me tengo que bajar en la tercera parada.",
+        ], "Ordnungszahlen: primera, segunda, tercera, cuarta, quinta parada."),
+        unitItem("u11-p2-d6", "Sag, dass du eine Fahrkarte kaufen musst.", "Tengo que comprar un billete.", [
+          "Tengo que comprar un boleto.",
+          "Tengo que comprar un tiquete.",
+        ]),
+        unitItem("u11-p2-d7", "Frag, ob du umsteigen musst.", "¿Tengo que cambiar?", [
+          "¿Tengo que hacer transbordo?",
+          "¿Tengo que cambiar de autobús?",
+          "¿Tengo que cambiar de línea?",
+        ]),
+        unitItem("u11-p2-d8", "Sag, dass du die U-Bahn-Linie 3 nehmen musst.", "Tengo que coger la línea tres.", [
+          "Tengo que tomar la línea tres.",
+          "Tengo que coger la tres.",
+          "Tengo que tomar la tres.",
+        ], "U-Bahn-Linien sind „la línea“ – weiblich: la tres."),
       ],
     },
     {
@@ -120,6 +166,21 @@ export const unit11: LearningUnit = {
           "¿Se puede comprar el boleto en el bus?",
           "¿Se puede comprar el tiquete en el bus?",
         ], "Fahrkarte: „billete“ (Spanien), „boleto“ (viele Länder Lateinamerikas), „tiquete“ (Costa Rica)."),
+        unitItem("u11-p3-d4", "Frag, ob man mit einem Hund U-Bahn fahren darf.", "¿Se puede llevar un perro en el metro?", [
+          "¿Se puede viajar con perro en el metro?",
+          "¿Se puede ir con perro en el metro?",
+          "¿Se pueden llevar perros en el metro?",
+        ]),
+        unitItem("u11-p3-d5", "Frag, ob man mit Karte bezahlen kann.", "¿Se puede pagar con tarjeta?"),
+        unitItem("u11-p3-d6", "Frag, ob man hier parken darf.", "¿Se puede aparcar aquí?", [
+          "¿Se puede estacionar aquí?",
+          "¿Se puede parquear aquí?",
+        ], "Parken: aparcar (Spanien), estacionar (vielerorts in Lateinamerika), parquear (Mittelamerika, Kolumbien)."),
+        unitItem("u11-p3-d7", "Frag, ob man im Zug essen darf.", "¿Se puede comer en el tren?"),
+        unitItem("u11-p3-d8", "Frag, ob man zu Fuß hingehen kann.", "¿Se puede ir andando?", [
+          "¿Se puede ir a pie?",
+          "¿Se puede ir caminando?",
+        ], "„Andando“ (Spanien), „caminando“ (Lateinamerika), „a pie“ überall."),
       ],
     },
   ],
@@ -174,12 +235,26 @@ export const unit11: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["voy", "vas", "va", "vamos", "vais", "van"],
     noteDe:
-      "Ganz unregelmäßig. Mit „a“: voy a la estación – „a + el“ wird „al“: vamos al aeropuerto.",
+      "Ganz unregelmäßig. Mit „a“: voy a la estación – „a + el“ wird „al“: vamos al aeropuerto. Daneben regelmäßig: subir (einsteigen) und bajarse (aussteigen) – mit „me“: me bajo.",
+    paradigms: [
+      { verb: "subir", meaningDe: "einsteigen, hinaufgehen", forms: ["subo", "subes", "sube", "subimos", "subís", "suben"] },
+      { verb: "bajarse", meaningDe: "aussteigen", forms: ["me bajo", "te bajas", "se baja", "nos bajamos", "os bajáis", "se bajan"] },
+    ],
     drills: [
       formDrill("u11-f-d1", "ir", "wir", "___ al aeropuerto.", "Vamos al aeropuerto.", "vamos", ["Nosotros vamos al aeropuerto."]),
       formDrill("u11-f-d2", "ir", "ihr", "¿Adónde ___?", "¿Adónde vais?", "vais", ["¿Adónde van?"], "In Lateinamerika sagt man „ustedes van“ statt „vosotros vais“ – beides zählt."),
       formDrill("u11-f-d3", "ir", "sie (Mehrzahl)", "Estos autobuses ___ al centro.", "Estos autobuses van al centro.", "van"),
       formDrill("u11-f-d4", "ir", "er/sie", "Mi compañera ___ en metro.", "Mi compañera va en metro.", "va"),
+      formDrill("u11-f-d5", "subir", "wir", "___ al autobús.", "Subimos al autobús.", "subimos", ["Nosotros subimos al autobús.", "Subimos al bus."]),
+      formDrill("u11-f-d6", "bajarse", "ihr", "¿Dónde ___?", "¿Dónde os bajáis?", "os bajáis", ["¿Dónde se bajan?"], "In Lateinamerika: „ustedes se bajan“ – beides zählt."),
+      formDrill("u11-f-d7", "bajarse", "ich", "___ en la próxima parada.", "Me bajo en la próxima parada.", "me bajo", ["Yo me bajo en la próxima parada."]),
+      formDrill("u11-f-d8", "subir", "sie (Mehrzahl)", "Los pasajeros ___ por delante.", "Los pasajeros suben por delante.", "suben"),
+      formDrill("u11-f-d9", "ir", "du", "¿___ al trabajo en bici?", "¿Vas al trabajo en bici?", "vas", ["¿Tú vas al trabajo en bici?", "¿Vas en bici al trabajo?"]),
+      formDrill("u11-f-d10", "bajarse", "wir", "___ en la plaza.", "Nos bajamos en la plaza.", "nos bajamos", ["Nosotros nos bajamos en la plaza."]),
+      formDrill("u11-f-d11", "ir", "sie (Mehrzahl)", "Mis amigos ___ al zoo en metro.", "Mis amigos van al zoo en metro.", "van"),
+      formDrill("u11-f-d12", "ir", "ihr", "¿___ en tren o en autobús?", "¿Vais en tren o en autobús?", "vais", ["¿Vosotros vais en tren o en autobús?", "¿Van en tren o en autobús?", "¿Van en tren o en bus?"], "In Lateinamerika: „ustedes van“ – beides zählt."),
+      formDrill("u11-f-d13", "tomar", "ich", "Siempre ___ el metro.", "Siempre tomo el metro.", "tomo", ["Yo siempre tomo el metro."]),
+      formDrill("u11-f-d14", "esperar", "wir", "___ el autobús de las ocho y diez.", "Esperamos el autobús de las ocho y diez.", "esperamos", ["Nosotros esperamos el autobús de las ocho y diez.", "Esperamos el bus de las ocho y diez."]),
     ],
   },
   freeSpeaking: {
@@ -189,5 +264,7 @@ export const unit11: LearningUnit = {
     modelDe:
       "Zur Arbeit nehme ich den Bus Nummer zwölf. Am Hauptbahnhof muss ich umsteigen. Manchmal fahre ich mit dem Fahrrad. In der U-Bahn darf man das Fahrrad mitnehmen, im Bus nicht. Ich muss um acht von zu Hause los.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u11-r1", "u11-r2", "u11-r3", "u11-r4", "u11-p1-d2", "u11-p2-d2", "u11-p3-d3"],
 };

@@ -68,6 +68,12 @@ export const unit12: LearningUnit = {
           "Tengo dolor de estómago.",
           "Me duele la panza.",
         ], "„La barriga“ (Spanien), „el estómago“ (überall), „la panza“ (viele Länder Lateinamerikas)."),
+        unitItem("u12-p1-d4", "Sag, dass dir der Rücken wehtut.", "Me duele la espalda.", ["Me duele mucho la espalda."]),
+        unitItem("u12-p1-d5", "Sag, dass dir die Augen wehtun.", "Me duelen los ojos.", ["Me duelen mucho los ojos."], "Mehrere → duelen."),
+        unitItem("u12-p1-d6", "Sag, dass dir der Hals wehtut.", "Me duele la garganta.", ["Me duele mucho la garganta."], "„La garganta“ = Hals innen (Halsschmerzen); „el cuello“ = Hals außen, Nacken."),
+        unitItem("u12-p1-d7", "Frag jemanden (du), was ihm oder ihr wehtut.", "¿Qué te duele?", ["¿Dónde te duele?"]),
+        unitItem("u12-p1-d8", "Sag, dass dir das Knie wehtut.", "Me duele la rodilla.", ["Me duele mucho la rodilla."]),
+        unitItem("u12-p1-d9", "Sag, dass dir die Zähne wehtun.", "Me duelen los dientes.", ["Me duelen las muelas.", "Me duelen mucho los dientes."], "„Las muelas“ = Backenzähne; Zahnschmerzen heißen oft „dolor de muelas“."),
       ],
     },
     {
@@ -83,6 +89,28 @@ export const unit12: LearningUnit = {
         unitItem("u12-p2-d3", "Sag, dass du seit drei Tagen Durchfall hast.", "Tengo diarrea desde hace tres días.", [
           "Desde hace tres días tengo diarrea.",
         ], "„Desde hace“ + Zeitraum = seit (drei Tagen)."),
+        unitItem("u12-p2-d4", "Sag, dass du 38 Grad Fieber hast.", "Tengo treinta y ocho de fiebre.", [
+          "Tengo treinta y ocho grados de fiebre.",
+          "Tengo fiebre de treinta y ocho.",
+        ], "Fieber nennt man meist ohne „grados“: tengo treinta y ocho (de fiebre)."),
+        unitItem("u12-p2-d5", "Sag, dass du eine Katzenallergie hast.", "Tengo alergia a los gatos.", [
+          "Soy alérgico a los gatos.",
+          "Soy alérgica a los gatos.",
+        ], "„Tener alergia a …“ oder „ser alérgico/alérgica a …“: a los gatos, a los perros, al polen."),
+        unitItem("u12-p2-d6", "Sag, dass du seit gestern Halsschmerzen hast.", "Tengo dolor de garganta desde ayer.", [
+          "Desde ayer tengo dolor de garganta.",
+          "Me duele la garganta desde ayer.",
+          "Desde ayer me duele la garganta.",
+        ]),
+        unitItem("u12-p2-d7", "Sag, dass du seit einer Woche Husten hast.", "Tengo tos desde hace una semana.", [
+          "Desde hace una semana tengo tos.",
+        ]),
+        unitItem("u12-p2-d8", "Sag, dass du seit Sonntag erkältet bist.", "Tengo un resfriado desde el domingo.", [
+          "Desde el domingo tengo un resfriado.",
+          "Estoy resfriado desde el domingo.",
+          "Estoy resfriada desde el domingo.",
+          "Tengo catarro desde el domingo.",
+        ], "„El resfriado“ = die Erkältung, in Spanien auch „el catarro“. Oder: estoy resfriado/resfriada."),
       ],
     },
     {
@@ -104,6 +132,18 @@ export const unit12: LearningUnit = {
           "¿Tiene bloqueador?",
           "¿Tiene bloqueador solar?",
         ], "„Crema solar“ oder „protector solar“ (Spanien), in vielen Ländern Lateinamerikas „bloqueador“."),
+        unitItem("u12-p3-d4", "Frag, ob sie etwas gegen Husten haben.", "¿Tiene algo para la tos?", ["¿Tienen algo para la tos?"]),
+        unitItem("u12-p3-d5", "Frag, ob sie etwas gegen Mückenstiche haben.", "¿Tiene algo para las picaduras de mosquito?", [
+          "¿Tienen algo para las picaduras de mosquito?",
+          "¿Tiene algo para las picaduras de zancudo?",
+          "¿Tiene algo para las picaduras?",
+        ], "„La picadura“ = der Stich. Die Mücke: el mosquito – in Mittelamerika und Kolumbien „el zancudo“."),
+        unitItem("u12-p3-d6", "Frag, ob sie etwas gegen Halsschmerzen haben.", "¿Tiene algo para el dolor de garganta?", [
+          "¿Tienen algo para el dolor de garganta?",
+          "¿Tiene algo para la garganta?",
+        ]),
+        unitItem("u12-p3-d7", "Frag, ob sie etwas gegen Durchfall haben.", "¿Tiene algo para la diarrea?", ["¿Tienen algo para la diarrea?"]),
+        unitItem("u12-p3-d8", "Frag, ob sie etwas gegen Allergie haben.", "¿Tiene algo para la alergia?", ["¿Tienen algo para la alergia?"]),
       ],
     },
   ],
@@ -160,12 +200,26 @@ export const unit12: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["duermo", "duermes", "duerme", "dormimos", "dormís", "duermen"],
     noteDe:
-      "o → ue außer bei nosotros und vosotros – wie bei doler: me duele.",
+      "o → ue außer bei nosotros und vosotros – wie bei doler: me duele. Sentirse (sich fühlen) wechselt e → ie: me siento mal. Toser (husten) ist regelmäßig.",
+    paradigms: [
+      { verb: "sentirse", meaningDe: "sich fühlen", forms: ["me siento", "te sientes", "se siente", "nos sentimos", "os sentís", "se sienten"] },
+      { verb: "toser", meaningDe: "husten", forms: ["toso", "toses", "tose", "tosemos", "toséis", "tosen"] },
+    ],
     drills: [
       formDrill("u12-f-d1", "dormir", "wir", "___ poco.", "Dormimos poco.", "dormimos", ["Nosotros dormimos poco."]),
       formDrill("u12-f-d2", "dormir", "ihr", "¿___ bien?", "¿Dormís bien?", "dormís", ["¿Vosotros dormís bien?", "¿Duermen bien?", "¿Ustedes duermen bien?"], "In Lateinamerika sagt man „ustedes duermen“ statt „vosotros dormís“ – beides zählt."),
       formDrill("u12-f-d3", "dormir", "sie (Mehrzahl)", "Los niños ___ mal.", "Los niños duermen mal.", "duermen"),
       formDrill("u12-f-d4", "dormir", "er/sie", "Mi padre ___ mucho.", "Mi padre duerme mucho.", "duerme"),
+      formDrill("u12-f-d5", "sentirse", "ich", "Hoy ___ mal.", "Hoy me siento mal.", "me siento", ["Hoy yo me siento mal.", "Me siento mal hoy."]),
+      formDrill("u12-f-d6", "sentirse", "du", "¿Cómo ___?", "¿Cómo te sientes?", "te sientes", ["¿Tú cómo te sientes?"]),
+      formDrill("u12-f-d7", "sentirse", "wir", "___ mucho mejor.", "Nos sentimos mucho mejor.", "nos sentimos", ["Nosotros nos sentimos mucho mejor."]),
+      formDrill("u12-f-d8", "toser", "sie (Mehrzahl)", "Los niños ___ por la noche.", "Los niños tosen por la noche.", "tosen"),
+      formDrill("u12-f-d9", "toser", "er/sie", "Mi abuelo ___ mucho.", "Mi abuelo tose mucho.", "tose"),
+      formDrill("u12-f-d10", "dormir", "ich", "___ ocho horas.", "Duermo ocho horas.", "duermo", ["Yo duermo ocho horas."]),
+      formDrill("u12-f-d11", "sentirse", "ihr", "¿___ bien?", "¿Os sentís bien?", "os sentís", ["¿Vosotros os sentís bien?", "¿Se sienten bien?", "¿Ustedes se sienten bien?"], "In Lateinamerika: „ustedes se sienten“ – beides zählt."),
+      formDrill("u12-f-d12", "tomar", "ich", "___ dos pastillas al día.", "Tomo dos pastillas al día.", "tomo", ["Yo tomo dos pastillas al día."]),
+      formDrill("u12-f-d13", "dormir", "sie (Mehrzahl)", "Mis gatos ___ todo el día.", "Mis gatos duermen todo el día.", "duermen"),
+      formDrill("u12-f-d14", "descansar", "wir", "Hoy ___ en casa.", "Hoy descansamos en casa.", "descansamos", ["Hoy nosotros descansamos en casa."]),
     ],
   },
   freeSpeaking: {
@@ -175,5 +229,7 @@ export const unit12: LearningUnit = {
     modelDe:
       "Guten Tag. Mir geht es nicht gut. Ich habe Kopfschmerzen und starke Halsschmerzen. Ich habe seit Montag Husten. Haben Sie etwas gegen Husten?",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u12-r1", "u12-r2", "u12-r3", "u12-r4", "u12-p1-d2", "u12-p2-d1", "u12-p3-d1"],
 };

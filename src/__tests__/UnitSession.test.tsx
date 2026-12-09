@@ -3,7 +3,8 @@ import { StrictMode } from "react";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import UnitSession from "@/components/UnitSession";
-import BuildStep, { drillOrder } from "@/components/units/BuildStep";
+import BuildStep from "@/components/units/BuildStep";
+import { planSession } from "@/lib/units/plan";
 import { reviewSentence } from "@/components/units/FinishStep";
 import UnitPage from "@/app/units/[unitId]/page";
 import UnitNotFound from "@/app/units/not-found";
@@ -11,9 +12,9 @@ import { SPEECH_PRIVACY_NOTE } from "@/components/units/SpeakControl";
 import { units, unitItems, unitWords } from "@/data/units";
 import type { LearningUnit } from "@/lib/units/types";
 
-/** Drills of „Bilden“ in order: pattern drills, then form drills (FORM-001). */
+/** Drills of „Bilden“ in order for a fresh learner with Math.random mocked to 0 (ADR-013). */
 function buildDrills(u: LearningUnit) {
-  return [...drillOrder(u).map((d) => d.drill), ...(u.forms?.drills ?? [])];
+  return planSession(u, {}, () => 0).map((d) => d.drill);
 }
 import { FakeRecognition } from "@/__tests__/helpers/fake-recognition";
 
@@ -63,15 +64,17 @@ beforeEach(() => {
   mockSupported.mockReturnValue(false);
   localStorage.clear();
   FakeRecognition.uninstall();
+  // Fixed drill selection: the authored first picks (ADR-013).
+  vi.spyOn(Math, "random").mockReturnValue(0);
 });
 afterEach(() => {
   FakeRecognition.uninstall();
   vi.restoreAllMocks();
 });
 
-async function answerQuestions(choices: number[] = [0, 0]) {
+async function answerQuestions(choices: number[] = [0, 0], forUnit: LearningUnit = unit) {
   const sections = await screen.findAllByRole("region");
-  const questionSections = unit.comprehension.map((q) =>
+  const questionSections = forUnit.comprehension.map((q) =>
     sections.find((s) => within(s).queryByRole("heading", { name: q.questionDe }) != null)!,
   );
   for (let i = 0; i < questionSections.length; i += 1) {
@@ -81,8 +84,8 @@ async function answerQuestions(choices: number[] = [0, 0]) {
 }
 
 /** 2 = Bemerken, 3 = Bilden (the Wörter step is skipped). */
-async function goToStep(target: 2 | 3) {
-  await answerQuestions();
+async function goToStep(target: 2 | 3, forUnit: LearningUnit = unit) {
+  await answerQuestions([0, 0], forUnit);
   await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
   await userEvent.click(screen.getByRole("button", { name: "Abfrage überspringen" }));
   if (target === 3) {
@@ -243,9 +246,12 @@ describe("Step 1 — Verstehen", () => {
 
 describe("Forms (FORM-001)", () => {
   it("„Bemerken“ shows the verb table with six persons and the ustedes hint", async () => {
-    render(<UnitSession unit={unit} />);
-    await goToStep(2);
-    const forms = unit.forms!;
+    // Every unit now has further verbs (VAR-003 rollout); the single-verb table stays the fallback.
+    const base = units.find((u) => u.id === "u07")!;
+    const single = { ...base, forms: { ...base.forms!, paradigms: undefined } };
+    render(<UnitSession unit={single} />);
+    await goToStep(2, single);
+    const forms = single.forms!;
     const table = screen.getByRole("table", { name: `Formen von ${forms.verb}, ${forms.tenseDe}` });
     expect(within(table).getAllByRole("row")).toHaveLength(6);
     for (const form of forms.forms) expect(within(table).getByText(form)).toHaveAttribute("lang", "es");
@@ -253,7 +259,37 @@ describe("Forms (FORM-001)", () => {
     expect(screen.getByText(/statt „vosotros“ „ustedes“/)).toBeInTheDocument();
   });
 
-  it("„Bilden“ asks the form drills after the pattern drills with the verb chip and a forms hint", async () => {
+  it("„Bemerken“ shows -ar, -er and -ir verbs side by side with the endings set off (VAR-003)", async () => {
+    render(<UnitSession unit={unit} />);
+    await goToStep(2);
+    const forms = unit.forms!;
+    const verbs = [forms.verb, ...forms.paradigms!.map((p) => p.verb)];
+    expect(verbs).toEqual(["hablar", "comer", "vivir"]);
+    const table = screen.getByRole("table", { name: `Formen von hablar, comer, vivir, ${forms.tenseDe}` });
+    expect(within(table).getAllByRole("columnheader").map((th) => th.textContent)).toEqual([
+      "hablarsprechen",
+      "comeressen",
+      "vivirwohnen, leben",
+    ]);
+    const groups = within(table).getAllByRole("rowgroup").slice(1);
+    expect(groups).toHaveLength(6);
+    const nosotros = groups.find((group) => within(group).queryByRole("rowheader", { name: "nosotros / nosotras" }))!;
+    const cells = within(nosotros).getAllByRole("cell");
+    expect(cells.map((cell) => cell.textContent)).toEqual(["hablamos", "comemos", "vivimos"]);
+    expect(within(cells[2]).getByText("imos")).toHaveClass("text-fucsia");
+    expect(screen.getByText(forms.noteDe)).toBeInTheDocument();
+  });
+
+  it("„Bemerken“ colours endings only for verbs with regular endings (estar/ser stay plain)", async () => {
+    const u03 = units.find((u) => u.id === "u03")!;
+    render(<UnitSession unit={u03} />);
+    await goToStep(2, u03);
+    const table = screen.getByRole("table", { name: "Formen von estar, ser, Präsens" });
+    expect(table.querySelectorAll(".text-fucsia")).toHaveLength(0);
+    expect(screen.queryByText("Endungen")).not.toBeInTheDocument();
+  });
+
+  it("„Bilden“ asks 4 form drills after the pattern drills with the drill's verb on the chip and in the hint", async () => {
     const onDrillResult = vi.fn();
     render(
       <BuildStep
@@ -264,23 +300,33 @@ describe("Forms (FORM-001)", () => {
         onNext={() => {}}
       />,
     );
-    const patternDrills = unit.patterns.flatMap((p) => p.drills);
-    for (const drill of patternDrills) {
-      await submit(drill.targetEs);
+    const planned = planSession(unit, {}, () => 0);
+    const formDrills = planned.filter((entry) => entry.pattern === null).map((entry) => entry.drill);
+    expect(formDrills).toHaveLength(4);
+    expect(new Set(formDrills.map((drill) => drill.tags.find((t) => t.startsWith("verb:"))))).toEqual(
+      new Set(["verb:hablar", "verb:comer", "verb:vivir"]),
+    );
+    for (const entry of planned.slice(0, planned.length - formDrills.length)) {
+      await submit(entry.drill.targetEs);
       await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
     }
     const forms = unit.forms!;
-    const first = forms.drills[0];
-    expect(screen.getByText(first.promptDe)).toBeInTheDocument();
-    expect(screen.getByText(`${forms.verb} · ${forms.tenseDe}`)).toBeInTheDocument();
-    await submit("Hola");
-    expect(screen.getByRole("status")).toHaveTextContent(`Noch nicht ganz. Schau auf die Formen von ${forms.verb}.`);
-    // the bare form is accepted
-    const form = first.acceptedVariants![0];
-    await submit(form);
-    expect(screen.getByRole("heading", { name: "Richtig." })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
-    expect(onDrillResult).toHaveBeenLastCalledWith(first.id, false);
+    for (const drill of formDrills) {
+      const verb = drill.tags.find((t) => t.startsWith("verb:"))!.slice(5);
+      expect(screen.getByText(drill.promptDe)).toBeInTheDocument();
+      expect(screen.getByText(`${verb} · ${forms.tenseDe}`)).toBeInTheDocument();
+      if (verb === "comer") {
+        await submit("Hola");
+        expect(screen.getByRole("status")).toHaveTextContent(
+          "Noch nicht ganz. Schau auf die Formen von comer und auf die Endungen in der Tabelle.",
+        );
+      }
+      // the bare form is accepted
+      await submit(drill.acceptedVariants![0]);
+      expect(screen.getByRole("heading", { name: "Richtig." })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    }
+    expect(onDrillResult).toHaveBeenCalledWith(formDrills.find((d) => d.tags.includes("verb:comer"))!.id, false);
   });
 });
 
@@ -441,8 +487,19 @@ describe("Step 3 — Bilden", () => {
     await renderStep3();
     await submit("soy anna.");
     expect(screen.getByRole("heading", { name: "Richtig." })).toBeInTheDocument();
-    expect(screen.getByText("Akzeptierte Form")).toBeInTheDocument();
+    expect(screen.getByText("So schreibt man es")).toBeInTheDocument();
     expect(screen.getByText("Soy Anna.")).toBeInTheDocument();
+  });
+
+  it("missing ¿ ? is not graded: Richtig plus the punctuated form (INP-001)", async () => {
+    await renderStep3();
+    await submit(firstDrill.targetEs);
+    await userEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await submit("Cómo te llamas");
+    expect(screen.getByRole("heading", { name: "Richtig." })).toBeInTheDocument();
+    expect(screen.getByText("So schreibt man es")).toBeInTheDocument();
+    expect(screen.getByText("¿Cómo te llamas?")).toBeInTheDocument();
+    expect(screen.queryByText(/Satzzeichen/)).not.toBeInTheDocument();
   });
 
   it("writing attention counts as correct with the accepted form and issue notices", async () => {
@@ -453,9 +510,12 @@ describe("Step 3 — Bilden", () => {
     expect(
       screen.getByRole("heading", { name: "Inhaltlich richtig — achte auf die Schreibweise." }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Akzeptierte Form")).toBeInTheDocument();
-    expect(screen.getByText("Akzentzeichen prüfen")).toBeInTheDocument();
-    expect(screen.getByText("Spanische Satzzeichen prüfen")).toBeInTheDocument();
+    expect(screen.getByText("So schreibt man es")).toBeInTheDocument();
+    // the hint names the word and the accepted form marks the missing letter
+    const hint = screen.getByText(/^Akzente und ñ prüfen/);
+    expect(hint).toHaveTextContent("Akzente und ñ prüfen: Cómo");
+    const missing = screen.getByText("ó", { selector: "mark" });
+    expect(missing.closest("dd")).toHaveTextContent("¿Cómo te llamas?");
     expect(screen.queryByText("Noch nicht ganz", { exact: false })).not.toBeInTheDocument();
   });
 
@@ -1067,7 +1127,9 @@ describe("Step 7 — Abschluss", () => {
 
   it("shows the summary with first-try counts (a revealed drill does not count)", async () => {
     await goToFinish({ wrongOnFirst: true });
-    const total = unitItems(unit).length;
+    // Only the drills asked in this run count (ADR-013): the plan plus the role-play turns.
+    const total = buildDrills(unit).length + unit.rolePlay.turns.length;
+    expect(total).toBeLessThan(unitItems(unit).length);
     expect(screen.getByText("Schritt 8 von 8 · Abschluss")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Einheit geschafft" })).toHaveFocus();
     expect(screen.getByText(unit.goalDe)).toBeInTheDocument();

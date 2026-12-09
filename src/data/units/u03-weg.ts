@@ -92,6 +92,27 @@ export const unit03: LearningUnit = {
           "¿Hay una parada de guagua por aquí?",
           "¿Hay un paradero por aquí?",
         ], "In Spanien sagt man „autobús“. In Lateinamerika fast überall „bus“, in der Karibik (Kuba, Dominikanische Republik, Puerto Rico) „guagua“, und in Peru heißt die Haltestelle „paradero“."),
+        unitItem("u03-p1-d4", "Frag, ob es hier in der Nähe eine Apotheke gibt.", "¿Hay una farmacia por aquí?", [
+          ...politeVariants("¿Hay una farmacia por aquí?"),
+          "¿Hay una farmacia cerca?",
+        ]),
+        unitItem("u03-p1-d5", "Frag, ob es hier einen Supermarkt gibt.", "¿Hay un supermercado por aquí?", [
+          ...politeVariants("¿Hay un supermercado por aquí?"),
+          "¿Hay un supermercado cerca?",
+        ]),
+        unitItem("u03-p1-d6", "Frag, ob es hier ein Hotel gibt.", "¿Hay un hotel por aquí?", [
+          ...politeVariants("¿Hay un hotel por aquí?"),
+          "¿Hay un hotel cerca?",
+        ]),
+        unitItem("u03-p1-d7", "Frag, ob es hier eine Toilette gibt.", "¿Hay un baño por aquí?", [
+          ...politeVariants("¿Hay un baño por aquí?"),
+          "¿Hay un servicio por aquí?",
+          "¿Hay un aseo por aquí?",
+        ], "In Lokalen in Spanien sagt man oft „los servicios“ oder „el aseo“, in Lateinamerika „el baño“ – alles zählt."),
+        unitItem("u03-p1-d8", "Frag, ob es hier Taxis gibt.", "¿Hay taxis por aquí?", [
+          ...politeVariants("¿Hay taxis por aquí?"),
+          "¿Hay taxis cerca?",
+        ], "„Hay“ bleibt gleich, auch bei mehreren: hay taxis."),
       ],
     },
     {
@@ -112,6 +133,26 @@ export const unit03: LearningUnit = {
           ...politeVariants("¿Hay un banco por aquí?"),
           "¿Hay un banco cerca?",
         ], "Irgendeine Bank → „hay un banco“, nicht „está“."),
+        unitItem("u03-p2-d4", "Frag, wo der Bahnhof ist.", "¿Dónde está la estación?", [
+          ...politeVariants("¿Dónde está la estación?"),
+          "¿Dónde está la estación de tren?",
+        ]),
+        unitItem("u03-p2-d5", "Frag, wo das Hotel Colón ist.", "¿Dónde está el hotel Colón?", [
+          ...politeVariants("¿Dónde está el hotel Colón?"),
+        ]),
+        unitItem("u03-p2-d6", "Frag, wo die Toiletten sind.", "¿Dónde están los servicios?", [
+          ...politeVariants("¿Dónde están los servicios?"),
+          "¿Dónde está el baño?",
+          "¿Dónde están los baños?",
+          "¿Dónde está el servicio?",
+        ], "Mehrere → están. In Lateinamerika fragt man meist „¿Dónde está el baño?“."),
+        unitItem("u03-p2-d7", "Achtung, Kontrast: Frag, ob es hier einen Park gibt.", "¿Hay un parque por aquí?", [
+          ...politeVariants("¿Hay un parque por aquí?"),
+          "¿Hay un parque cerca?",
+        ], "Irgendein Park → „hay un parque“."),
+        unitItem("u03-p2-d8", "Frag, wo das Museum ist.", "¿Dónde está el museo?", [
+          ...politeVariants("¿Dónde está el museo?"),
+        ]),
       ],
     },
     {
@@ -125,6 +166,12 @@ export const unit03: LearningUnit = {
         unitItem("u03-p3-d1", "Frag, ob es weit ist.", "¿Está lejos?", ["¿Está muy lejos?"]),
         unitItem("u03-p3-d2", "Sag, dass es links ist.", "Está a la izquierda.", []),
         unitItem("u03-p3-d3", "Sag, dass es sehr nah ist.", "Está muy cerca.", ["Está cerca."]),
+        unitItem("u03-p3-d4", "Sag, dass es rechts ist.", "Está a la derecha.", [],
+          "Rechts = a la derecha. Geradeaus = todo recto (Spanien) oder derecho (Lateinamerika)."),
+        unitItem("u03-p3-d5", "Sag, dass es nicht weit ist.", "No está lejos.", ["No está muy lejos."]),
+        unitItem("u03-p3-d6", "Frag, ob es nah ist.", "¿Está cerca?", ["¿Está muy cerca?", "¿Está cerca de aquí?"]),
+        unitItem("u03-p3-d7", "Sag, dass die Apotheke links ist.", "La farmacia está a la izquierda.", []),
+        unitItem("u03-p3-d8", "Sag, dass der Bahnhof weit weg ist.", "La estación está lejos.", ["La estación está muy lejos."]),
       ],
     },
   ],
@@ -178,12 +225,23 @@ export const unit03: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["estoy", "estás", "está", "estamos", "estáis", "están"],
     noteDe:
-      "Für Ort und Lage: wo etwas ist. Akzent auf estás, está, estáis, están.",
+      "Für Ort und Lage: wo etwas ist. Akzent auf estás, está, estáis, están. Daneben „ser“ für Herkunft und was etwas ist: soy de Alemania. Faustregel: wo → estar, woher → ser.",
+    paradigms: [
+      { verb: "ser", meaningDe: "sein (wer, woher)", forms: ["soy", "eres", "es", "somos", "sois", "son"] },
+    ],
     drills: [
       formDrill("u03-f-d1", "estar", "wir", "___ en la estación.", "Estamos en la estación.", "estamos", ["Nosotros estamos en la estación."]),
       formDrill("u03-f-d2", "estar", "ihr", "¿Dónde ___?", "¿Dónde estáis?", "estáis", ["¿Dónde están?"], "In Lateinamerika sagt man „ustedes están“ statt „vosotros estáis“ – beides zählt."),
       formDrill("u03-f-d3", "estar", "sie (Mehrzahl)", "Las farmacias ___ cerca.", "Las farmacias están cerca.", "están"),
       formDrill("u03-f-d4", "estar", "ich", "___ en la calle Mayor.", "Estoy en la calle Mayor.", "estoy"),
+      formDrill("u03-f-d5", "ser", "wir", "___ de Alemania.", "Somos de Alemania.", "somos", ["Nosotros somos de Alemania."]),
+      formDrill("u03-f-d6", "ser", "ihr", "¿De dónde ___?", "¿De dónde sois?", "sois", ["¿Vosotros de dónde sois?", "¿De dónde son?", "¿Ustedes de dónde son?"], "In Lateinamerika: „ustedes son“ – beides zählt."),
+      formDrill("u03-f-d7", "ser", "sie (Mehrzahl)", "Ellos ___ de Santo Domingo.", "Ellos son de Santo Domingo.", "son"),
+      formDrill("u03-f-d8", "estar", "du", "¿Dónde ___?", "¿Dónde estás?", "estás", ["¿Tú dónde estás?"]),
+      formDrill("u03-f-d9", "estar", "er/sie", "El museo ___ cerca.", "El museo está cerca.", "está"),
+      formDrill("u03-f-d10", "vivir", "wir", "___ cerca del parque.", "Vivimos cerca del parque.", "vivimos", ["Nosotros vivimos cerca del parque."]),
+      formDrill("u03-f-d11", "tomar", "ihr", "¿___ el autobús?", "¿Tomáis el autobús?", "tomáis", ["¿Vosotros tomáis el autobús?", "¿Toman el autobús?", "¿Ustedes toman el autobús?", "¿Toman el bus?"], "In Spanien sagt man auch „coger el autobús“, in Lateinamerika „tomar el bus“."),
+      formDrill("u03-f-d12", "llegar", "sie (Mehrzahl)", "Los turistas ___ a la plaza.", "Los turistas llegan a la plaza.", "llegan"),
     ],
   },
   freeSpeaking: {
@@ -193,5 +251,7 @@ export const unit03: LearningUnit = {
     modelDe:
       "In meiner Straße gibt es einen Supermarkt und eine Apotheke. Der Supermarkt ist ganz nah, rechts. Die Apotheke ist links. Der Bahnhof ist etwas weiter weg, fünfzehn Minuten entfernt.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u03-r1", "u03-r2", "u03-r3", "u03-r4", "u03-p1-d1", "u03-p2-d1", "u03-p3-d2"],
 };

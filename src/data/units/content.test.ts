@@ -13,6 +13,18 @@ function normalize(value: string): string {
 }
 
 const regular = units.filter((u) => u.kind !== "repaso");
+
+const PERSON_INDEX: Record<string, number> = { ich: 0, du: 1, "er/sie": 2, Sie: 2, wir: 3, ihr: 4, "sie (Mehrzahl)": 5 };
+const ENDINGS: Record<string, string[]> = {
+  ar: ["o", "as", "a", "amos", "áis", "an"],
+  er: ["o", "es", "e", "emos", "éis", "en"],
+  ir: ["o", "es", "e", "imos", "ís", "en"],
+};
+
+/** Regular present-tense form, e.g. ("vivir", "wir") → "vivimos". */
+function regularForm(verb: string, person: string): string {
+  return verb.slice(0, -2) + ENDINGS[verb.slice(-2)][PERSON_INDEX[person]];
+}
 const repasos = units.filter((u) => u.kind === "repaso");
 
 describe("unit content integrity", () => {
@@ -207,7 +219,7 @@ describe("unit content integrity", () => {
     }
   });
 
-  it("every unit has a verb in six forms with 4 gap drills (FORM-001)", () => {
+  it("every unit has a verb in six forms with gap drills over wir/ihr/sie (FORM-001, VAR-003)", () => {
     const seen = new Set<string>();
     for (const unit of regular) {
       const forms = unit.forms;
@@ -218,19 +230,48 @@ describe("unit content integrity", () => {
       seen.add(key);
       expect(forms.forms).toHaveLength(6);
       for (const form of forms.forms) expect(form.trim().length).toBeGreaterThan(0);
-      expect(forms.drills).toHaveLength(4);
+      const tables = new Map([[forms.verb, forms.forms], ...(forms.paradigms ?? []).map((p) => [p.verb, p.forms] as const)]);
+      for (const paradigm of forms.paradigms ?? []) {
+        expect(paradigm.forms, paradigm.verb).toHaveLength(6);
+        expect(paradigm.verb, `${unit.id}: paradigm repeats the unit verb`).not.toBe(forms.verb);
+      }
+      if (unit.drillsPerRun) expect(forms.drills.length, unit.id).toBeGreaterThan(unit.drillsPerRun.forms);
+      else expect(forms.drills).toHaveLength(4);
       const persons = forms.drills.map((drill) => drill.promptDe.split(" – ")[1].split(":")[0]);
       for (const person of ["wir", "ihr", "sie (Mehrzahl)"]) expect(persons, unit.id).toContain(person);
       forms.drills.forEach((drill, index) => {
         expect(drill.id).toBe(`${unit.id}-f-d${index + 1}`);
-        expect(drill.promptDe).toContain(forms.verb);
+        const verb = drill.tags.find((tag) => tag.startsWith("verb:"))!.slice(5);
+        const person = drill.tags.find((tag) => tag.startsWith("person:"))!.slice(7);
+        expect(drill.promptDe).toContain(verb);
         expect(drill.promptDe).toContain("___");
         const target = normalize(drill.targetEs);
+        // Verbs in the table: the table form for the person; other verbs must be regular.
+        const table = tables.get(verb);
+        const expected = table
+          ? [normalize(table[PERSON_INDEX[person]])]
+          : [normalize(regularForm(verb, person))];
         expect(
-          forms.forms.some((form) => target.includes(normalize(form))),
+          expected.some((form) => target.includes(form)),
           `${drill.id}: ${drill.targetEs}`,
         ).toBe(true);
       });
     }
   });
+
+  it("every regular unit has drill pools and a verb table with further verbs (VAR-003 rollout)", () => {
+    for (const unit of regular) {
+      expect(unit.drillsPerRun, unit.id).toEqual({ pattern: 3, forms: 4 });
+      for (const pattern of unit.patterns) {
+        // A second run can ask at least two new drills per pattern.
+        expect(pattern.drills.length, pattern.id).toBeGreaterThanOrEqual(8);
+      }
+      expect(unit.forms!.drills.length, unit.id).toBeGreaterThanOrEqual(12);
+      expect(unit.forms!.paradigms?.length ?? 0, unit.id).toBeGreaterThanOrEqual(1);
+      const verbs = new Set(unit.forms!.drills.map((drill) => drill.tags.find((tag) => tag.startsWith("verb:"))));
+      // u19 deliberately contrasts only ser and estar.
+      expect(verbs.size, `${unit.id}: form drills use several verbs`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
 });

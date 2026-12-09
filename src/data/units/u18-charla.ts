@@ -66,6 +66,20 @@ export const unit18: LearningUnit = {
           "Hoy hace buen tiempo, ¿no?",
           "Hace buen tiempo, ¿verdad?",
         ]),
+        item("u18-p1-d4", "Sag, dass es heute 35 Grad hat.", "Hoy hace treinta y cinco grados.", [
+          "Hace treinta y cinco grados hoy.",
+          "Hoy estamos a treinta y cinco grados.",
+          "Estamos a treinta y cinco grados.",
+        ], "„Hace … grados“ oder „estamos a … grados“ – beides ist üblich."),
+        item("u18-p1-d5", "Sag, dass es sehr schwül ist.", "Hay mucha humedad.", ["Hoy hay mucha humedad.", "Hay mucha humedad hoy."]),
+        item("u18-p1-d6", "Sag, dass es windig ist.", "Hace viento.", ["Hace mucho viento.", "Hoy hace viento.", "Hoy hace mucho viento."]),
+        item("u18-p1-d7", "Sag, dass es gerade schneit.", "Está nevando.", ["Ahora está nevando.", "Está nevando ahora."]),
+        item("u18-p1-d8", "Sag, dass heute die Sonne scheint.", "Hoy hace sol.", ["Hace sol hoy.", "Hoy hace mucho sol."]),
+        item("u18-p1-d9", "Sag, dass es nachts nur fünf Grad hat.", "Por la noche hace solo cinco grados.", [
+          "Por la noche solo hace cinco grados.",
+          "De noche hace solo cinco grados.",
+          "Por la noche estamos a cinco grados.",
+        ]),
       ],
     },
     {
@@ -87,6 +101,25 @@ export const unit18: LearningUnit = {
           "Mañana creo que va a llover.",
           "Creo que mañana llueve.",
         ]),
+        item("u18-p2-d4", "Frag jemanden (du), wie er oder sie das Wetter hier findet.", "¿Qué te parece el clima de aquí?", [
+          "¿Qué te parece el clima aquí?",
+          "¿Qué te parece el tiempo de aquí?",
+        ]),
+        item("u18-p2-d5", "Sag, dass du die Leute hier sehr nett findest.", "La gente de aquí me parece muy simpática.", [
+          "La gente aquí me parece muy simpática.",
+          "La gente de aquí me parece muy amable.",
+        ], "„La gente“ ist Einzahl: la gente es simpática."),
+        item("u18-p2-d6", "Sag, dass du die Idee super findest.", "Me parece una idea genial.", [
+          "Me parece genial.",
+          "Me parece una buena idea.",
+          "Me parece muy buena idea.",
+        ]),
+        item("u18-p2-d7", "Sag, dass du die Faultiere total süß findest.", "Los perezosos me parecen muy tiernos.", [
+          "Los perezosos me parecen muy lindos.",
+          "Los perezosos me parecen muy monos.",
+        ], "Mehrere → me parecen. „Mono“ heißt in Spanien auch „süß“ – und ist zugleich der Affe."),
+        item("u18-p2-d8", "Sag, dass du glaubst, dass es morgen heiß wird.", "Creo que mañana va a hacer calor.", ["Creo que mañana hará calor."]),
+        item("u18-p2-d9", "Frag jemanden (du), wie er oder sie die Wohnung findet.", "¿Qué te parece el piso?", ["¿Qué te parece el apartamento?"]),
       ],
     },
     {
@@ -105,6 +138,22 @@ export const unit18: LearningUnit = {
           "Estoy aprendiendo español desde hace tres meses.",
           "Aprendo español desde hace tres meses.",
         ]),
+        item("u18-p3-d4", "Sag, dass du gerade arbeitest.", "Estoy trabajando.", ["Ahora estoy trabajando."]),
+        item("u18-p3-d5", "Sag, dass du seit zwei Jahren in Madrid wohnst.", "Llevo dos años viviendo en Madrid.", [
+          "Llevo dos años en Madrid.",
+          "Vivo en Madrid desde hace dos años.",
+        ]),
+        item("u18-p3-d6", "Sag, dass deine Kinder gerade schlafen.", "Mis hijos están durmiendo.", [], "Dormir → durmiendo (o wird u)."),
+        item("u18-p3-d7", "Frag jemanden (du), was er oder sie gerade macht.", "¿Qué estás haciendo?", ["¿Qué haces?"]),
+        item("u18-p3-d8", "Sag, dass du seit einer Stunde wartest.", "Llevo una hora esperando.", [
+          "Llevo una hora esperando aquí.",
+          "Estoy esperando desde hace una hora.",
+        ]),
+        item("u18-p3-d9", "Sag, dass ihr gerade die Affen beobachtet.", "Estamos mirando los monos.", [
+          "Estamos mirando a los monos.",
+          "Estamos viendo los monos.",
+          "Estamos viendo a los monos.",
+        ], "El mono = der Affe."),
       ],
     },
   ],
@@ -154,12 +203,25 @@ export const unit18: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"],
     noteDe:
-      "Nur „hago“ ist unregelmäßig. Beim Wetter steht immer „hace“: hace calor, hace frío.",
+      "Nur „hago“ ist unregelmäßig. Beim Wetter steht immer „hace“: hace calor, hace frío. Estar + -ndo = gerade etwas tun (estoy leyendo); llevar + Zeit = seit … (llevo tres meses aquí).",
+    paradigms: [
+      { verb: "estar", meaningDe: "sein (Zustand, gerade)", forms: ["estoy", "estás", "está", "estamos", "estáis", "están"] },
+      { verb: "llevar", meaningDe: "(Zeit) verbringen; tragen", forms: ["llevo", "llevas", "lleva", "llevamos", "lleváis", "llevan"] },
+    ],
     drills: [
       formDrillA2("u18-f-d1", "hacer", "ihr", "¿Qué ___ este fin de semana?", "¿Qué hacéis este fin de semana?", "hacéis", ["¿Qué hacen este fin de semana?"], "In Lateinamerika sagt man „ustedes hacen“ statt „vosotros hacéis“ – beides zählt."),
       formDrillA2("u18-f-d2", "hacer", "wir", "___ un curso de español.", "Hacemos un curso de español.", "hacemos", ["Nosotros hacemos un curso de español."]),
       formDrillA2("u18-f-d3", "hacer", "sie (Mehrzahl)", "Mis amigos ___ senderismo.", "Mis amigos hacen senderismo.", "hacen"),
       formDrillA2("u18-f-d4", "hacer", "du", "¿Qué ___ en tu tiempo libre?", "¿Qué haces en tu tiempo libre?", "haces"),
+      formDrillA2("u18-f-d5", "estar", "wir", "___ aprendiendo español.", "Estamos aprendiendo español.", "estamos", ["Nosotros estamos aprendiendo español."]),
+      formDrillA2("u18-f-d6", "llevar", "ihr", "¿Cuánto tiempo ___ en Costa Rica?", "¿Cuánto tiempo lleváis en Costa Rica?", "lleváis", ["¿Cuánto tiempo llevan en Costa Rica?"], "In Lateinamerika: „ustedes llevan“ – beides zählt."),
+      formDrillA2("u18-f-d7", "estar", "sie (Mehrzahl)", "Los niños ___ jugando con el perro.", "Los niños están jugando con el perro.", "están"),
+      formDrillA2("u18-f-d8", "llevar", "ich", "___ tres meses aquí.", "Llevo tres meses aquí.", "llevo", ["Yo llevo tres meses aquí."]),
+      formDrillA2("u18-f-d9", "hacer", "er/sie", "Hoy ___ mucho calor.", "Hoy hace mucho calor.", "hace"),
+      formDrillA2("u18-f-d10", "estar", "du", "¿Qué ___ leyendo?", "¿Qué estás leyendo?", "estás", ["¿Tú qué estás leyendo?"]),
+      formDrillA2("u18-f-d11", "llevar", "sie (Mehrzahl)", "Mis vecinos ___ veinte años en el barrio.", "Mis vecinos llevan veinte años en el barrio.", "llevan"),
+      formDrillA2("u18-f-d12", "estar", "ihr", "¿___ esperando el autobús?", "¿Estáis esperando el autobús?", "estáis", ["¿Vosotros estáis esperando el autobús?", "¿Están esperando el autobús?", "¿Están esperando el bus?"], "In Lateinamerika: „ustedes están“ – beides zählt."),
+      formDrillA2("u18-f-d13", "hacer", "ich", "Los sábados ___ la compra en el mercado.", "Los sábados hago la compra en el mercado.", "hago", ["Los sábados yo hago la compra en el mercado."], "„Hacer la compra“ = einkaufen (Lebensmittel); in Lateinamerika eher „hacer las compras“ oder „hacer el mercado“."),
     ],
   },
   freeSpeaking: {
@@ -169,5 +231,7 @@ export const unit18: LearningUnit = {
     modelDe:
       "Heute ist es hier sehr kalt, und es regnet. Ich arbeite gerade zu Hause und trinke einen Tee. Ich wohne seit drei Jahren in dieser Stadt. Ich finde sie ruhig und schön.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u18-r1", "u18-r2", "u18-r3", "u18-r4", "u18-p1-d2", "u18-p2-d1", "u18-p3-d3"],
 };

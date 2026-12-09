@@ -42,51 +42,57 @@ describe("evaluateTypedAnswer writing attention", () => {
     });
   });
 
+  it("treats n for ñ like a missing accent (INP-001)", () => {
+    expect(evaluateTypedAnswer(makeItem("Soy de España."), "Soy de Espana")).toMatchObject({
+      status: "correct_with_writing_attention",
+      matchedAnswer: "Soy de España.",
+      issues: ["diacritics"],
+    });
+  });
+
   it.each([
     ["Dónde vives?", "¿Dónde vives?"],
     ["¿Dónde vives", "¿Dónde vives?"],
     ["¡Hasta luego!", "Hasta luego"],
     ["Hola amigo", "Hola, amigo."],
   ] as const)(
-    "reports only sentence punctuation for %s against %s",
+    "does not grade sentence punctuation: %s against %s is correct (INP-001)",
     (submitted, target) => {
       expect(evaluateTypedAnswer(makeItem(target), submitted)).toMatchObject({
-        status: "correct_with_writing_attention",
+        status: "correct",
         matchedAnswer: target,
-        issues: ["sentence_punctuation"],
+        issues: [],
       });
     },
   );
 
   it.each(["¿", "?", "¡", "!", ".", ",", ";", ":", "…"])(
-    "folds the allowed sentence punctuation character %s only with attention",
+    "ignores the sentence punctuation character %s",
     (punctuation) => {
       expect(
         evaluateTypedAnswer(makeItem(`Hola${punctuation}`), "Hola"),
-      ).toMatchObject({
-        status: "correct_with_writing_attention",
-        issues: ["sentence_punctuation"],
-      });
+      ).toMatchObject({ status: "correct", issues: [] });
     },
   );
 
-  it("reports combined issues in the fixed order", () => {
+  it("reports only diacritics when accents and punctuation are missing", () => {
     expect(
       evaluateTypedAnswer(makeItem("¿A qué hora abre?"), "A que hora abre"),
     ).toMatchObject({
       status: "correct_with_writing_attention",
-      issues: ["diacritics", "sentence_punctuation"],
+      matchedAnswer: "¿A qué hora abre?",
+      issues: ["diacritics"],
     });
   });
 
-  it("chooses the folded candidate with the fewest issue categories", () => {
+  it("prefers a candidate that matches without folding", () => {
     const item = makeItem("¿Dónde vive?", ["Donde vive?"]);
 
     expect(evaluateTypedAnswer(item, "Donde vive")).toMatchObject({
-      status: "correct_with_writing_attention",
+      status: "correct",
       matchedAnswer: "Donde vive?",
       matchedCandidateIndex: 1,
-      issues: ["sentence_punctuation"],
+      issues: [],
     });
   });
 
@@ -97,7 +103,7 @@ describe("evaluateTypedAnswer writing attention", () => {
       status: "correct_with_writing_attention",
       matchedAnswer: "¿Dónde vive?",
       matchedCandidateIndex: 0,
-      issues: ["diacritics", "sentence_punctuation"],
+      issues: ["diacritics"],
     });
   });
 });

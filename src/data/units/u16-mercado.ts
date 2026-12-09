@@ -75,6 +75,32 @@ export const unit16: LearningUnit = {
           "¿Me da medio kilo de bananos?",
           "Medio kilo de bananas, por favor.",
         ], "Banane: „plátano“ (Spanien), „banano“ (Mittelamerika, Kolumbien), „banana“ (Südamerika), „guineo“ (Karibik). In Lateinamerika ist „plátano“ oft die Kochbanane."),
+        item("u16-p1-d4", "Frag, was der Seehecht kostet.", "¿A cuánto está la merluza?", ["¿A cómo está la merluza?"], "La merluza (Seehecht) ist in Spanien einer der beliebtesten Fische. Ein Ding → está."),
+        item("u16-p1-d5", "Frag, was die Garnelen kosten.", "¿A cuánto están las gambas?", [
+          "¿A cuánto están los camarones?",
+          "¿A cómo están las gambas?",
+          "¿A cómo están los camarones?",
+        ], "Garnelen: „gambas“ (Spanien), „camarones“ (Lateinamerika)."),
+        item("u16-p1-d6", "Bestell zweihundert Gramm Schinken.", "Doscientos gramos de jamón, por favor.", [
+          "Póngame doscientos gramos de jamón.",
+          "¿Me pone doscientos gramos de jamón?",
+          "Deme doscientos gramos de jamón.",
+        ], "Doscientos, trescientos … passen sich an: doscientos gramos, doscientas personas."),
+        item("u16-p1-d7", "Bestell ein Dutzend Eier.", "Una docena de huevos, por favor.", [
+          "Póngame una docena de huevos.",
+          "¿Me pone una docena de huevos?",
+          "Deme una docena de huevos.",
+        ]),
+        item("u16-p1-d8", "Bestell ein ganzes Hähnchen.", "Un pollo entero, por favor.", [
+          "Póngame un pollo entero.",
+          "¿Me pone un pollo entero?",
+          "Deme un pollo entero.",
+        ], "El pollo = das Hähnchen (als Essen), la gallina = das Huhn."),
+        item("u16-p1-d9", "Frag, was die Kartoffeln kosten.", "¿A cuánto están las patatas?", [
+          "¿A cuánto están las papas?",
+          "¿A cómo están las patatas?",
+          "¿A cómo están las papas?",
+        ], "Kartoffeln: „patatas“ (Spanien), „papas“ (Lateinamerika, Kanaren)."),
       ],
     },
     {
@@ -98,6 +124,19 @@ export const unit16: LearningUnit = {
           "Los aguacates de aquí son mejores.",
           "Aquí las paltas son mejores.",
         ], "Besser heißt „mejor/mejores“ – „más bueno“ hört man zwar, ist aber seltener."),
+        item("u16-p2-d4", "Sag, dass die Erdbeeren heute teurer sind als gestern.", "Hoy las fresas están más caras que ayer.", [
+          "Las fresas están más caras que ayer.",
+          "Hoy las fresas son más caras que ayer.",
+        ], "Der Preis von heute → estar: hoy están más caras."),
+        item("u16-p2-d5", "Frag, ob sie größere Eier hat.", "¿Tiene huevos más grandes?", ["¿Tienen huevos más grandes?"]),
+        item("u16-p2-d6", "Sag, dass dieser Fisch frischer ist.", "Este pescado es más fresco.", ["Este pescado está más fresco."]),
+        item("u16-p2-d7", "Sag, dass die Orangen aus Valencia besser sind.", "Las naranjas de Valencia son mejores."),
+        item("u16-p2-d8", "Sag, dass der Markt billiger ist als der Supermarkt.", "El mercado es más barato que el supermercado.", [
+          "El mercado es más barato que el súper.",
+        ]),
+        item("u16-p2-d9", "Sag, dass diese Melone kleiner ist als die da.", "Este melón es más pequeño que ese.", [
+          "Este melón es más chico que ese.",
+        ], "Klein: „pequeño“ überall, „chico“ oft in Lateinamerika."),
       ],
     },
     {
@@ -123,6 +162,28 @@ export const unit16: LearningUnit = {
           "Media docena de huevos, por favor.",
         ], "In Spanien „póngame“, in Lateinamerika „deme“ oder „regáleme“ (Kolumbien, Costa Rica). Sechs Eier = media docena."),
         item("u16-p3-d3", "Sag, dass das alles ist.", "Eso es todo.", ["Eso es todo, gracias.", "Nada más, eso es todo.", "Es todo."]),
+        item("u16-p3-d4", "Sag, dass du drei Avocados nimmst.", "Me llevo tres aguacates.", [
+          "Póngame tres aguacates.",
+          "Deme tres aguacates.",
+          "Me llevo tres paltas.",
+        ], "Avocado: „aguacate“ (Spanien, Mexiko, Mittelamerika), „palta“ (Peru, Chile, Argentinien)."),
+        item("u16-p3-d5", "Bitte höflich (Sie) um ein Viertelkilo Käse.", "Póngame un cuarto de queso, por favor.", [
+          "Póngame un cuarto de kilo de queso.",
+          "Un cuarto de queso, por favor.",
+          "Deme un cuarto de queso.",
+          "Deme un cuarto de kilo de queso.",
+        ], "Un cuarto (de kilo) = 250 Gramm, medio kilo = 500 Gramm."),
+        item("u16-p3-d6", "Sag, dass du anderthalb Kilo Tomaten nimmst.", "Me llevo un kilo y medio de tomates.", [
+          "Póngame un kilo y medio de tomates.",
+          "Deme un kilo y medio de tomates.",
+          "Un kilo y medio de tomates, por favor.",
+        ]),
+        item("u16-p3-d7", "Bitte höflich (Sie) um vier Hähnchenschenkel.", "Póngame cuatro muslos de pollo.", [
+          "Póngame cuatro muslos de pollo, por favor.",
+          "Deme cuatro muslos de pollo.",
+          "Me llevo cuatro muslos de pollo.",
+        ], "El muslo = der Schenkel."),
+        item("u16-p3-d8", "Sag, dass du die großen (Melonen) nimmst.", "Me llevo los grandes.", ["Me llevo los más grandes."], "El melón ist männlich → los grandes."),
       ],
     },
   ],
@@ -176,12 +237,25 @@ export const unit16: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["pongo", "pones", "pone", "ponemos", "ponéis", "ponen"],
     noteDe:
-      "Nur „pongo“ ist unregelmäßig. Auf dem Markt: „¿Qué le pongo?“ = Was darf es sein? – „Póngame …“ = Geben Sie mir …",
+      "Nur „pongo“ ist unregelmäßig. Auf dem Markt: „¿Qué le pongo?“ = Was darf es sein? – „Póngame …“ = Geben Sie mir … Genauso unregelmäßig: traer (bringen) → traigo. Pesar (wiegen) ist regelmäßig.",
+    paradigms: [
+      { verb: "traer", meaningDe: "bringen", forms: ["traigo", "traes", "trae", "traemos", "traéis", "traen"] },
+      { verb: "pesar", meaningDe: "wiegen", forms: ["peso", "pesas", "pesa", "pesamos", "pesáis", "pesan"] },
+    ],
     drills: [
       formDrillA2("u16-f-d1", "poner", "ich", "¿Le ___ algo más?", "¿Le pongo algo más?", "pongo"),
       formDrillA2("u16-f-d2", "poner", "wir", "___ la mesa.", "Ponemos la mesa.", "ponemos", ["Nosotros ponemos la mesa."]),
       formDrillA2("u16-f-d3", "poner", "ihr", "¿Dónde ___ la fruta?", "¿Dónde ponéis la fruta?", "ponéis", ["¿Dónde ponen la fruta?"], "In Lateinamerika sagt man „ustedes ponen“ statt „vosotros ponéis“ – beides zählt."),
       formDrillA2("u16-f-d4", "poner", "sie (Mehrzahl)", "Ellos ___ los tomates aquí.", "Ellos ponen los tomates aquí.", "ponen"),
+      formDrillA2("u16-f-d5", "traer", "ich", "Te ___ unas naranjas.", "Te traigo unas naranjas.", "traigo", ["Yo te traigo unas naranjas."]),
+      formDrillA2("u16-f-d6", "traer", "wir", "___ el vino.", "Traemos el vino.", "traemos", ["Nosotros traemos el vino."]),
+      formDrillA2("u16-f-d7", "pesar", "er/sie", "La sandía ___ cinco kilos.", "La sandía pesa cinco kilos.", "pesa"),
+      formDrillA2("u16-f-d8", "traer", "ihr", "¿___ algo para la cena?", "¿Traéis algo para la cena?", "traéis", ["¿Vosotros traéis algo para la cena?", "¿Traen algo para la cena?", "¿Ustedes traen algo para la cena?"], "In Lateinamerika: „ustedes traen“ – beides zählt."),
+      formDrillA2("u16-f-d9", "pesar", "sie (Mehrzahl)", "Estas patatas ___ dos kilos.", "Estas patatas pesan dos kilos.", "pesan", ["Estas papas pesan dos kilos."]),
+      formDrillA2("u16-f-d10", "poner", "du", "¿Dónde ___ las bolsas?", "¿Dónde pones las bolsas?", "pones", ["¿Tú dónde pones las bolsas?"]),
+      formDrillA2("u16-f-d11", "traer", "sie (Mehrzahl)", "Los pescadores ___ el pescado por la mañana.", "Los pescadores traen el pescado por la mañana.", "traen"),
+      formDrillA2("u16-f-d12", "poner", "er/sie", "La frutera ___ las fresas en una bolsa.", "La frutera pone las fresas en una bolsa.", "pone"),
+      formDrillA2("u16-f-d13", "pesar", "ich", "___ setenta kilos.", "Peso setenta kilos.", "peso", ["Yo peso setenta kilos."]),
     ],
   },
   freeSpeaking: {
@@ -191,5 +265,7 @@ export const unit16: LearningUnit = {
     modelDe:
       "Guten Morgen. Was kosten die Tomaten? Diese Erdbeeren sind süßer als die anderen, oder? Geben Sie mir ein Kilo Tomaten und ein halbes Kilo Erdbeeren. Und ich nehme auch diesen Salat.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u16-r1", "u16-r2", "u16-r3", "u16-r4", "u16-p1-d3", "u16-p2-d1", "u16-p3-d2"],
 };

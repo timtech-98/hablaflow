@@ -74,6 +74,26 @@ export const unit22: LearningUnit = {
           "Estaba cocinando cuando tocaron la puerta.",
           "Estaba cocinando cuando tocaron a la puerta.",
         ], "„Llamar a la puerta“ (Spanien), „tocar la puerta“ (Lateinamerika). Was gerade lief: estaba + -ando."),
+        item("u22-p1-d4", "Sag: Ich war im Park, als ich einen Fuchs gesehen habe.", "Estaba en el parque cuando vi un zorro.", [], "El zorro = der Fuchs."),
+        item("u22-p1-d5", "Sag: Ich habe gerade geduscht, als das Telefon klingelte.", "Estaba duchándome cuando sonó el teléfono.", [
+          "Me estaba duchando cuando sonó el teléfono.",
+          "Estaba en la ducha cuando sonó el teléfono.",
+        ], "Das „me“ hängt an oder steht vorn: estaba duchándome = me estaba duchando."),
+        item("u22-p1-d6", "Sag: Wir haben gerade zu Abend gegessen, als unsere Freunde kamen.", "Estábamos cenando cuando llegaron nuestros amigos.", [
+          "Estábamos cenando cuando vinieron nuestros amigos.",
+        ]),
+        item("u22-p1-d7", "Sag: Es war acht Uhr morgens, als der Unfall passierte.", "Eran las ocho de la mañana cuando pasó el accidente.", [
+          "Eran las ocho de la mañana cuando ocurrió el accidente.",
+        ], "Uhrzeit in der Vergangenheit im Imperfekt: era la una, eran las ocho."),
+        item("u22-p1-d8", "Sag: Ich war gerade spazieren, als mich ein Hund gebissen hat.", "Estaba paseando cuando me mordió un perro.", [
+          "Estaba caminando cuando me mordió un perro.",
+          "Estaba dando un paseo cuando me mordió un perro.",
+        ], "„Morder“ = beißen: me mordió."),
+        item("u22-p1-d9", "Sag: Ich war im Bus, als ich meine Geldbörse verloren habe.", "Estaba en el autobús cuando perdí la cartera.", [
+          "Estaba en el bus cuando perdí la cartera.",
+          "Estaba en el autobús cuando perdí la billetera.",
+          "Estaba en el bus cuando perdí la billetera.",
+        ]),
       ],
     },
     {
@@ -105,6 +125,17 @@ export const unit22: LearningUnit = {
           "Como no venía el autobús, cogí un taxi.",
           "Como el bus no venía, tomé un taxi.",
         ], "„Coger un taxi“ sagt man nur in Spanien – „tomar un taxi“ versteht man überall."),
+        item("u22-p2-d4", "Sag: Weil es spät war, haben wir ein Taxi genommen.", "Como era tarde, tomamos un taxi.", ["Como era tarde, cogimos un taxi."]),
+        item("u22-p2-d5", "Sag: Weil ich Hunger hatte, habe ich ein Sandwich gegessen.", "Como tenía hambre, me comí un bocadillo.", [
+          "Como tenía hambre, comí un bocadillo.",
+          "Como tenía hambre, me comí un sándwich.",
+          "Como tenía hambre, comí un sándwich.",
+        ], "„Bocadillo“ (Spanien), „sándwich“ überall."),
+        item("u22-p2-d6", "Sag: Weil der Hund bellte, konnte ich nicht schlafen.", "Como el perro ladraba, no pude dormir.", [], "„Ladrar“ = bellen. Was andauerte: ladraba; was dabei herauskam: no pude."),
+        item("u22-p2-d7", "Sag: Weil es regnete, sind wir zu Hause geblieben.", "Como llovía, nos quedamos en casa.", [
+          "Como estaba lloviendo, nos quedamos en casa.",
+        ]),
+        item("u22-p2-d8", "Sag: Weil das Museum geschlossen war, sind wir an den Strand gegangen.", "Como el museo estaba cerrado, fuimos a la playa."),
       ],
     },
     {
@@ -127,6 +158,18 @@ export const unit22: LearningUnit = {
           "De repente sonó mi celular.",
           "De repente sonó el celular.",
         ], "Handy: „el móvil“ (Spanien), „el celular“ (Lateinamerika)."),
+        item("u22-p3-d4", "Sag: Plötzlich ist eine Katze über die Straße gelaufen.", "De repente un gato cruzó la calle.", [
+          "De repente cruzó un gato la calle.",
+          "De repente un gato cruzó la carretera.",
+        ]),
+        item("u22-p3-d5", "Sag: Plötzlich ist der Strom ausgefallen.", "De repente se fue la luz.", ["De repente se cortó la luz."]),
+        item("u22-p3-d6", "Sag: Plötzlich haben wir einen Affen gesehen.", "De repente vimos un mono."),
+        item("u22-p3-d7", "Sag: Plötzlich konnte ich nichts sehen.", "De repente no pude ver nada.", [], "Doppelte Verneinung ist im Spanischen normal: no … nada."),
+        item("u22-p3-d8", "Sag: Um drei Uhr nachts hat plötzlich jemand an die Tür geklopft.", "A las tres de la madrugada, de repente alguien llamó a la puerta.", [
+          "De repente, a las tres de la madrugada, alguien llamó a la puerta.",
+          "A las tres de la mañana, de repente alguien llamó a la puerta.",
+          "A las tres de la madrugada, de repente alguien tocó la puerta.",
+        ], "„La madrugada“ = die Stunden nach Mitternacht."),
       ],
     },
   ],
@@ -175,11 +218,24 @@ export const unit22: LearningUnit = {
     tenseDe: "Indefinido",
     forms: ["tuve", "tuviste", "tuvo", "tuvimos", "tuvisteis", "tuvieron"],
     noteDe: "Ganz unregelmäßig und ohne Akzent: tuve, tuvo. Genauso gehen estar (estuve) und poder (pude).",
+    paradigms: [
+      { verb: "estar", meaningDe: "sein (Ort, Zustand)", forms: ["estuve", "estuviste", "estuvo", "estuvimos", "estuvisteis", "estuvieron"] },
+      { verb: "poder", meaningDe: "können", forms: ["pude", "pudiste", "pudo", "pudimos", "pudisteis", "pudieron"] },
+    ],
     drills: [
       formDrillA2("u22-f-d1", "tener", "ich", "El lunes ___ un examen muy difícil.", "El lunes tuve un examen muy difícil.", "tuve"),
       formDrillA2("u22-f-d2", "tener", "wir", "El año pasado ___ mucha suerte.", "El año pasado tuvimos mucha suerte.", "tuvimos"),
       formDrillA2("u22-f-d3", "tener", "ihr", "¿___ problemas en el aeropuerto?", "¿Tuvisteis problemas en el aeropuerto?", "tuvisteis", ["¿Tuvieron problemas en el aeropuerto?"], "In Lateinamerika sagt man „ustedes tuvieron“ statt „vosotros tuvisteis“ – beides zählt."),
       formDrillA2("u22-f-d4", "tener", "sie (Mehrzahl)", "Mis padres ___ que esperar dos horas.", "Mis padres tuvieron que esperar dos horas.", "tuvieron"),
+      formDrillA2("u22-f-d5", "estar", "ich", "El verano pasado ___ en Cuba.", "El verano pasado estuve en Cuba.", "estuve", ["El verano pasado yo estuve en Cuba."]),
+      formDrillA2("u22-f-d6", "poder", "wir", "No ___ dormir por el ruido.", "No pudimos dormir por el ruido.", "pudimos", ["Nosotros no pudimos dormir por el ruido."]),
+      formDrillA2("u22-f-d7", "estar", "sie (Mehrzahl)", "Mis amigos ___ tres semanas en Perú.", "Mis amigos estuvieron tres semanas en Perú.", "estuvieron"),
+      formDrillA2("u22-f-d8", "poder", "ihr", "¿___ ver las tortugas?", "¿Pudisteis ver las tortugas?", "pudisteis", ["¿Vosotros pudisteis ver las tortugas?", "¿Pudieron ver las tortugas?", "¿Ustedes pudieron ver las tortugas?"], "In Lateinamerika: „ustedes pudieron“ – beides zählt."),
+      formDrillA2("u22-f-d9", "poder", "ich", "Ayer no ___ ir a clase.", "Ayer no pude ir a clase.", "pude", ["Ayer yo no pude ir a clase."]),
+      formDrillA2("u22-f-d10", "tener", "du", "¿___ que esperar mucho?", "¿Tuviste que esperar mucho?", "tuviste", ["¿Tú tuviste que esperar mucho?"]),
+      formDrillA2("u22-f-d11", "estar", "ihr", "¿Dónde ___ ayer?", "¿Dónde estuvisteis ayer?", "estuvisteis", ["¿Dónde estuvisteis vosotros ayer?", "¿Dónde estuvieron ayer?", "¿Dónde estuvieron ustedes ayer?"], "In Lateinamerika: „ustedes estuvieron“ – beides zählt."),
+      formDrillA2("u22-f-d12", "poder", "sie (Mehrzahl)", "Los turistas no ___ entrar en el museo.", "Los turistas no pudieron entrar en el museo.", "pudieron", ["Los turistas no pudieron entrar al museo."]),
+      formDrillA2("u22-f-d13", "tener", "er/sie", "Mi perra ___ cuatro cachorros.", "Mi perra tuvo cuatro cachorros.", "tuvo", [], "El cachorro = der Welpe."),
     ],
   },
   freeSpeaking: {
@@ -189,5 +245,7 @@ export const unit22: LearningUnit = {
     modelDe:
       "Letzten Samstag war ich mit einer Freundin in der Innenstadt. Die Sonne schien, und es waren viele Leute auf der Straße. Weil wir Hunger hatten, sind wir in ein Restaurant gegangen. Plötzlich habe ich meinen alten Spanischlehrer gesehen. Das war eine sehr schöne Überraschung!",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u22-r1", "u22-r2", "u22-r3", "u22-r4", "u22-p1-d1", "u22-p2-d2", "u22-p3-d1"],
 };

@@ -1,8 +1,31 @@
 import { test, expect } from "@playwright/test";
 import { units, unitItems } from "../src/data/units";
-
+import { planSession } from "../src/lib/units/plan";
 
 const unit = units[0];
+/** Drills of „Bilden“ for a fresh learner with Math.random fixed to 0 (ADR-013). */
+const plannedDrills = planSession(unit, {}, () => 0).map((entry) => entry.drill);
+
+const SEEN_KEY = "hablaflow:unit-seen:v1";
+
+/**
+ * Seen counts that leave exactly `drills` unseen, so the browser's random
+ * selection must ask them (ADR-013). Overriding Math.random would freeze Next.
+ */
+function seenForcing(drills: { id: string }[]): Record<string, number> {
+  const wanted = new Set(drills.map((drill) => drill.id));
+  const pool = [...unit.patterns.flatMap((p) => p.drills), ...(unit.forms?.drills ?? [])];
+  return Object.fromEntries(pool.filter((drill) => !wanted.has(drill.id)).map((drill) => [drill.id, 1]));
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(
+    ({ key, counts }) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify({ version: 1, counts }));
+    },
+    { key: SEEN_KEY, counts: seenForcing(plannedDrills) },
+  );
+});
 
 test.describe("UNIT-001-T2: unit flow steps 1-4", () => {
   test("375px: open a unit from /units and complete steps 1-3 by typing", async ({ page }) => {
@@ -46,12 +69,12 @@ test.describe("UNIT-001-T2: unit flow steps 1-4", () => {
     await expect(page.getByText("Schritt 3 von 8 · Bemerken")).toBeVisible();
     await expect(page.getByRole("heading", { name: unit.patterns[0].frame })).toBeVisible();
     await expect(page.locator("mark").first()).toBeVisible();
-    await expect(page.getByRole("table", { name: `Formen von ${unit.forms!.verb}, ${unit.forms!.tenseDe}` })).toBeVisible();
+    await expect(page.getByRole("table", { name: `Formen von hablar, comer, vivir, ${unit.forms!.tenseDe}` })).toBeVisible();
     await page.getByRole("button", { name: "Weiter" }).click();
 
     // Step 4: all drills incl. form drills, first one with one wrong attempt
     await expect(page.getByText("Schritt 4 von 8 · Bilden")).toBeVisible();
-    const drills = [...unit.patterns.flatMap((p) => p.drills), ...(unit.forms?.drills ?? [])];
+    const drills = plannedDrills;
     const input = page.getByLabel("Deine Antwort auf Spanisch");
     for (let i = 0; i < drills.length; i++) {
       await expect(page.getByText(drills[i].promptDe)).toBeVisible();
@@ -96,6 +119,34 @@ test.describe("UNIT-001-T2: unit flow steps 1-4", () => {
     await expect(page.getByRole("heading", { name: "Diese Einheit gibt es nicht." })).toBeVisible();
     await page.getByRole("link", { name: "Zu den Lerneinheiten" }).click();
     await expect(page).toHaveURL(/\/units$/);
+  });
+
+  test("VAR-003: a restarted unit asks other sentences; answered drills are counted", async ({ page }) => {
+    const seen = Object.fromEntries(plannedDrills.map((drill) => [drill.id, 1]));
+    const secondRun = planSession(unit, seen, () => 0).map((entry) => entry.drill);
+    expect(secondRun.some((drill) => plannedDrills.includes(drill))).toBe(false);
+    // Runs before the beforeEach script, so this counter wins.
+    await page.addInitScript(
+      ({ key, counts }) => localStorage.setItem(key, JSON.stringify({ version: 1, counts })),
+      { key: SEEN_KEY, counts: { ...seenForcing(secondRun), ...seen } },
+    );
+    await page.goto("/units/u01");
+    for (const q of unit.comprehension) {
+      await page.getByRole("button", { name: q.optionsDe[q.correctIndex], exact: true }).click();
+    }
+    await page.getByRole("button", { name: "Weiter" }).click();
+    await page.getByRole("button", { name: "Abfrage überspringen" }).click();
+    await page.getByRole("button", { name: "Weiter" }).click();
+    await expect(page.getByText(`Übung 1 von ${secondRun.length}`)).toBeVisible();
+    await expect(page.getByText(secondRun[0].promptDe)).toBeVisible();
+    const input = page.getByLabel("Deine Antwort auf Spanisch");
+    await input.fill(secondRun[0].targetEs);
+    await input.press("Enter");
+    await expect(page.getByRole("heading", { name: "Richtig." })).toBeVisible();
+    await page.getByRole("button", { name: "Weiter" }).click();
+    await expect(page.getByText(`Übung 2 von ${secondRun.length}`)).toBeVisible();
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("hablaflow:unit-seen:v1")!));
+    expect(stored.counts[secondRun[0].id]).toBe(1);
   });
 
   test("320px: step 1 has no horizontal overflow and 44px targets", async ({ page }) => {
@@ -143,7 +194,7 @@ test.describe("UNIT-001-T3: unit flow steps 5-8", () => {
     await page.getByRole("button", { name: "Weiter" }).click();
     // Step 4
     const input = page.getByLabel("Deine Antwort auf Spanisch");
-    for (const drill of [...unit.patterns.flatMap((p) => p.drills), ...(unit.forms?.drills ?? [])]) {
+    for (const drill of plannedDrills) {
       await input.fill(drill.targetEs);
       await input.press("Enter");
       await page.getByRole("button", { name: "Weiter" }).click();
@@ -201,7 +252,7 @@ test.describe("UNIT-001-T3: unit flow steps 5-8", () => {
 
     // Step 8
     await expect(page.getByRole("heading", { name: "Einheit geschafft" })).toBeVisible();
-    const total = unitItems(unit).length;
+    const total = plannedDrills.length + turns.length;
     await expect(page.getByText(`${total - 1} von ${total}`)).toBeVisible();
     const missedTurn = turns[0].learner;
     expect(unit.reviewItemIds).not.toContain(missedTurn.id);
@@ -267,7 +318,7 @@ test.describe("UNIT-001-T3: unit flow steps 5-8", () => {
     await page.getByRole("button", { name: "Weiter" }).click();
     const input = page.getByLabel("Deine Antwort auf Spanisch");
     const all = [
-      ...[...unit.patterns.flatMap((p) => p.drills), ...(unit.forms?.drills ?? [])],
+      ...plannedDrills,
       ...unit.rolePlay.turns.map((t) => t.learner),
     ];
     for (const item of all) {

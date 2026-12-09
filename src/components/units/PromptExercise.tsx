@@ -14,6 +14,9 @@ import {
   resolveAttempt,
 } from "@/lib/units/evaluation";
 import SpeakControl from "./SpeakControl";
+import SpanishKeys from "@/components/SpanishKeys";
+import MarkedAnswer from "@/components/MarkedAnswer";
+import { missingMarks } from "@/lib/typed-production/missing-marks";
 import { PRIMARY_BUTTON, StatusIcon, type StatusKind } from "./ui";
 
 export interface ExerciseResult {
@@ -37,8 +40,7 @@ interface PromptExerciseProps {
 }
 
 const ISSUE_LABEL = {
-  diacritics: "Akzentzeichen prüfen",
-  sentence_punctuation: "Spanische Satzzeichen prüfen",
+  diacritics: "Akzente und ñ prüfen",
 } as const;
 
 const HEADING: Record<
@@ -68,7 +70,7 @@ interface FinalFeedback {
   firstTry: boolean;
 }
 
-function AnswerBlock({ label, text }: { label: string; text: string }) {
+function AnswerBlock({ label, text, children }: { label: string; text: string; children?: ReactNode }) {
   return (
     <div className="bg-ground p-4">
       <dt className="text-sm font-medium text-stone-600">{label}</dt>
@@ -76,7 +78,7 @@ function AnswerBlock({ label, text }: { label: string; text: string }) {
         lang="es"
         className="mt-1 text-lg font-medium leading-relaxed break-words text-stone-900"
       >
-        {text}
+        {children ?? text}
       </dd>
     </div>
   );
@@ -170,6 +172,11 @@ export default function PromptExercise({
     feedback.kind !== "reveal" &&
     feedback.matchedAnswer != null &&
     feedback.matchedAnswer !== feedback.submitted.trim();
+  // Point at the accent / ñ letters the learner left out (INP-001).
+  const marks =
+    showMatched && feedback?.issues.includes("diacritics")
+      ? missingMarks(feedback.submitted, feedback.matchedAnswer as string)
+      : null;
   const variants = item.acceptedVariants ?? [];
 
   return (
@@ -223,6 +230,7 @@ export default function PromptExercise({
             }
             className="mt-2 block min-h-12 w-full border-2 border-stone-300 bg-white px-4 py-2.5 text-base text-stone-900 focus:border-stone-500"
           />
+          <SpanishKeys inputRef={inputRef} onChange={setValue} />
           <button type="submit" disabled={isBlank(value)} className={`mt-5 ${PRIMARY_BUTTON}`}>
             Antwort prüfen
           </button>
@@ -254,7 +262,9 @@ export default function PromptExercise({
               />
             )}
             {showMatched && (
-              <AnswerBlock label="Akzeptierte Form" text={feedback.matchedAnswer as string} />
+              <AnswerBlock label="So schreibt man es" text={feedback.matchedAnswer as string}>
+                {marks && <MarkedAnswer segments={marks.segments} />}
+              </AnswerBlock>
             )}
             {feedback.kind === "reveal" && (
               <AnswerBlock label="Musterantwort" text={item.targetEs} />
@@ -264,7 +274,14 @@ export default function PromptExercise({
           {feedback.issues.length > 0 && (
             <ul className="mt-3 space-y-1 bg-amarillo/25 px-4 py-3 text-sm font-medium text-ink">
               {feedback.issues.map((issue) => (
-                <li key={issue}>{ISSUE_LABEL[issue]}</li>
+                <li key={issue}>
+                  {ISSUE_LABEL[issue]}
+                  {marks && marks.words.length > 0 && (
+                    <>
+                      : <span lang="es">{marks.words.join(", ")}</span>
+                    </>
+                  )}
+                </li>
               ))}
             </ul>
           )}

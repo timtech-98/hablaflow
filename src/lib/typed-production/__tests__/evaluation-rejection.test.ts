@@ -17,16 +17,16 @@ function makeItem(
 }
 
 describe("evaluateTypedAnswer rejection boundary", () => {
-  it("preserves ñ as a distinct Spanish letter", () => {
+  it("keeps ñ visible: n for ñ is only accepted with a writing hint (INP-001)", () => {
     expect(
       evaluateTypedAnswer(makeItem("Tengo treinta años."), "Tengo treinta anos."),
     ).toEqual({
-      status: "not_accepted",
+      status: "correct_with_writing_attention",
       submitted: "Tengo treinta anos.",
       canonicalAnswer: "Tengo treinta años.",
-      matchedAnswer: null,
-      matchedCandidateIndex: null,
-      issues: [],
+      matchedAnswer: "Tengo treinta años.",
+      matchedCandidateIndex: 0,
+      issues: ["diacritics"],
     });
   });
 

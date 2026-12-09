@@ -66,6 +66,17 @@ export const unit23: LearningUnit = {
         item("u23-p1-d3", "Sag: Ich brauche es für Montag.", "Lo necesito para el lunes.", [
           "La necesito para el lunes.",
         ], "Ein Termin → para."),
+        item("u23-p1-d4", "Sag: Das Spielzeug ist für meinen Hund.", "El juguete es para mi perro."),
+        item("u23-p1-d5", "Sag: Das Paket ist für Frau García.", "El paquete es para la señora García.", [], "Über jemanden sprechen: la señora García – mit Artikel."),
+        item("u23-p1-d6", "Sag: Die Hausaufgaben sind für Donnerstag.", "Los deberes son para el jueves.", [
+          "La tarea es para el jueves.",
+          "Las tareas son para el jueves.",
+        ], "Hausaufgaben: „los deberes“ (Spanien), „la tarea“ (Lateinamerika)."),
+        item("u23-p1-d7", "Frag: Ist das für mich?", "¿Es para mí?", ["¿Esto es para mí?"], "„Mí“ mit Akzent = mich, mir; „mi“ ohne = mein."),
+        item("u23-p1-d8", "Sag: Der Tisch ist für vier Personen.", "La mesa es para cuatro personas."),
+        item("u23-p1-d9", "Sag: Ich brauche das Zimmer für drei Nächte.", "Necesito la habitación para tres noches.", [
+          "Necesito el cuarto para tres noches.",
+        ]),
       ],
     },
     {
@@ -87,6 +98,27 @@ export const unit23: LearningUnit = {
           "Le llamo para reservar una mesa.",
           "Lo llamo para reservar una mesa.",
           "Llamo para hacer una reserva.",
+        ]),
+        item("u23-p2-d4", "Sag: Ich gehe in den Park, um mit dem Hund zu spielen.", "Voy al parque para jugar con el perro.", [
+          "Voy al parque a jugar con el perro.",
+        ], "Nach „ir“ geht auch „a“: voy al parque a jugar."),
+        item("u23-p2-d5", "Sag: Ich stehe um fünf auf, um die Vögel zu sehen.", "Me levanto a las cinco para ver los pájaros.", [
+          "Me levanto a las cinco para ver pájaros.",
+          "Me levanto a las cinco para ver las aves.",
+        ], "El pájaro = der (kleine) Vogel, el ave = Vogel allgemein."),
+        item("u23-p2-d6", "Sag: Ich brauche eine Briefmarke, um die Postkarte zu schicken.", "Necesito un sello para enviar la postal.", [
+          "Necesito un sello para mandar la postal.",
+          "Necesito una estampilla para enviar la postal.",
+          "Necesito una estampilla para mandar la postal.",
+          "Necesito un timbre para enviar la postal.",
+        ], "Briefmarke: „el sello“ (Spanien), „la estampilla“ (viele Länder Lateinamerikas), „el timbre“ (Mexiko)."),
+        item("u23-p2-d7", "Sag: Wir sparen, um ein Auto zu kaufen.", "Ahorramos para comprar un coche.", [
+          "Ahorramos para comprar un carro.",
+          "Ahorramos para comprar un auto.",
+        ]),
+        item("u23-p2-d8", "Sag: Ich lerne Spanisch, um mit meinen Freunden in Costa Rica zu sprechen.", "Aprendo español para hablar con mis amigos de Costa Rica.", [
+          "Aprendo español para hablar con mis amigos en Costa Rica.",
+          "Estudio español para hablar con mis amigos de Costa Rica.",
         ]),
       ],
     },
@@ -116,6 +148,27 @@ export const unit23: LearningUnit = {
           "Te envío las fotos por mail.",
           "Te mando las fotos por mail.",
         ], "Mittel → por."),
+        item("u23-p3-d4", "Sag: Ich habe den Laptop für fünfhundert Euro gekauft.", "Compré el portátil por quinientos euros.", [
+          "Compré el ordenador portátil por quinientos euros.",
+          "Compré la laptop por quinientos euros.",
+          "Compré la portátil por quinientos euros.",
+        ], "Preis → por. Achtung: 500 = quinientos, nicht „cincocientos“."),
+        item("u23-p3-d5", "Bedank dich für die Hilfe.", "Gracias por la ayuda.", [
+          "Muchas gracias por la ayuda.",
+          "Gracias por tu ayuda.",
+          "Muchas gracias por tu ayuda.",
+        ]),
+        item("u23-p3-d6", "Sag: Wir sind durch den Park spaziert.", "Paseamos por el parque.", [
+          "Caminamos por el parque.",
+          "Dimos un paseo por el parque.",
+        ], "Durch einen Ort → por."),
+        item("u23-p3-d7", "Sag: Ich arbeite nur vormittags.", "Solo trabajo por la mañana.", [
+          "Trabajo solo por la mañana.",
+          "Solo trabajo en la mañana.",
+        ], "Tageszeit → por la mañana; in Lateinamerika auch „en la mañana“."),
+        item("u23-p3-d8", "Sag: Ich schicke dir das Paket mit der Post.", "Te envío el paquete por correo.", [
+          "Te mando el paquete por correo.",
+        ], "Mittel → por correo."),
       ],
     },
   ],
@@ -164,11 +217,24 @@ export const unit23: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["envío", "envías", "envía", "enviamos", "enviáis", "envían"],
     noteDe: "Akzent auf dem i, außer bei „wir“ und „ihr“: envío, envías. In Lateinamerika sagt man oft „mandar“ – das ist ganz regelmäßig.",
+    paradigms: [
+      { verb: "mandar", meaningDe: "schicken", forms: ["mando", "mandas", "manda", "mandamos", "mandáis", "mandan"] },
+      { verb: "recibir", meaningDe: "bekommen, erhalten", forms: ["recibo", "recibes", "recibe", "recibimos", "recibís", "reciben"] },
+    ],
     drills: [
       formDrillA2("u23-f-d1", "enviar", "ich", "Cada mes ___ una carta a mi abuela.", "Cada mes envío una carta a mi abuela.", "envío"),
       formDrillA2("u23-f-d2", "enviar", "wir", "Siempre ___ los paquetes por avión.", "Siempre enviamos los paquetes por avión.", "enviamos"),
       formDrillA2("u23-f-d3", "enviar", "ihr", "¿___ muchas postales?", "¿Enviáis muchas postales?", "enviáis", ["¿Envían muchas postales?"], "In Lateinamerika sagt man „ustedes envían“ statt „vosotros enviáis“ – beides zählt."),
       formDrillA2("u23-f-d4", "enviar", "sie (Mehrzahl)", "Mis padres me ___ un paquete cada Navidad.", "Mis padres me envían un paquete cada Navidad.", "envían"),
+      formDrillA2("u23-f-d5", "mandar", "ich", "Te ___ un mensaje.", "Te mando un mensaje.", "mando", ["Yo te mando un mensaje."]),
+      formDrillA2("u23-f-d6", "recibir", "wir", "___ muchas cartas.", "Recibimos muchas cartas.", "recibimos", ["Nosotros recibimos muchas cartas."]),
+      formDrillA2("u23-f-d7", "recibir", "ihr", "¿Dónde ___ los paquetes?", "¿Dónde recibís los paquetes?", "recibís", ["¿Dónde recibís vosotros los paquetes?", "¿Dónde reciben los paquetes?", "¿Dónde reciben ustedes los paquetes?"], "In Lateinamerika: „ustedes reciben“ – beides zählt."),
+      formDrillA2("u23-f-d8", "mandar", "sie (Mehrzahl)", "Mis abuelos me ___ fotos de su perro.", "Mis abuelos me mandan fotos de su perro.", "mandan"),
+      formDrillA2("u23-f-d9", "enviar", "du", "¿___ el paquete hoy?", "¿Envías el paquete hoy?", "envías", ["¿Tú envías el paquete hoy?"]),
+      formDrillA2("u23-f-d10", "recibir", "er/sie", "Mi hermana ___ un paquete cada mes.", "Mi hermana recibe un paquete cada mes.", "recibe"),
+      formDrillA2("u23-f-d11", "mandar", "ihr", "¿Le ___ una postal a la abuela?", "¿Le mandáis una postal a la abuela?", "mandáis", ["¿Le mandan una postal a la abuela?"], "In Lateinamerika: „ustedes mandan“ – beides zählt."),
+      formDrillA2("u23-f-d12", "enviar", "er/sie", "La empresa ___ los pedidos en veinticuatro horas.", "La empresa envía los pedidos en veinticuatro horas.", "envía"),
+      formDrillA2("u23-f-d13", "recibir", "ich", "Siempre ___ correos del banco.", "Siempre recibo correos del banco.", "recibo", ["Yo siempre recibo correos del banco."]),
     ],
   },
   freeSpeaking: {
@@ -179,5 +245,7 @@ export const unit23: LearningUnit = {
     modelDe:
       "Ich möchte dieses Paket nach Hamburg schicken. Drin sind ein Buch und ein bisschen Turrón. Es ist für meine Oma. Ich schicke es per Luftpost, damit es vor Sonntag ankommt. Sie hat Geburtstag!",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u23-r1", "u23-r2", "u23-r3", "u23-r4", "u23-p1-d2", "u23-p2-d1", "u23-p3-d2"],
 };

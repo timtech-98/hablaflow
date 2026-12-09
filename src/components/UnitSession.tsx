@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { LearningUnit } from "@/lib/units/types";
 import BuildStep from "@/components/units/BuildStep";
+import { planSession } from "@/lib/units/plan";
+import { loadSeen, recordSeen } from "@/lib/units/seen";
 import NoticeStep from "@/components/units/NoticeStep";
 import UnderstandStep from "@/components/units/UnderstandStep";
 import FinishStep from "@/components/units/FinishStep";
@@ -55,6 +57,9 @@ export default function UnitSession({ unit }: UnitSessionProps) {
   /** First-try correctness per drill / role-play item id, for the step-6 summary. */
   const [firstTry, setFirstTry] = useState<Record<string, boolean>>({});
   const [speechNoteSeen, setSpeechNoteSeen] = useState(false);
+  // Drills of this run (ADR-013). Made once per mount; only rendered from step „Bilden“ on,
+  // so the server render (no storage, other random picks) never reaches the markup.
+  const [plan] = useState(() => planSession(unit, typeof window === "undefined" ? {} : loadSeen()));
   const regionRef = useRef<HTMLDivElement>(null);
   const hasAdvanced = useRef(false);
 
@@ -70,6 +75,7 @@ export default function UnitSession({ unit }: UnitSessionProps) {
 
   const recordResult = useCallback((itemId: string, firstTry: boolean) => {
     setFirstTry((previous) => ({ ...previous, [itemId]: firstTry }));
+    recordSeen(itemId);
   }, []);
 
   const markNoteSeen = useCallback(() => setSpeechNoteSeen(true), []);
@@ -142,6 +148,7 @@ export default function UnitSession({ unit }: UnitSessionProps) {
           {current === "build" && (
             <BuildStep
               unit={unit}
+              plan={plan}
               showPrivacyNote={!speechNoteSeen}
               onPrivacyNoteShown={markNoteSeen}
               onDrillResult={recordResult}
@@ -159,7 +166,9 @@ export default function UnitSession({ unit }: UnitSessionProps) {
           )}
           {current === "fluency" && <ShadowStep unit={unit} onNext={next} />}
           {current === "free" && <FreeSpeakStep unit={unit} onNext={next} />}
-          {current === "finish" && <FinishStep unit={unit} firstTry={firstTry} />}
+          {current === "finish" && (
+            <FinishStep unit={unit} firstTry={firstTry} total={plan.length + unit.rolePlay.turns.length} />
+          )}
         </div>
       </main>
     </div>

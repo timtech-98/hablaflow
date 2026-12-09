@@ -81,7 +81,34 @@ function PatternCard({ unit, pattern }: { unit: LearningUnit; pattern: UnitPatte
 }
 
 /** Verb table (FORM-001): six persons, drilled at the end of „Bilden“. */
+const ENDINGS: Record<string, readonly string[]> = {
+  ar: ["o", "as", "a", "amos", "áis", "an"],
+  er: ["o", "es", "e", "emos", "éis", "en"],
+  ir: ["o", "es", "e", "imos", "ís", "en"],
+};
+
+/**
+ * Form with the person ending set off, e.g. viv|imos, quier|o. A stem change
+ * stays visible in the stem; forms without the regular ending (estoy) stay whole.
+ */
+function hasRegularEndings(verb: string, forms: readonly string[]): boolean {
+  const endings = ENDINGS[verb.slice(-2)];
+  return endings != null && forms.every((form, person) => form.endsWith(endings[person]) && form.length > endings[person].length);
+}
+
+function StemAndEnding({ verb, form, person }: { verb: string; form: string; person: number }) {
+  const ending = ENDINGS[verb.slice(-2)][person];
+  return (
+    <>
+      {form.slice(0, -ending.length)}
+      <span className="text-fucsia">{ending}</span>
+    </>
+  );
+}
+
 function FormsTable({ forms }: { forms: VerbForms }) {
+  const paradigms = forms.paradigms ?? [];
+  if (paradigms.length > 0) return <ParadigmsTable forms={forms} />;
   return (
     <section className="border-t-2 border-ink pt-5" aria-labelledby="forms-heading">
       <h3 id="forms-heading" className="text-2xl leading-snug font-semibold text-stone-900">
@@ -112,10 +139,86 @@ function FormsTable({ forms }: { forms: VerbForms }) {
         </tbody>
       </table>
       <p className="mt-3 text-sm leading-relaxed text-stone-600">{forms.noteDe}</p>
-      <p className="mt-2 text-sm leading-relaxed text-stone-600">
-        In Lateinamerika sagt man statt „vosotros“ „ustedes“ – mit der Form aus der letzten Zeile.
-      </p>
+      <LatAmNote />
     </section>
+  );
+}
+
+/** Unit verb plus regular -er/-ir verbs side by side, endings highlighted (VAR-003). */
+function ParadigmsTable({ forms }: { forms: VerbForms }) {
+  const verbs = [
+    { verb: forms.verb, meaningDe: forms.meaningDe, forms: forms.forms },
+    ...(forms.paradigms ?? []),
+  ];
+  const names = verbs.map((entry) => entry.verb);
+  return (
+    <section className="border-t-2 border-ink pt-5" aria-labelledby="forms-heading">
+      <h3 id="forms-heading" className="text-2xl leading-snug font-semibold text-stone-900">
+        Formen: <span lang="es">{names.join(" · ")}</span>
+      </h3>
+      <p className="mt-2 text-base text-stone-800">
+        {forms.tenseDe}
+        {verbs.some((entry) => hasRegularEndings(entry.verb, entry.forms)) && (
+          <>
+            {" "}
+            · <span className="text-fucsia">Endungen</span> farbig
+          </>
+        )}
+      </p>
+      <table className="mt-4 w-full table-fixed border-collapse text-left">
+        <caption className="sr-only">
+          Formen von {names.join(", ")}, {forms.tenseDe}
+        </caption>
+        <thead>
+          <tr className="border-b-2 border-ink">
+            {verbs.map((entry) => (
+              <th key={entry.verb} scope="col" className="pr-2 pb-2 align-bottom">
+                <span lang="es" className="block text-base font-bold text-ink sm:text-lg">
+                  {entry.verb}
+                </span>
+                <span className="block text-xs font-normal text-stone-600">{entry.meaningDe}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {/* One row group per person: label above, three forms below – fits 320 px without breaking words. */}
+        {PERSONS.map((person, index) => (
+          <tbody key={person} className="border-b border-stone-200 last:border-b-0">
+            <tr>
+              <th
+                colSpan={verbs.length}
+                scope="rowgroup"
+                lang="es"
+                className="pt-2 text-xs font-medium text-stone-600"
+              >
+                {person}
+              </th>
+            </tr>
+            <tr>
+              {verbs.map((entry) => (
+                <td key={entry.verb} lang="es" className="pr-2 pb-2 align-top text-sm font-bold text-ink min-[360px]:text-base sm:text-lg">
+                  {hasRegularEndings(entry.verb, entry.forms) ? (
+                    <StemAndEnding verb={entry.verb} form={entry.forms[index]} person={index} />
+                  ) : (
+                    entry.forms[index]
+                  )}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        ))}
+      </table>
+      <p className="mt-3 text-sm leading-relaxed text-stone-600">{forms.noteDe}</p>
+      <LatAmNote />
+    </section>
+  );
+}
+
+function LatAmNote() {
+  return (
+    <p className="mt-2 text-sm leading-relaxed text-stone-600">
+      In Lateinamerika sagt man statt „vosotros“ „ustedes“ – mit der Form aus der letzten Zeile.
+    </p>
   );
 }
 

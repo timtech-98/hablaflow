@@ -81,6 +81,23 @@ export const unit04: LearningUnit = {
           ...courseVariants(["De postre"], "el helado"),
           ...courseVariants(["De postre"], "un helado"),
         ]),
+        unitItem("u04-p1-d4", "Bestell als ersten Gang die Linsen.", "De primero, quería las lentejas.", [
+          ...courseVariants(["De primero", "De entrada"], "las lentejas"),
+        ], "Lentejas (Linsen) sind ein Klassiker im spanischen Mittagsmenü."),
+        unitItem("u04-p1-d5", "Bestell als zweiten Gang den Fisch.", "De segundo, quería el pescado.", [
+          ...courseVariants(["De segundo", "De plato principal", "De plato fuerte"], "el pescado"),
+        ]),
+        unitItem("u04-p1-d6", "Bestell als Nachtisch den Flan.", "De postre, quería el flan.", [
+          ...courseVariants(["De postre"], "el flan"),
+          ...courseVariants(["De postre"], "un flan"),
+        ], "Flan ist ein Karamellpudding – in Spanien und Lateinamerika überall auf der Karte."),
+        unitItem("u04-p1-d7", "Bestell als ersten Gang die Paella.", "De primero, quería la paella.", [
+          ...courseVariants(["De primero", "De entrada"], "la paella"),
+        ]),
+        unitItem("u04-p1-d8", "Bestell als zweiten Gang das Steak.", "De segundo, quería el filete.", [
+          ...courseVariants(["De segundo", "De plato principal", "De plato fuerte"], "el filete"),
+          ...courseVariants(["De segundo", "De plato principal", "De plato fuerte"], "el bistec"),
+        ], "In Spanien „filete“, in Lateinamerika oft „bistec“ – beides zählt."),
       ],
     },
     {
@@ -102,6 +119,20 @@ export const unit04: LearningUnit = {
           "No me gusta el tomate.",
           "No me gusta mucho el tomate.",
         ], "„No“ steht ganz vorne, vor „me“."),
+        unitItem("u04-p2-d4", "Sag, dass dir Kaffee schmeckt.", "Me gusta el café.", ["Me gusta mucho el café."]),
+        unitItem("u04-p2-d5", "Sag, dass du Kartoffeln magst.", "Me gustan las patatas.", [
+          "Me gustan mucho las patatas.",
+          "Me gustan las papas.",
+          "Me gustan mucho las papas.",
+        ], "Mehrere Kartoffeln → gustan. In Lateinamerika heißen sie „papas“."),
+        unitItem("u04-p2-d6", "Sag, dass dir Fleisch nicht schmeckt.", "No me gusta la carne.", ["No me gusta mucho la carne."]),
+        unitItem("u04-p2-d7", "Sag, dass du keine Pilze magst.", "No me gustan los champiñones.", [
+          "No me gustan mucho los champiñones.",
+          "No me gustan las setas.",
+          "No me gustan los hongos.",
+        ], "Champiñones = Champignons, setas = Pilze allgemein (Spanien), in Lateinamerika „hongos“."),
+        unitItem("u04-p2-d8", "Frag jemanden (du), ob ihm oder ihr Fisch schmeckt.", "¿Te gusta el pescado?", ["¿A ti te gusta el pescado?"],
+          "„Te gusta“ = dir gefällt. Bei „usted“: ¿Le gusta?"),
       ],
     },
     {
@@ -125,6 +156,24 @@ export const unit04: LearningUnit = {
           "Quería agua sin gas, por favor.",
           "Quería un agua sin gas.",
         ]),
+        unitItem("u04-p3-d4", "Frag, ob das mit Pommes möglich ist.", "¿Puede ser con patatas fritas?", [
+          "¿Puede ser con patatas fritas, por favor?",
+          "¿Puede ser con papas fritas?",
+          "¿Puede ser con papas fritas, por favor?",
+        ]),
+        unitItem("u04-p3-d5", "Bitte den Kellner (Sie-Form) um die Rechnung.", "¿Me trae la cuenta, por favor?", [
+          "¿Me trae la cuenta?",
+          "¿Nos trae la cuenta, por favor?",
+          "¿Nos trae la cuenta?",
+        ]),
+        unitItem("u04-p3-d6", "Bitte den Kellner (Sie-Form) um eine Serviette.", "¿Me trae una servilleta, por favor?", ["¿Me trae una servilleta?"]),
+        unitItem("u04-p3-d7", "Frag, ob das ohne Zwiebel möglich ist.", "¿Puede ser sin cebolla?", ["¿Puede ser sin cebolla, por favor?"]),
+        unitItem("u04-p3-d8", "Bestell ein Glas Rotwein.", "Una copa de vino tinto, por favor.", [
+          "Un vaso de vino tinto, por favor.",
+          "¿Me trae una copa de vino tinto, por favor?",
+          "Quería una copa de vino tinto, por favor.",
+          "Quisiera una copa de vino tinto, por favor.",
+        ], "Wein trinkt man aus einer „copa“ (Stielglas). Rotwein = vino tinto."),
       ],
     },
   ],
@@ -194,12 +243,25 @@ export const unit04: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["pido", "pides", "pide", "pedimos", "pedís", "piden"],
     noteDe:
-      "e → i in allen Formen außer nosotros und vosotros.",
+      "e → i in allen Formen außer nosotros und vosotros – genauso bei servir und repetir. Die Endungen sind die regelmäßigen von -ir.",
+    paradigms: [
+      { verb: "servir", meaningDe: "servieren", forms: ["sirvo", "sirves", "sirve", "servimos", "servís", "sirven"] },
+      { verb: "repetir", meaningDe: "wiederholen, nachnehmen", forms: ["repito", "repites", "repite", "repetimos", "repetís", "repiten"] },
+    ],
     drills: [
       formDrill("u04-f-d1", "pedir", "wir", "___ la cuenta.", "Pedimos la cuenta.", "pedimos", ["Nosotros pedimos la cuenta."]),
       formDrill("u04-f-d2", "pedir", "ihr", "¿Qué ___ de primero?", "¿Qué pedís de primero?", "pedís", ["¿Qué piden de primero?"], "In Lateinamerika sagt man „ustedes piden“ statt „vosotros pedís“ – beides zählt."),
       formDrill("u04-f-d3", "pedir", "sie (Mehrzahl)", "Ellos siempre ___ pescado.", "Ellos siempre piden pescado.", "piden"),
       formDrill("u04-f-d4", "pedir", "ich", "___ una ensalada.", "Pido una ensalada.", "pido"),
+      formDrill("u04-f-d5", "servir", "er/sie", "El restaurante ___ comida casera.", "El restaurante sirve comida casera.", "sirve"),
+      formDrill("u04-f-d6", "servir", "sie (Mehrzahl)", "Aquí ___ el menú del día.", "Aquí sirven el menú del día.", "sirven"),
+      formDrill("u04-f-d7", "repetir", "ich", "Siempre ___ el postre.", "Siempre repito el postre.", "repito", [], "„Repetir“ heißt beim Essen auch „nachnehmen“."),
+      formDrill("u04-f-d8", "pedir", "du", "¿Qué ___ de postre?", "¿Qué pides de postre?", "pides", ["¿Tú qué pides de postre?"]),
+      formDrill("u04-f-d9", "comer", "wir", "Hoy ___ en el restaurante.", "Hoy comemos en el restaurante.", "comemos", ["Hoy nosotros comemos en el restaurante."]),
+      formDrill("u04-f-d10", "beber", "ihr", "¿Qué ___?", "¿Qué bebéis?", "bebéis", ["¿Vosotros qué bebéis?", "¿Qué beben?", "¿Ustedes qué beben?"], "In Lateinamerika: „ustedes beben“ – beides zählt."),
+      formDrill("u04-f-d11", "cenar", "wir", "___ a las nueve.", "Cenamos a las nueve.", "cenamos", ["Nosotros cenamos a las nueve."], "In Spanien isst man spät zu Abend – 21 Uhr ist normal."),
+      formDrill("u04-f-d12", "compartir", "ihr", "¿___ el postre?", "¿Compartís el postre?", "compartís", ["¿Vosotros compartís el postre?", "¿Comparten el postre?", "¿Ustedes comparten el postre?"], "In Lateinamerika: „ustedes comparten“ – beides zählt."),
+      formDrill("u04-f-d13", "tomar", "sie (Mehrzahl)", "Mis padres ___ vino tinto.", "Mis padres toman vino tinto.", "toman"),
     ],
   },
   freeSpeaking: {
@@ -209,5 +271,7 @@ export const unit04: LearningUnit = {
     modelDe:
       "Ich mag Fisch sehr, aber ich mag keine Pommes. Als Vorspeise hätte ich gern einen gemischten Salat. Als Hauptgericht den gegrillten Seehecht. Geht das mit Gemüse? Und zu trinken stilles Wasser, bitte.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u04-r1", "u04-r2", "u04-r3", "u04-r4", "u04-r5", "u04-p2-d3", "u04-p3-d2"],
 };

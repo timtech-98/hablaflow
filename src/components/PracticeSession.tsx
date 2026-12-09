@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SpanishKeys from "@/components/SpanishKeys";
+import MarkedAnswer from "@/components/MarkedAnswer";
+import { missingMarks } from "@/lib/typed-production/missing-marks";
 import Link from "next/link";
 import SessionHeader from "@/components/shell/SessionHeader";
 import { PRIMARY_BUTTON, OUTLINE_BUTTON, PlayIcon, StatusIcon, type StatusKind } from "@/components/units/ui";
@@ -67,19 +70,28 @@ const STATUS: Record<TypedEvaluation["status"], { text: string; tone: string; ic
 };
 
 const ISSUE_LABEL = {
-  diacritics: "Akzentzeichen prüfen",
-  sentence_punctuation: "Spanische Satzzeichen prüfen",
+  diacritics: "Akzente und ñ prüfen",
 } as const;
 
 const RATE_BUTTON =
   "min-h-12 flex-1 border-2 bg-paper px-4 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 
-function Answer({ label, text, es = true }: { label: string; text: string; es?: boolean }) {
+function Answer({
+  label,
+  text,
+  es = true,
+  children,
+}: {
+  label: string;
+  text: string;
+  es?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
     <div className="bg-ground p-4">
       <dt className="text-sm font-medium text-stone-600">{label}</dt>
       <dd lang={es ? "es" : undefined} className="mt-1 text-2xl font-bold leading-snug break-words text-ink">
-        {text}
+        {children ?? text}
       </dd>
     </div>
   );
@@ -156,6 +168,11 @@ function TypedCard({ item, mode, canPlay, autoFocus, busy, onRate }: CardProps &
   }
 
   const style = evaluation ? STATUS[evaluation.status] : null;
+  // Point at the accent / ñ letters the learner left out (INP-001).
+  const marks =
+    evaluation?.issues.includes("diacritics") && evaluation.matchedAnswer
+      ? missingMarks(evaluation.submitted, evaluation.matchedAnswer)
+      : null;
 
   return (
     <>
@@ -197,6 +214,7 @@ function TypedCard({ item, mode, canPlay, autoFocus, busy, onRate }: CardProps &
             aria-describedby="practice-prompt"
             className="mt-2 block min-h-12 w-full border-2 border-ink bg-paper px-4 py-2.5 text-lg text-ink"
           />
+          <SpanishKeys inputRef={inputRef} onChange={setValue} />
           <button type="submit" disabled={value.trim().length === 0} className={`mt-5 ${PRIMARY_BUTTON}`}>
             Antwort prüfen
           </button>
@@ -215,15 +233,24 @@ function TypedCard({ item, mode, canPlay, autoFocus, busy, onRate }: CardProps &
             <dl className="mt-4 space-y-3">
               <Answer label="Deine Antwort" text={evaluation.submitted} />
               <Answer
-                label={evaluation.status === "not_accepted" ? "Richtig wäre" : "Akzeptierte Form"}
+                label={evaluation.status === "not_accepted" ? "Richtig wäre" : "So schreibt man es"}
                 text={evaluation.matchedAnswer ?? evaluation.canonicalAnswer}
-              />
+              >
+                {marks && <MarkedAnswer segments={marks.segments} />}
+              </Answer>
               {dictation && <Answer label="Bedeutung" text={item.promptDe} es={false} />}
             </dl>
             {evaluation.issues.length > 0 && (
               <ul className="mt-3 space-y-1 bg-amarillo/25 px-4 py-3 text-sm font-medium text-ink">
                 {evaluation.issues.map((issue) => (
-                  <li key={issue}>{ISSUE_LABEL[issue]}</li>
+                  <li key={issue}>
+                    {ISSUE_LABEL[issue]}
+                    {marks && marks.words.length > 0 && (
+                      <>
+                        : <span lang="es">{marks.words.join(", ")}</span>
+                      </>
+                    )}
+                  </li>
                 ))}
               </ul>
             )}

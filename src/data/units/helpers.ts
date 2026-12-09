@@ -93,7 +93,7 @@ function buildFormDrill(
   acceptedVariants: string[],
   explanation: string | undefined,
 ): ReviewItem {
-  return buildItem(
+  const item = buildItem(
     cefrLevel,
     id,
     `Setz „${verb}“ ein – ${person}: „${gapEs}“`,
@@ -101,6 +101,8 @@ function buildFormDrill(
     [form, ...acceptedVariants],
     explanation,
   );
+  // Verb and person drive the selection and the hint in „Bilden“ (ADR-013).
+  return { ...item, tags: [...item.tags, "form", `verb:${verb}`, `person:${person}`] };
 }
 
 function withWordTag(item: ReviewItem): ReviewItem {

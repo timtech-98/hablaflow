@@ -74,6 +74,33 @@ export const unit13: LearningUnit = {
           "Esta mañana hablé con el jefe.",
           "Hablé con el jefe esta mañana.",
         ]),
+        item("u13-p1-d4", "Sag, dass du heute um sechs aufgestanden bist.", "Hoy me he levantado a las seis.", [
+          "Me he levantado a las seis hoy.",
+          "Hoy me levanté a las seis.",
+          "Me levanté a las seis hoy.",
+        ], "Das „me“ steht vor „he“: me he levantado."),
+        item("u13-p1-d5", "Sag, dass du diese Woche zwanzig E-Mails geschrieben hast.", "Esta semana he escrito veinte correos.", [
+          "He escrito veinte correos esta semana.",
+          "Esta semana escribí veinte correos.",
+          "Escribí veinte correos esta semana.",
+        ], "„Escribir“ → escrito (unregelmäßig)."),
+        item("u13-p1-d6", "Sag, dass ihr heute ein neues Projekt angefangen habt.", "Hoy hemos empezado un proyecto nuevo.", [
+          "Hemos empezado un proyecto nuevo hoy.",
+          "Hoy hemos comenzado un proyecto nuevo.",
+          "Hoy empezamos un proyecto nuevo.",
+          "Hoy comenzamos un proyecto nuevo.",
+        ]),
+        item("u13-p1-d7", "Sag, dass du heute im Büro zu Mittag gegessen hast.", "Hoy he comido en la oficina.", [
+          "He comido en la oficina hoy.",
+          "Hoy he almorzado en la oficina.",
+          "Hoy comí en la oficina.",
+          "Hoy almorcé en la oficina.",
+        ], "In Lateinamerika: „Hoy almorcé en la oficina.“"),
+        item("u13-p1-d8", "Sag, dass du diese Woche viel gelernt hast.", "Esta semana he aprendido mucho.", [
+          "He aprendido mucho esta semana.",
+          "Esta semana aprendí mucho.",
+          "Aprendí mucho esta semana.",
+        ]),
       ],
     },
     {
@@ -98,6 +125,30 @@ export const unit13: LearningUnit = {
         item("u13-p2-d3", "Sag, dass du den Bericht schon gemacht hast.", "Ya he hecho el informe.", [
           "Ya hice el informe.",
         ], "„Hacer“ → hecho (unregelmäßig). In Lateinamerika: „Ya hice el informe.“"),
+        item("u13-p2-d4", "Frag einen Kollegen (du), ob er den Bericht schon gelesen hat.", "¿Ya has leído el informe?", [
+          "¿Has leído ya el informe?",
+          "¿Has leído el informe?",
+          "¿Ya leíste el informe?",
+        ]),
+        item("u13-p2-d5", "Sag, dass du die Kunden noch nicht angerufen hast.", "Todavía no he llamado a los clientes.", [
+          "No he llamado a los clientes todavía.",
+          "Aún no he llamado a los clientes.",
+          "Todavía no llamé a los clientes.",
+        ], "Vor Personen steht „a“: llamar a los clientes."),
+        item("u13-p2-d6", "Sag, dass du den Film schon gesehen hast.", "Ya he visto la película.", [
+          "He visto ya la película.",
+          "Ya vi la película.",
+        ], "„Ver“ → visto (unregelmäßig)."),
+        item("u13-p2-d7", "Frag jemanden (du), ob er oder sie die Katze schon gefüttert hat.", "¿Ya le has dado de comer al gato?", [
+          "¿Ya has dado de comer al gato?",
+          "¿Le has dado de comer al gato?",
+          "¿Ya le diste de comer al gato?",
+        ], "„Dar de comer“ = füttern (wörtlich: zu essen geben)."),
+        item("u13-p2-d8", "Sag, dass du die Präsentation noch nicht fertig hast.", "Todavía no he terminado la presentación.", [
+          "No he terminado la presentación todavía.",
+          "Aún no he terminado la presentación.",
+          "Todavía no terminé la presentación.",
+        ]),
       ],
     },
     {
@@ -121,6 +172,35 @@ export const unit13: LearningUnit = {
           "Ya he estado dos veces en España.",
           "Estuve dos veces en España.",
           "Estuve en España dos veces.",
+        ]),
+        item("u13-p3-d4", "Frag jemanden (du), ob er oder sie schon mal einen Wal gesehen hat.", "¿Has visto alguna vez una ballena?", [
+          "¿Alguna vez has visto una ballena?",
+          "¿Has visto una ballena alguna vez?",
+          "¿Alguna vez viste una ballena?",
+        ], "La ballena = der Wal. Vor Costa Rica und Panamá siehst du von Juli bis Oktober Buckelwale."),
+        item("u13-p3-d5", "Sag, dass du noch nie geritten bist.", "Nunca he montado a caballo.", [
+          "No he montado nunca a caballo.",
+          "Nunca he andado a caballo.",
+          "Nunca monté a caballo.",
+        ]),
+        item("u13-p3-d6", "Sag, dass du schon dreimal in Costa Rica warst.", "He estado tres veces en Costa Rica.", [
+          "He estado en Costa Rica tres veces.",
+          "Ya he estado tres veces en Costa Rica.",
+          "Estuve tres veces en Costa Rica.",
+        ]),
+        item("u13-p3-d7", "Sag, dass du noch nie ein Faultier gesehen hast.", "Nunca he visto un perezoso.", [
+          "No he visto nunca un perezoso.",
+          "Nunca vi un perezoso.",
+        ], "El perezoso = das Faultier (wörtlich: der Faule) – in Costa Rica sieht man es oft in den Bäumen."),
+        item("u13-p3-d8", "Frag jemanden (du), ob er oder sie schon mal in Südamerika gearbeitet hat.", "¿Has trabajado alguna vez en Sudamérica?", [
+          "¿Alguna vez has trabajado en Sudamérica?",
+          "¿Has trabajado en Sudamérica alguna vez?",
+          "¿Has trabajado alguna vez en América del Sur?",
+          "¿Alguna vez trabajaste en Sudamérica?",
+        ]),
+        item("u13-p3-d9", "Sag, dass du noch nie einen Marathon gelaufen bist.", "Nunca he corrido un maratón.", [
+          "No he corrido nunca un maratón.",
+          "Nunca corrí un maratón.",
         ]),
       ],
     },
@@ -180,12 +260,25 @@ export const unit13: LearningUnit = {
     tenseDe: "Perfekt",
     forms: ["he", "has", "ha", "hemos", "habéis", "han"],
     noteDe:
-      "Perfekt = haber + Partizip: -ar → -ado, -er/-ir → -ido; unregelmäßig sind hecho, escrito, visto. Das Partizip ändert sich nie.",
+      "Perfekt = haber + Partizip: -ar → -ado, -er/-ir → -ido; unregelmäßig sind hecho, escrito, visto. Das Partizip ändert sich nie – nur haber wechselt.",
+    paradigms: [
+      { verb: "trabajar", meaningDe: "arbeiten", forms: ["he trabajado", "has trabajado", "ha trabajado", "hemos trabajado", "habéis trabajado", "han trabajado"] },
+      { verb: "hacer", meaningDe: "machen", forms: ["he hecho", "has hecho", "ha hecho", "hemos hecho", "habéis hecho", "han hecho"] },
+    ],
     drills: [
       formDrillA2("u13-f-d1", "haber", "wir", "___ terminado el proyecto.", "Hemos terminado el proyecto.", "hemos", ["Nosotros hemos terminado el proyecto."]),
       formDrillA2("u13-f-d2", "haber", "ihr", "¿___ hablado con el jefe?", "¿Habéis hablado con el jefe?", "habéis", ["¿Vosotros habéis hablado con el jefe?", "¿Han hablado con el jefe?", "¿Ustedes han hablado con el jefe?"], "In Lateinamerika sagt man „ustedes han“ statt „vosotros habéis“ – beides zählt."),
       formDrillA2("u13-f-d3", "haber", "sie (Mehrzahl)", "Los clientes ___ llamado dos veces.", "Los clientes han llamado dos veces.", "han"),
       formDrillA2("u13-f-d4", "haber", "er/sie", "Mi compañera ___ escrito el informe.", "Mi compañera ha escrito el informe.", "ha"),
+      formDrillA2("u13-f-d5", "trabajar", "wir", "Esta semana ___ mucho.", "Esta semana hemos trabajado mucho.", "hemos trabajado", ["Esta semana nosotros hemos trabajado mucho."]),
+      formDrillA2("u13-f-d6", "hacer", "ihr", "¿Qué ___ hoy?", "¿Qué habéis hecho hoy?", "habéis hecho", ["¿Vosotros qué habéis hecho hoy?", "¿Qué han hecho hoy?", "¿Ustedes qué han hecho hoy?"], "In Lateinamerika: „ustedes han hecho“ – beides zählt."),
+      formDrillA2("u13-f-d7", "hacer", "ich", "Ya ___ la presentación.", "Ya he hecho la presentación.", "he hecho"),
+      formDrillA2("u13-f-d8", "trabajar", "sie (Mehrzahl)", "Mis compañeros ___ hasta las diez.", "Mis compañeros han trabajado hasta las diez.", "han trabajado"),
+      formDrillA2("u13-f-d9", "haber", "du", "¿___ visto el correo del jefe?", "¿Has visto el correo del jefe?", "has", ["¿Tú has visto el correo del jefe?"]),
+      formDrillA2("u13-f-d10", "hacer", "sie (Mehrzahl)", "Los niños ___ un dibujo del perro.", "Los niños han hecho un dibujo del perro.", "han hecho"),
+      formDrillA2("u13-f-d11", "trabajar", "ihr", "¿___ alguna vez en equipo?", "¿Habéis trabajado alguna vez en equipo?", "habéis trabajado", ["¿Vosotros habéis trabajado alguna vez en equipo?", "¿Han trabajado alguna vez en equipo?", "¿Ustedes han trabajado alguna vez en equipo?"], "In Lateinamerika: „ustedes han trabajado“ – beides zählt."),
+      formDrillA2("u13-f-d12", "haber", "wir", "Nunca ___ estado en Perú.", "Nunca hemos estado en Perú.", "hemos", ["Nosotros nunca hemos estado en Perú."]),
+      formDrillA2("u13-f-d13", "hacer", "er/sie", "Mi jefa ___ un viaje a Chile.", "Mi jefa ha hecho un viaje a Chile.", "ha hecho"),
     ],
   },
   freeSpeaking: {
@@ -195,5 +288,7 @@ export const unit13: LearningUnit = {
     modelDe:
       "Diese Woche habe ich viel gearbeitet. Ich habe viele E-Mails geschrieben und mit zwei Kunden gesprochen. Den Bericht habe ich noch nicht fertig. Heute habe ich mit einer Kollegin zu Mittag gegessen. Ich habe noch nie im Ausland gearbeitet.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u13-r1", "u13-r2", "u13-r3", "u13-r4", "u13-r5", "u13-p1-d1", "u13-p2-d2"],
 };

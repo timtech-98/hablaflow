@@ -62,6 +62,31 @@ export const unit10: LearningUnit = {
         unitItem("u10-p1-d1", "Sag, dass du gern tanzt.", "Me gusta bailar.", ["Me gusta mucho bailar.", "A mí me gusta bailar."]),
         unitItem("u10-p1-d2", "Sag, dass du es liebst zu kochen.", "Me encanta cocinar.", ["A mí me encanta cocinar."]),
         unitItem("u10-p1-d3", "Frag jemanden (du), ob er oder sie gern liest.", "¿Te gusta leer?", ["¿A ti te gusta leer?"]),
+        unitItem("u10-p1-d4", "Sag, dass du gern reitest.", "Me gusta montar a caballo.", [
+          "A mí me gusta montar a caballo.",
+          "Me gusta andar a caballo.",
+          "Me gusta cabalgar.",
+        ], "„Montar a caballo“ sagt man in Spanien, in vielen Ländern Lateinamerikas „andar a caballo“. El caballo = das Pferd."),
+        unitItem("u10-p1-d5", "Sag, dass du es liebst, mit deinem Hund spazieren zu gehen.", "Me encanta pasear con mi perro.", [
+          "A mí me encanta pasear con mi perro.",
+          "Me encanta caminar con mi perro.",
+          "Me encanta salir con mi perro.",
+        ]),
+        unitItem("u10-p1-d6", "Sag, dass du nicht gern früh aufstehst.", "No me gusta levantarme temprano.", [
+          "No me gusta levantarme pronto.",
+          "A mí no me gusta levantarme temprano.",
+        ], "Verneint steht „no“ vor „me gusta“. Das „me“ von „levantarse“ hängt an der Grundform: levantarme."),
+        unitItem("u10-p1-d7", "Sag, dass du gern wanderst.", "Me gusta hacer senderismo.", [
+          "Me gusta ir de excursión.",
+          "Me gusta caminar por la montaña.",
+          "Me gusta hacer caminatas.",
+        ], "„Hacer senderismo“ ist das Wandern als Sport; in Lateinamerika hörst du oft „hacer caminatas“."),
+        unitItem("u10-p1-d8", "Frag jemanden (du), ob er oder sie gern fotografiert.", "¿Te gusta hacer fotos?", [
+          "¿Te gusta sacar fotos?",
+          "¿Te gusta tomar fotos?",
+          "¿A ti te gusta hacer fotos?",
+        ], "„Hacer fotos“ (Spanien), „sacar fotos“ oder „tomar fotos“ (Lateinamerika)."),
+        unitItem("u10-p1-d9", "Sag, dass du Tiere liebst.", "Me encantan los animales.", ["A mí me encantan los animales."], "Bei mehreren Dingen (nicht Tätigkeiten) steht die Mehrzahl: me encantan los animales, me gustan los gatos."),
       ],
     },
     {
@@ -85,6 +110,20 @@ export const unit10: LearningUnit = {
           "¿Juegas al básquetbol?",
           "¿Juegas básquetbol?",
         ], "Basketball heißt in Spanien „baloncesto“, in Lateinamerika „básquet“ oder „básquetbol“."),
+        unitItem("u10-p2-d4", "Sag, dass du Klavier spielst.", "Toco el piano.", ["Yo toco el piano."]),
+        unitItem("u10-p2-d5", "Sag, dass du freitags Volleyball spielst.", "Juego al voleibol los viernes.", [
+          "Los viernes juego al voleibol.",
+          "Juego voleibol los viernes.",
+          "Los viernes juego voleibol.",
+          "Juego al vóley los viernes.",
+          "Los viernes juego al vóley.",
+        ]),
+        unitItem("u10-p2-d6", "Frag jemanden (du), ob er oder sie ein Instrument spielt.", "¿Tocas algún instrumento?", ["¿Tocas un instrumento?"]),
+        unitItem("u10-p2-d7", "Sag, dass du nicht gut Schach spielst.", "No juego bien al ajedrez.", ["No juego bien ajedrez.", "Juego mal al ajedrez."]),
+        unitItem("u10-p2-d8", "Sag, dass du mit deinen Kindern Karten spielst.", "Juego a las cartas con mis hijos.", [
+          "Con mis hijos juego a las cartas.",
+          "Juego cartas con mis hijos.",
+        ], "a + las cartas: juego a las cartas."),
       ],
     },
     {
@@ -98,6 +137,26 @@ export const unit10: LearningUnit = {
         unitItem("u10-p3-d1", "Frag jemanden (du), ob er oder sie ins Kino gehen will.", "¿Quieres ir al cine?", ["¿Quieres ir al cine conmigo?"]),
         unitItem("u10-p3-d2", "Frag jemanden (du), ob er oder sie mitkommen will.", "¿Quieres venir conmigo?", ["¿Quieres venir?", "¿Vienes conmigo?"]),
         unitItem("u10-p3-d3", "Sag begeistert zu: Ja, sehr gern!", "¡Sí, me encantaría!", ["¡Me encantaría!", "¡Claro, me encantaría!"]),
+        unitItem("u10-p3-d4", "Frag jemanden (du), ob er oder sie am Samstag Tennis spielen will.", "¿Quieres jugar al tenis el sábado?", [
+          "¿Quieres jugar tenis el sábado?",
+          "¿El sábado quieres jugar al tenis?",
+        ]),
+        unitItem("u10-p3-d5", "Frag jemanden (du), ob er oder sie mit dir in den Zoo gehen will.", "¿Quieres ir al zoo conmigo?", [
+          "¿Quieres venir al zoo conmigo?",
+          "¿Quieres ir al zoológico conmigo?",
+          "¿Quieres ir conmigo al zoo?",
+        ], "„El zoo“ ist kurz für „el zoológico“. a + el → al."),
+        unitItem("u10-p3-d6", "Frag jemanden (du), ob er oder sie um acht etwas trinken gehen will.", "¿Quieres tomar algo a las ocho?", [
+          "¿Quieres ir a tomar algo a las ocho?",
+          "¿Quieres tomar algo conmigo a las ocho?",
+        ], "„Tomar algo“ = etwas trinken gehen."),
+        unitItem("u10-p3-d7", "Sag kurz zu: Okay, abgemacht!", "¡Vale, de acuerdo!", ["¡Vale!", "¡De acuerdo!", "¡Dale!"], "„¡Vale!“ sagt man in Spanien, „¡Dale!“ in vielen Ländern Lateinamerikas."),
+        unitItem("u10-p3-d8", "Sag höflich ab: Tut mir leid, ich kann nicht.", "Lo siento, no puedo.", ["Lo siento, pero no puedo.", "Perdona, no puedo."]),
+        unitItem("u10-p3-d9", "Frag zwei Freunde (ihr), ob sie mitkommen wollen.", "¿Queréis venir?", [
+          "¿Queréis venir conmigo?",
+          "¿Quieren venir?",
+          "¿Quieren venir conmigo?",
+        ], "In Lateinamerika: „¿Quieren venir?“ (ustedes) – beides zählt."),
       ],
     },
   ],
@@ -157,12 +216,26 @@ export const unit10: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["juego", "juegas", "juega", "jugamos", "jugáis", "juegan"],
     noteDe:
-      "u → ue – das einzige Verb mit diesem Wechsel. Spiele mit „a“: juego al tenis. In Lateinamerika oft ohne: juego tenis.",
+      "u → ue – das einzige Verb mit diesem Wechsel. Spiele mit „a“: juego al tenis. In Lateinamerika oft ohne: juego tenis. Hacer und salir haben nur bei „yo“ ein -g: hago, salgo.",
+    paradigms: [
+      { verb: "hacer", meaningDe: "machen", forms: ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"] },
+      { verb: "salir", meaningDe: "ausgehen, hinausgehen", forms: ["salgo", "sales", "sale", "salimos", "salís", "salen"] },
+    ],
     drills: [
       formDrill("u10-f-d1", "jugar", "wir", "___ al tenis los sábados.", "Jugamos al tenis los sábados.", "jugamos", ["Jugamos tenis los sábados.", "Nosotros jugamos al tenis los sábados."]),
       formDrill("u10-f-d2", "jugar", "ihr", "¿___ al fútbol?", "¿Jugáis al fútbol?", "jugáis", ["¿Jugáis fútbol?", "¿Vosotros jugáis al fútbol?", "¿Juegan al fútbol?", "¿Juegan fútbol?", "¿Ustedes juegan al fútbol?"], "In Lateinamerika sagt man „ustedes juegan“ statt „vosotros jugáis“ – beides zählt."),
       formDrill("u10-f-d3", "jugar", "sie (Mehrzahl)", "Mis hijos ___ al baloncesto.", "Mis hijos juegan al baloncesto.", "juegan", ["Mis hijos juegan baloncesto."]),
       formDrill("u10-f-d4", "jugar", "er/sie", "Mi hermana ___ al fútbol.", "Mi hermana juega al fútbol.", "juega", ["Mi hermana juega fútbol."]),
+      formDrill("u10-f-d5", "hacer", "du", "¿Qué ___ los fines de semana?", "¿Qué haces los fines de semana?", "haces", ["¿Tú qué haces los fines de semana?"]),
+      formDrill("u10-f-d6", "hacer", "ich", "Los domingos ___ deporte.", "Los domingos hago deporte.", "hago", ["Los domingos yo hago deporte."]),
+      formDrill("u10-f-d7", "salir", "wir", "___ los viernes por la noche.", "Salimos los viernes por la noche.", "salimos", ["Nosotros salimos los viernes por la noche."]),
+      formDrill("u10-f-d8", "salir", "ihr", "¿___ esta noche?", "¿Salís esta noche?", "salís", ["¿Vosotros salís esta noche?", "¿Salen esta noche?", "¿Ustedes salen esta noche?"], "In Lateinamerika: „ustedes salen“ – beides zählt."),
+      formDrill("u10-f-d9", "hacer", "sie (Mehrzahl)", "Mis amigos ___ yoga.", "Mis amigos hacen yoga.", "hacen"),
+      formDrill("u10-f-d10", "salir", "ich", "___ con el perro a las siete.", "Salgo con el perro a las siete.", "salgo", ["Yo salgo con el perro a las siete."]),
+      formDrill("u10-f-d11", "jugar", "du", "¿___ al ajedrez?", "¿Juegas al ajedrez?", "juegas", ["¿Juegas ajedrez?", "¿Tú juegas al ajedrez?"]),
+      formDrill("u10-f-d12", "hacer", "ihr", "¿Qué ___ hoy?", "¿Qué hacéis hoy?", "hacéis", ["¿Vosotros qué hacéis hoy?", "¿Qué hacen hoy?", "¿Ustedes qué hacen hoy?"], "In Lateinamerika: „ustedes hacen“ – beides zählt."),
+      formDrill("u10-f-d13", "bailar", "sie (Mehrzahl)", "Mis padres ___ salsa.", "Mis padres bailan salsa.", "bailan"),
+      formDrill("u10-f-d14", "nadar", "wir", "___ en el mar.", "Nadamos en el mar.", "nadamos", ["Nosotros nadamos en el mar."]),
     ],
   },
   freeSpeaking: {
@@ -172,5 +245,7 @@ export const unit10: LearningUnit = {
     modelDe:
       "In meiner Freizeit lese und schwimme ich gern. Sonntags spiele ich mit Freunden Fußball. Außerdem spiele ich ein bisschen Gitarre. Willst du am Samstag mit mir ins Kino gehen?",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u10-r1", "u10-r2", "u10-r3", "u10-r4", "u10-p1-d1", "u10-p2-d2", "u10-p3-d1"],
 };

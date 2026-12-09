@@ -5,7 +5,12 @@ export type TypedEvaluationStatus =
   | "correct_with_writing_attention"
   | "not_accepted";
 
-export type WritingIssue = "diacritics" | "sentence_punctuation";
+/**
+ * Writing hints that do not block a correct answer. Sentence punctuation is
+ * not graded (INP-001): ¿ ¡ are hard to type on many keyboards, and the
+ * correct written form is always shown in the feedback.
+ */
+export type WritingIssue = "diacritics";
 
 export interface TypedEvaluation {
   status: TypedEvaluationStatus;
@@ -19,16 +24,18 @@ export interface TypedEvaluation {
 const UNICODE_WHITESPACE_EDGES =
   /^[\p{White_Space}\uFEFF]+|[\p{White_Space}\uFEFF]+$/gu;
 const UNICODE_WHITESPACE_RUN = /[\p{White_Space}\uFEFF]+/gu;
-const MARKED_VOWEL = /[áéíóúü]/gu;
+const MARKED_LETTER = /[áéíóúüñ]/gu;
 const SENTENCE_PUNCTUATION = /[¿?¡!.,;:…]/gu;
 
-const FOLDED_VOWELS: Readonly<Record<string, string>> = {
+/** Accents and ñ: a missing mark is a writing hint, not an error (INP-001). */
+const FOLDED_LETTERS: Readonly<Record<string, string>> = {
   á: "a",
   é: "e",
   í: "i",
   ó: "o",
   ú: "u",
   ü: "u",
+  ñ: "n",
 };
 
 function trimUnicodeWhitespace(value: string): string {
@@ -39,21 +46,18 @@ function collapseUnicodeWhitespace(value: string): string {
   return value.replace(UNICODE_WHITESPACE_RUN, " ");
 }
 
+/** Case, whitespace and sentence punctuation do not count (INP-001). */
 function normalizeStructure(value: string): string {
   const normalized = value.normalize("NFC");
-  const trimmed = trimUnicodeWhitespace(normalized);
-  return collapseUnicodeWhitespace(trimmed).toLocaleLowerCase("es");
+  return removeSentencePunctuation(normalized).toLocaleLowerCase("es");
 }
 
 function normalizeWritingWhitespace(value: string): string {
   return collapseUnicodeWhitespace(trimUnicodeWhitespace(value));
 }
 
-function foldMarkedVowels(value: string): string {
-  return value.replace(
-    MARKED_VOWEL,
-    (markedVowel) => FOLDED_VOWELS[markedVowel],
-  );
+function foldMarkedLetters(value: string): string {
+  return value.replace(MARKED_LETTER, (marked) => FOLDED_LETTERS[marked]);
 }
 
 function removeSentencePunctuation(value: string): string {
@@ -61,40 +65,7 @@ function removeSentencePunctuation(value: string): string {
 }
 
 function foldWritingForm(structurallyNormalized: string): string {
-  return removeSentencePunctuation(foldMarkedVowels(structurallyNormalized));
-}
-
-function classifyWritingIssues(
-  normalizedSubmission: string,
-  normalizedCandidate: string,
-): WritingIssue[] {
-  const issues: WritingIssue[] = [];
-
-  const submissionWithoutPunctuation = removeSentencePunctuation(
-    normalizedSubmission,
-  );
-  const candidateWithoutPunctuation = removeSentencePunctuation(
-    normalizedCandidate,
-  );
-  if (
-    submissionWithoutPunctuation !== candidateWithoutPunctuation &&
-    foldMarkedVowels(submissionWithoutPunctuation) ===
-      foldMarkedVowels(candidateWithoutPunctuation)
-  ) {
-    issues.push("diacritics");
-  }
-
-  const submissionWithFoldedVowels = foldMarkedVowels(normalizedSubmission);
-  const candidateWithFoldedVowels = foldMarkedVowels(normalizedCandidate);
-  if (
-    submissionWithFoldedVowels !== candidateWithFoldedVowels &&
-    removeSentencePunctuation(submissionWithFoldedVowels) ===
-      removeSentencePunctuation(candidateWithFoldedVowels)
-  ) {
-    issues.push("sentence_punctuation");
-  }
-
-  return issues;
+  return foldMarkedLetters(structurallyNormalized);
 }
 
 export function evaluateTypedAnswer(
@@ -105,9 +76,17 @@ export function evaluateTypedAnswer(
   const normalizedSubmission = normalizeStructure(submitted);
   const normalizedCandidates = candidates.map(normalizeStructure);
 
-  const structuralMatchIndex = normalizedCandidates.findIndex(
-    (candidate) => candidate === normalizedSubmission,
+  // Prefer the candidate written exactly like the submission (incl. punctuation),
+  // so a learner who typed an accepted variant sees no correction.
+  const exactSubmission = normalizeWritingWhitespace(submitted.normalize("NFC")).toLocaleLowerCase("es");
+  const exactMatchIndex = candidates.findIndex(
+    (candidate) =>
+      normalizeWritingWhitespace(candidate.normalize("NFC")).toLocaleLowerCase("es") === exactSubmission,
   );
+  const structuralMatchIndex =
+    exactMatchIndex >= 0
+      ? exactMatchIndex
+      : normalizedCandidates.findIndex((candidate) => candidate === normalizedSubmission);
   if (structuralMatchIndex >= 0) {
     return {
       status: "correct",
@@ -133,11 +112,8 @@ export function evaluateTypedAnswer(
       return;
     }
 
-    const issues = classifyWritingIssues(
-      normalizedSubmission,
-      normalizedCandidate,
-    );
-    if (selected == null || issues.length < selected.issues.length) {
+    const issues: WritingIssue[] = ["diacritics"];
+    if (selected == null) {
       selected = {
         candidate: candidates[index],
         index,

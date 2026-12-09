@@ -96,6 +96,14 @@ export const unit02: LearningUnit = {
           [...orderVariants("un cruasán"), ...orderVariants("un croissant")],
           "„Quería“ klingt hier höflich wie „ich hätte gern“. Die spanische Schreibweise ist „cruasán“, „croissant“ geht auch. In Lateinamerika hörst du öfter „Quisiera…“.",
         ),
+        unitItem("u02-p1-d4", "Bestell höflich (Sie-Form, mit „poner“) einen Milchkaffee.", "¿Me pone un café con leche, por favor?", orderVariants("un café con leche")),
+        unitItem("u02-p1-d5", "Sag mit „quería“, dass du gern eine Empanada hättest.", "Quería una empanada, por favor.", orderVariants("una empanada")),
+        unitItem("u02-p1-d6", "Bestell bei einem Freund hinter der Theke (du-Form, mit „poner“) ein Bier.", "¿Me pones una cerveza, por favor?", orderVariants("una cerveza"),
+          "Unter Freunden duzt man: ¿Me pones…? Gegenüber Fremden: ¿Me pone…?"),
+        unitItem("u02-p1-d7", "Bestell höflich (Sie-Form) zwei Kaffee.", "¿Me pone dos cafés, por favor?", orderVariants("dos cafés"),
+          "Mehrzahl: un café → dos cafés."),
+        unitItem("u02-p1-d8", "Sag mit „quería“, dass du gern einen Toast mit Tomate hättest.", "Quería una tostada con tomate, por favor.", orderVariants("una tostada con tomate"),
+          "„Tostada con tomate“ ist in Spanien ein typisches Frühstück."),
       ],
     },
     {
@@ -132,6 +140,21 @@ export const unit02: LearningUnit = {
           ],
           "In Spanien sagt man „tarta“. In Lateinamerika heißt Kuchen je nach Land „torta“ (z. B. hier in Peru) oder „pastel“ (z. B. Mexiko) – alle sind richtig.",
         ),
+        unitItem("u02-p2-d4", "Bestell eine heiße Schokolade.", "Un chocolate caliente, por favor.", [
+          ...orderVariants("un chocolate caliente"),
+          ...orderVariants("un chocolate"),
+        ], "„Chocolate“ endet auf -e und ist männlich: un chocolate."),
+        unitItem("u02-p2-d5", "Bestell ein Glas Milch.", "Un vaso de leche, por favor.", orderVariants("un vaso de leche"),
+          "Das Glas ist männlich (un vaso), die Milch weiblich (la leche)."),
+        unitItem("u02-p2-d6", "Bestell ein belegtes Brötchen.", "Un bocadillo, por favor.", [
+          ...orderVariants("un bocadillo"),
+          ...orderVariants("un sándwich"),
+        ], "In Spanien ist ein „bocadillo“ ein belegtes Baguette. In Lateinamerika sagt man meist „sándwich“ – beides zählt."),
+        unitItem("u02-p2-d7", "Bestell eine Limonade.", "Una limonada, por favor.", orderVariants("una limonada")),
+        unitItem("u02-p2-d8", "Bestell ein Wasser mit Kohlensäure.", "Un agua con gas, por favor.", [
+          ...orderVariants("un agua con gas"),
+          ...orderVariants("agua con gas"),
+        ], "„Agua“ ist weiblich, aber vor betontem a steht „un“ bzw. „el“: un agua, el agua – trotzdem: el agua fría."),
       ],
     },
     {
@@ -155,6 +178,30 @@ export const unit02: LearningUnit = {
         unitItem("u02-p3-d3", "Frag, ob du mit Karte zahlen kannst.", "¿Puedo pagar con tarjeta?", [
           "¿Se puede pagar con tarjeta?",
           "¿Puedo pagar con tarjeta, por favor?",
+        ]),
+        unitItem("u02-p3-d4", "Frag höflich (Sie-Form), was du schuldest.", "¿Cuánto le debo?", [
+          "¿Cuánto le debo, por favor?",
+          "¿Qué le debo?",
+        ], "„Deber“ = schulden. „¿Cuánto le debo?“ hörst du in Spanien und Lateinamerika."),
+        unitItem("u02-p3-d5", "Bitte um die Rechnung.", "La cuenta, por favor.", [
+          "¿Me trae la cuenta, por favor?",
+          "¿Nos trae la cuenta, por favor?",
+          "¿Me cobra, por favor?",
+        ], "In Lateinamerika hörst du auch „¿Me cobra?“ (Kassieren Sie bitte?)."),
+        unitItem("u02-p3-d6", "Die Kellnerin fragt „¿Algo más?“. Sag ja, noch ein Wasser.", "Sí, un agua, por favor.", [
+          "Sí, un agua.",
+          "Sí, un vaso de agua, por favor.",
+          "Sí, una botella de agua, por favor.",
+        ]),
+        unitItem("u02-p3-d7", "Frag, ob du bar zahlen kannst.", "¿Puedo pagar en efectivo?", [
+          "¿Se puede pagar en efectivo?",
+          "¿Puedo pagar en efectivo, por favor?",
+        ], "„En efectivo“ = bar."),
+        unitItem("u02-p3-d8", "Frag, was der Kuchen kostet.", "¿Cuánto cuesta la tarta?", [
+          "¿Cuánto es la tarta?",
+          "¿Cuánto vale la tarta?",
+          "¿Cuánto cuesta la torta?",
+          "¿Cuánto es la torta?",
         ]),
       ],
     },
@@ -228,12 +275,26 @@ export const unit02: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"],
     noteDe:
-      "e → ie in allen Formen außer nosotros und vosotros. Beim Bestellen klingt „quería“ (ich hätte gern) höflicher als „quiero“.",
+      "e → ie in allen Formen außer nosotros und vosotros – genauso bei preferir und pensar. Die Endungen bleiben regelmäßig. Beim Bestellen klingt „quería“ (ich hätte gern) höflicher als „quiero“.",
+    paradigms: [
+      { verb: "preferir", meaningDe: "lieber mögen", forms: ["prefiero", "prefieres", "prefiere", "preferimos", "preferís", "prefieren"] },
+      { verb: "pensar", meaningDe: "denken", forms: ["pienso", "piensas", "piensa", "pensamos", "pensáis", "piensan"] },
+    ],
     drills: [
       formDrill("u02-f-d1", "querer", "wir", "___ dos cafés con leche.", "Queremos dos cafés con leche.", "queremos", ["Nosotros queremos dos cafés con leche."]),
       formDrill("u02-f-d2", "querer", "ihr", "¿Qué ___ tomar?", "¿Qué queréis tomar?", "queréis", ["¿Qué quieren tomar?"], "In Lateinamerika sagt man „ustedes quieren“ statt „vosotros queréis“ – beides zählt."),
       formDrill("u02-f-d3", "querer", "sie (Mehrzahl)", "Mis amigos ___ un zumo de naranja.", "Mis amigos quieren un zumo de naranja.", "quieren", ["Mis amigos quieren un jugo de naranja."]),
       formDrill("u02-f-d4", "querer", "er/sie", "Mi amiga ___ un té.", "Mi amiga quiere un té.", "quiere"),
+      formDrill("u02-f-d5", "preferir", "ich", "___ el té verde.", "Prefiero el té verde.", "prefiero", ["Yo prefiero el té verde."]),
+      formDrill("u02-f-d6", "preferir", "ihr", "¿Qué ___, café o té?", "¿Qué preferís, café o té?", "preferís", ["¿Vosotros qué preferís, café o té?", "¿Qué prefieren, café o té?", "¿Ustedes qué prefieren, café o té?"], "In Lateinamerika: „ustedes prefieren“ – beides zählt."),
+      formDrill("u02-f-d7", "preferir", "wir", "___ la terraza.", "Preferimos la terraza.", "preferimos", ["Nosotros preferimos la terraza."]),
+      formDrill("u02-f-d8", "pensar", "sie (Mehrzahl)", "Mis amigos ___ que el café es caro.", "Mis amigos piensan que el café es caro.", "piensan"),
+      formDrill("u02-f-d9", "pensar", "du", "¿Qué ___?", "¿Qué piensas?", "piensas", ["¿Tú qué piensas?"]),
+      formDrill("u02-f-d10", "tomar", "wir", "___ un café en la terraza.", "Tomamos un café en la terraza.", "tomamos", ["Nosotros tomamos un café en la terraza."]),
+      formDrill("u02-f-d11", "beber", "sie (Mehrzahl)", "Los niños ___ zumo.", "Los niños beben zumo.", "beben", ["Los niños beben jugo."]),
+      formDrill("u02-f-d12", "comer", "ihr", "¿___ algo?", "¿Coméis algo?", "coméis", ["¿Vosotros coméis algo?", "¿Comen algo?", "¿Ustedes comen algo?"], "In Lateinamerika: „ustedes comen“ – beides zählt."),
+      formDrill("u02-f-d13", "querer", "du", "¿___ azúcar?", "¿Quieres azúcar?", "quieres", ["¿Tú quieres azúcar?"]),
+      formDrill("u02-f-d14", "pagar", "wir", "___ con tarjeta.", "Pagamos con tarjeta.", "pagamos", ["Nosotros pagamos con tarjeta."]),
     ],
   },
   freeSpeaking: {
@@ -243,5 +304,7 @@ export const unit02: LearningUnit = {
     modelDe:
       "Hallo, guten Morgen. Bringen Sie mir bitte einen Milchkaffee? Und für meine Freundin einen Tee. Außerdem hätte ich gern ein Croissant und einen Toast. Das ist alles, danke. Was macht das?",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u02-r1", "u02-r2", "u02-r3", "u02-r4", "u02-p1-d2", "u02-p2-d1"],
 };

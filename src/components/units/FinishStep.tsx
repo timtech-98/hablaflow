@@ -16,6 +16,8 @@ interface FinishStepProps {
   unit: LearningUnit;
   /** First-try correctness per drill / role-play item id. */
   firstTry: Record<string, boolean>;
+  /** Items asked in this run (drills of the plan + role-play turns); defaults to all unit items. */
+  total?: number;
 }
 
 type SaveState = "saving" | "saved" | "failed";
@@ -45,7 +47,7 @@ export function reviewSentence({ scheduledCount, wordCount = 0, missedCount: mis
   return `${lead}, darunter ${missed} Sätze, die heute noch nicht saßen.`;
 }
 
-export default function FinishStep({ unit, firstTry }: FinishStepProps) {
+export default function FinishStep({ unit, firstTry, total: totalProp }: FinishStepProps) {
   const [state, setState] = useState<SaveState>("saving");
   const [planned, setPlanned] = useState<Planned>({ scheduledCount: 0, wordCount: 0, missedCount: 0 });
   const running = useRef(false);
@@ -55,7 +57,7 @@ export default function FinishStep({ unit, firstTry }: FinishStepProps) {
     .filter(([, ok]) => !ok)
     .map(([id]) => id);
 
-  const total = unitItems(unit).length;
+  const total = totalProp ?? unitItems(unit).length;
   const correct = Object.values(firstTry).filter(Boolean).length;
 
   function save() {

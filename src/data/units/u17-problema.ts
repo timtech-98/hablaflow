@@ -78,6 +78,36 @@ export const unit17: LearningUnit = {
           "El tren aún no ha llegado.",
           "El tren todavía no llegó.",
         ]),
+        item("u17-p1-d4", "Sag, dass du deine Schlüssel verloren hast.", "He perdido las llaves.", [
+          "He perdido mis llaves.",
+          "Perdí las llaves.",
+          "Perdí mis llaves.",
+        ]),
+        item("u17-p1-d5", "Sag, dass dein Paket noch nicht angekommen ist.", "Mi paquete todavía no ha llegado.", [
+          "Mi paquete aún no ha llegado.",
+          "Todavía no ha llegado mi paquete.",
+          "Mi paquete todavía no llegó.",
+        ]),
+        item("u17-p1-d6", "Sag, dass du den Bus um Viertel nach acht verpasst hast.", "He perdido el autobús de las ocho y cuarto.", [
+          "He perdido el bus de las ocho y cuarto.",
+          "Perdí el autobús de las ocho y cuarto.",
+          "Perdí el bus de las ocho y cuarto.",
+        ], "„Perder“ heißt auch „verpassen“: perder el autobús."),
+        item("u17-p1-d7", "Sag, dass man dir das Fahrrad gestohlen hat.", "Me han robado la bici.", [
+          "Me han robado la bicicleta.",
+          "Me robaron la bici.",
+          "Me robaron la bicicleta.",
+        ]),
+        item("u17-p1-d8", "Sag, dass deine Katze nicht nach Hause zurückgekommen ist.", "Mi gato no ha vuelto a casa.", [
+          "Mi gata no ha vuelto a casa.",
+          "Mi gato no volvió a casa.",
+          "Mi gata no volvió a casa.",
+        ], "„Volver“ → vuelto (unregelmäßig)."),
+        item("u17-p1-d9", "Sag, dass du deinen Pass verloren hast.", "He perdido el pasaporte.", [
+          "He perdido mi pasaporte.",
+          "Perdí el pasaporte.",
+          "Perdí mi pasaporte.",
+        ]),
       ],
     },
     {
@@ -100,6 +130,26 @@ export const unit17: LearningUnit = {
         item("u17-p2-d3", "Sag, dass der Koffer (la maleta) rot und ziemlich alt ist.", "Es roja y bastante vieja.", [
           "La maleta es roja y bastante vieja.",
         ], "La maleta ist weiblich → roja, vieja."),
+        item("u17-p2-d4", "Sag, dass der Koffer (la maleta) blau und groß ist.", "Es azul y grande.", ["La maleta es azul y grande."], "Azul und grande bleiben bei männlich und weiblich gleich."),
+        item("u17-p2-d5", "Beschreib deinen Hund: Er ist klein und braun.", "Es pequeño y marrón.", [
+          "Mi perro es pequeño y marrón.",
+          "Es pequeño y café.",
+          "Es chiquito y café.",
+        ], "Braun: „marrón“ (Spanien), „café“ (viele Länder Lateinamerikas)."),
+        item("u17-p2-d6", "Sag, dass die Jacke (la chaqueta) schwarz ist und zwei Taschen hat.", "Es negra y tiene dos bolsillos.", [
+          "La chaqueta es negra y tiene dos bolsillos.",
+        ], "El bolsillo = die Tasche an der Kleidung."),
+        item("u17-p2-d7", "Beschreib deine Katze (la gata): Sie ist weiß und hat ein rotes Halsband.", "Es blanca y tiene un collar rojo.", [
+          "Mi gata es blanca y tiene un collar rojo.",
+        ], "El collar = das Halsband (auch: die Halskette)."),
+        item("u17-p2-d8", "Sag, dass der Rucksack (la mochila) grau und ziemlich neu ist.", "Es gris y bastante nueva.", [
+          "La mochila es gris y bastante nueva.",
+        ], "La mochila ist weiblich → nueva."),
+        item("u17-p2-d9", "Sag, dass das Handy (el móvil) schwarz ist und eine rosa Hülle hat.", "Es negro y tiene una funda rosa.", [
+          "El móvil es negro y tiene una funda rosa.",
+          "Es negro y tiene una funda rosada.",
+          "El celular es negro y tiene una funda rosada.",
+        ], "La funda = die Hülle. Rosa (Spanien), rosado (viele Länder Lateinamerikas)."),
       ],
     },
     {
@@ -125,6 +175,27 @@ export const unit17: LearningUnit = {
           "¿Podría cambiarme la habitación?",
           "¿Me podría cambiar la habitación?",
           "¿Podría cambiarme de cuarto?",
+        ]),
+        item("u17-p3-d4", "Frag sehr höflich, ob man es wiederholen könnte.", "¿Podría repetirlo?", [
+          "¿Podría repetirlo, por favor?",
+          "¿Podría repetir, por favor?",
+        ]),
+        item("u17-p3-d5", "Frag sehr höflich, ob man langsamer sprechen könnte.", "¿Podría hablar más despacio?", [
+          "¿Podría hablar más despacio, por favor?",
+          "¿Podría hablar más lento?",
+        ], "„Más lento“ hörst du oft in Lateinamerika."),
+        item("u17-p3-d6", "Frag sehr höflich, ob man dir die Nummer der Polizei geben könnte.", "¿Podría darme el número de la policía?", [
+          "¿Me podría dar el número de la policía?",
+        ]),
+        item("u17-p3-d7", "Frag sehr höflich, ob man dir ein Taxi für sieben Uhr bestellen könnte.", "¿Podría pedirme un taxi para las siete?", [
+          "¿Me podría pedir un taxi para las siete?",
+          "¿Podría llamarme un taxi para las siete?",
+          "¿Me podría llamar un taxi para las siete?",
+        ]),
+        item("u17-p3-d8", "Frag sehr höflich, ob man den Koffer ins Hotel schicken könnte.", "¿Podría enviar la maleta al hotel?", [
+          "¿Podría mandar la maleta al hotel?",
+          "¿Podrían enviar la maleta al hotel?",
+          "¿Podrían mandar la maleta al hotel?",
         ]),
       ],
     },
@@ -183,12 +254,25 @@ export const unit17: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["pierdo", "pierdes", "pierde", "perdemos", "perdéis", "pierden"],
     noteDe:
-      "e → ie außer bei nosotros und vosotros. Im Perfekt: he perdido.",
+      "e → ie außer bei nosotros und vosotros. Im Perfekt: he perdido. Encontrar (finden) wechselt o → ue: no encuentro. Olvidar (vergessen) ist regelmäßig.",
+    paradigms: [
+      { verb: "encontrar", meaningDe: "finden", forms: ["encuentro", "encuentras", "encuentra", "encontramos", "encontráis", "encuentran"] },
+      { verb: "olvidar", meaningDe: "vergessen", forms: ["olvido", "olvidas", "olvida", "olvidamos", "olvidáis", "olvidan"] },
+    ],
     drills: [
       formDrillA2("u17-f-d1", "perder", "ich", "Siempre ___ las llaves.", "Siempre pierdo las llaves.", "pierdo"),
       formDrillA2("u17-f-d2", "perder", "wir", "Nunca ___ el tren.", "Nunca perdemos el tren.", "perdemos"),
       formDrillA2("u17-f-d3", "perder", "ihr", "¿Por qué ___ siempre el autobús?", "¿Por qué perdéis siempre el autobús?", "perdéis", ["¿Por qué pierden siempre el autobús?"], "In Lateinamerika sagt man „ustedes pierden“ statt „vosotros perdéis“ – beides zählt."),
       formDrillA2("u17-f-d4", "perder", "sie (Mehrzahl)", "Los turistas ___ muchas cosas.", "Los turistas pierden muchas cosas.", "pierden"),
+      formDrillA2("u17-f-d5", "encontrar", "ich", "No ___ mi pasaporte.", "No encuentro mi pasaporte.", "encuentro", ["Yo no encuentro mi pasaporte.", "No encuentro el pasaporte."]),
+      formDrillA2("u17-f-d6", "encontrar", "ihr", "¿___ las llaves?", "¿Encontráis las llaves?", "encontráis", ["¿Vosotros encontráis las llaves?", "¿Encuentran las llaves?", "¿Ustedes encuentran las llaves?"], "In Lateinamerika: „ustedes encuentran“ – beides zählt."),
+      formDrillA2("u17-f-d7", "olvidar", "sie (Mehrzahl)", "Los niños siempre ___ la mochila.", "Los niños siempre olvidan la mochila.", "olvidan"),
+      formDrillA2("u17-f-d8", "olvidar", "wir", "Nunca ___ el pasaporte.", "Nunca olvidamos el pasaporte.", "olvidamos", ["Nosotros nunca olvidamos el pasaporte."]),
+      formDrillA2("u17-f-d9", "perder", "du", "¿Siempre ___ el móvil?", "¿Siempre pierdes el móvil?", "pierdes", ["¿Tú siempre pierdes el móvil?", "¿Siempre pierdes el celular?"]),
+      formDrillA2("u17-f-d10", "encontrar", "er/sie", "Mi perro siempre ___ la pelota.", "Mi perro siempre encuentra la pelota.", "encuentra"),
+      formDrillA2("u17-f-d11", "encontrar", "wir", "No ___ la estación.", "No encontramos la estación.", "encontramos", ["Nosotros no encontramos la estación."]),
+      formDrillA2("u17-f-d12", "olvidar", "ich", "Siempre ___ el nombre de la calle.", "Siempre olvido el nombre de la calle.", "olvido", ["Yo siempre olvido el nombre de la calle."], "Ganz natürlich klingt auch: „Siempre se me olvida …“"),
+      formDrillA2("u17-f-d13", "perder", "er/sie", "Mi equipo siempre ___ los partidos.", "Mi equipo siempre pierde los partidos.", "pierde"),
     ],
   },
   freeSpeaking: {
@@ -198,5 +282,7 @@ export const unit17: LearningUnit = {
     modelDe:
       "Entschuldigung, mein Koffer ist nicht angekommen. Ich bin mit dem Flug aus Frankfurt gekommen. Es ist ein großer, blauer Koffer. Er hat Rollen und ein rotes Band. Könnten Sie mich bitte anrufen? Das ist meine Telefonnummer.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u17-r1", "u17-r2", "u17-r3", "u17-r4", "u17-p1-d1", "u17-p2-d1", "u17-p3-d2"],
 };

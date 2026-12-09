@@ -66,6 +66,17 @@ export const unit24: LearningUnit = {
           "Me gustaría conocer Patagonia.",
         ]),
         item("u24-p1-d3", "Sag: Wir hätten gern mehr Zeit.", "Nos gustaría tener más tiempo.", [], "Für „wir“: nos gustaría."),
+        item("u24-p1-d4", "Sag: Ich würde gern Delfine sehen.", "Me gustaría ver delfines.", ["Me gustaría ver los delfines."], "El delfín, los delfines."),
+        item("u24-p1-d5", "Sag: Ich würde gern um neun frühstücken.", "Me gustaría desayunar a las nueve."),
+        item("u24-p1-d6", "Sag: Ich hätte gern einen Hund.", "Me gustaría tener un perro."),
+        item("u24-p1-d7", "Sag: Meine Eltern würden gern in Spanien wohnen.", "A mis padres les gustaría vivir en España.", [], "Für „sie“: les gustaría – meist mit „a mis padres“ davor."),
+        item("u24-p1-d8", "Sag: Ich würde gern ein Jahr in Lateinamerika leben.", "Me gustaría vivir un año en Latinoamérica.", [
+          "Me gustaría vivir un año en América Latina.",
+          "Me gustaría vivir en Latinoamérica un año.",
+        ]),
+        item("u24-p1-d9", "Sag: Ich würde gern zwei Einzelzimmer reservieren.", "Me gustaría reservar dos habitaciones individuales.", [
+          "Me gustaría reservar dos habitaciones sencillas.",
+        ], "Einzelzimmer: „habitación individual“ (Spanien), „habitación sencilla“ (Lateinamerika)."),
       ],
     },
     {
@@ -89,6 +100,16 @@ export const unit24: LearningUnit = {
           "¿Te gustaría viajar conmigo a Patagonia?",
           "¿Te gustaría viajar a Patagonia conmigo?",
         ]),
+        item("u24-p2-d4", "Frag einen Freund (du), ob er gern mit dir reiten würde.", "¿Te gustaría montar a caballo conmigo?", [
+          "¿Te gustaría andar a caballo conmigo?",
+        ]),
+        item("u24-p2-d5", "Frag eine Kundin (Sie), ob sie gern ein Zimmer mit Balkon hätte.", "¿Le gustaría una habitación con balcón?"),
+        item("u24-p2-d6", "Frag eine Freundin (du), ob sie am Samstag um zehn gern wandern würde.", "¿Te gustaría hacer senderismo el sábado a las diez?", [
+          "¿Te gustaría ir de excursión el sábado a las diez?",
+          "¿Te gustaría hacer una caminata el sábado a las diez?",
+        ]),
+        item("u24-p2-d7", "Frag deine Gastgeberin (Sie), ob sie gern mitkommen würde.", "¿Le gustaría venir con nosotros?", ["¿Le gustaría acompañarnos?"]),
+        item("u24-p2-d8", "Frag zwei Freunde (ihr), ob sie gern zum Abendessen kommen würden.", "¿Os gustaría venir a cenar?", ["¿Les gustaría venir a cenar?"], "„Ihr“ → os gustaría; in Lateinamerika „les gustaría“."),
       ],
     },
     {
@@ -115,6 +136,25 @@ export const unit24: LearningUnit = {
           "Yo que tú, reservaría con tiempo.",
           "Yo en tu lugar, reservaría antes.",
           "Yo que tú, haría la reserva antes.",
+        ]),
+        item("u24-p3-d4", "Gib einem Freund einen Rat: An deiner Stelle würde ich um sieben losfahren.", "Yo que tú, saldría a las siete.", [
+          "Yo en tu lugar, saldría a las siete.",
+        ], "salir → saldría (unregelmäßig)."),
+        item("u24-p3-d5", "Gib einer Freundin einen Rat: An deiner Stelle würde ich einen Regenschirm mitnehmen.", "Yo que tú, llevaría un paraguas.", [
+          "Yo que tú, me llevaría un paraguas.",
+          "Yo en tu lugar, llevaría un paraguas.",
+        ]),
+        item("u24-p3-d6", "Gib einem Freund einen Rat: An deiner Stelle würde ich die Katze nicht allein lassen.", "Yo que tú, no dejaría solo al gato.", [
+          "Yo que tú, no dejaría al gato solo.",
+          "Yo en tu lugar, no dejaría solo al gato.",
+        ], "Vor dem eigenen Tier steht „a“: dejar al gato."),
+        item("u24-p3-d7", "Gib einer Freundin einen Rat: An deiner Stelle würde ich mehr Wasser trinken.", "Yo que tú, bebería más agua.", [
+          "Yo que tú, tomaría más agua.",
+          "Yo en tu lugar, bebería más agua.",
+        ]),
+        item("u24-p3-d8", "Gib einem Freund einen Rat: An deiner Stelle würde ich mit dem Arzt sprechen.", "Yo que tú, hablaría con el médico.", [
+          "Yo que tú, hablaría con el doctor.",
+          "Yo en tu lugar, hablaría con el médico.",
         ]),
       ],
     },
@@ -163,12 +203,25 @@ export const unit24: LearningUnit = {
     meaningDe: "reisen",
     tenseDe: "Konditional",
     forms: ["viajaría", "viajarías", "viajaría", "viajaríamos", "viajaríais", "viajarían"],
-    noteDe: "Regelmäßig: Grundform + -ía, immer mit Akzent auf dem í. Dieselben Endungen haben gustaría, preferiría, podría.",
+    noteDe: "Regelmäßig: Grundform + -ía, immer mit Akzent auf dem í. Dieselben Endungen haben gustaría, preferiría, podría. Bei -er/-ir genauso: viviría. Poder kürzt den Stamm: podría.",
+    paradigms: [
+      { verb: "vivir", meaningDe: "leben, wohnen", forms: ["viviría", "vivirías", "viviría", "viviríamos", "viviríais", "vivirían"] },
+      { verb: "poder", meaningDe: "können", forms: ["podría", "podrías", "podría", "podríamos", "podríais", "podrían"] },
+    ],
     drills: [
       formDrillA2("u24-f-d1", "viajar", "ich", "Con más dinero, ___ por todo el mundo.", "Con más dinero, viajaría por todo el mundo.", "viajaría"),
       formDrillA2("u24-f-d2", "viajar", "wir", "Mi novia y yo ___ en tren, pero es muy caro.", "Mi novia y yo viajaríamos en tren, pero es muy caro.", "viajaríamos"),
       formDrillA2("u24-f-d3", "viajar", "ihr", "¿___ dieciocho horas en autobús?", "¿Viajaríais dieciocho horas en autobús?", "viajaríais", ["¿Viajarían dieciocho horas en autobús?", "¿Viajarían dieciocho horas en bus?"], "In Lateinamerika sagt man „ustedes viajarían“ statt „vosotros viajaríais“ – beides zählt."),
       formDrillA2("u24-f-d4", "viajar", "sie (Mehrzahl)", "Mis padres nunca ___ en barco.", "Mis padres nunca viajarían en barco.", "viajarían"),
+      formDrillA2("u24-f-d5", "vivir", "ich", "Yo ___ en una casa en la playa.", "Yo viviría en una casa en la playa.", "viviría", ["Viviría en una casa en la playa."]),
+      formDrillA2("u24-f-d6", "poder", "wir", "¿___ pagar con tarjeta?", "¿Podríamos pagar con tarjeta?", "podríamos"),
+      formDrillA2("u24-f-d7", "poder", "ihr", "¿___ venir a las ocho?", "¿Podríais venir a las ocho?", "podríais", ["¿Vosotros podríais venir a las ocho?", "¿Podrían venir a las ocho?", "¿Ustedes podrían venir a las ocho?"], "In Lateinamerika: „ustedes podrían“ – beides zählt."),
+      formDrillA2("u24-f-d8", "vivir", "sie (Mehrzahl)", "Mis padres ___ en el campo con muchos animales.", "Mis padres vivirían en el campo con muchos animales.", "vivirían"),
+      formDrillA2("u24-f-d9", "poder", "du", "¿___ ayudarme?", "¿Podrías ayudarme?", "podrías", ["¿Me podrías ayudar?"]),
+      formDrillA2("u24-f-d10", "viajar", "er/sie", "Mi hermana ___ a Japón.", "Mi hermana viajaría a Japón.", "viajaría"),
+      formDrillA2("u24-f-d11", "vivir", "wir", "Con más dinero ___ en el centro.", "Con más dinero viviríamos en el centro.", "viviríamos", ["Con más dinero nosotros viviríamos en el centro."]),
+      formDrillA2("u24-f-d12", "poder", "Sie", "¿___ cerrar la ventana, por favor?", "¿Podría cerrar la ventana, por favor?", "podría", ["¿Podría cerrar la ventana?"]),
+      formDrillA2("u24-f-d13", "vivir", "ihr", "¿Dónde ___?", "¿Dónde viviríais?", "viviríais", ["¿Dónde viviríais vosotros?", "¿Dónde vivirían?", "¿Dónde vivirían ustedes?"], "In Lateinamerika: „ustedes vivirían“ – beides zählt."),
     ],
   },
   freeSpeaking: {
@@ -179,5 +232,7 @@ export const unit24: LearningUnit = {
     modelDe:
       "Ich würde gern im Frühling nach Chile reisen. Zuerst würde ich gern die Atacama-Wüste sehen. Dann würde ich in den Süden fahren, um die Gletscher kennenzulernen. Ich würde in günstigen Hostels schlafen. An deiner Stelle würde ich auch hinfahren: Es ist ein wunderschönes Land!",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u24-r1", "u24-r2", "u24-r3", "u24-r4", "u24-p1-d1", "u24-p2-d1", "u24-p3-d1"],
 };

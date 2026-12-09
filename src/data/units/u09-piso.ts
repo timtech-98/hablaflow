@@ -67,6 +67,21 @@ export const unit09: LearningUnit = {
           "En el apartamento hay una lavadora.",
           "Hay una lavadora en el apartamento.",
         ], "In Lateinamerika sagt man „apartamento“ statt „piso“."),
+        unitItem("u09-p1-d4", "Frag, wie viele Zimmer es gibt.", "¿Cuántas habitaciones hay?", ["¿Cuántos cuartos hay?"], "„La habitación“ ist weiblich → cuántas."),
+        unitItem("u09-p1-d5", "Sag, dass es einen Balkon gibt.", "Hay un balcón.", ["Hay balcón.", "Tiene un balcón.", "Tiene balcón."]),
+        unitItem("u09-p1-d6", "Sag, dass es keinen Aufzug gibt.", "No hay ascensor.", ["No hay elevador."], "Verneint ohne „un“. Aufzug: el ascensor (Spanien), el elevador (Lateinamerika)."),
+        unitItem("u09-p1-d7", "Sag, dass es in der Wohnung eine Katze gibt.", "En el piso hay un gato.", [
+          "Hay un gato en el piso.",
+          "Hay un gato.",
+          "En el apartamento hay un gato.",
+          "Hay un gato en el apartamento.",
+        ]),
+        unitItem("u09-p1-d8", "Sag, dass es vier Zimmer und zwei Bäder gibt.", "Hay cuatro habitaciones y dos baños.", ["Hay cuatro cuartos y dos baños."]),
+        unitItem("u09-p1-d9", "Frag, ob es in der Nähe einen Supermarkt gibt.", "¿Hay un supermercado cerca?", [
+          "¿Hay algún supermercado cerca?",
+          "¿Hay supermercado cerca?",
+          "¿Hay un súper cerca?",
+        ]),
       ],
     },
     {
@@ -88,6 +103,21 @@ export const unit09: LearningUnit = {
           "El baño está frente a mi cuarto.",
         ]),
         unitItem("u09-p2-d3", "Frag, wo die Küche ist.", "¿Dónde está la cocina?"),
+        unitItem("u09-p2-d4", "Sag, dass dein Zimmer am Ende des Flurs ist.", "Mi habitación está al final del pasillo.", ["Mi cuarto está al final del pasillo."], "de + el → del: al final del pasillo."),
+        unitItem("u09-p2-d5", "Sag, dass das Bad zwischen der Küche und deinem Zimmer ist.", "El baño está entre la cocina y mi habitación.", [
+          "El baño está entre la cocina y mi cuarto.",
+        ]),
+        unitItem("u09-p2-d6", "Frag, wo das Bad ist.", "¿Dónde está el baño?"),
+        unitItem("u09-p2-d7", "Sag, dass die Wohnung im dritten Stock ist.", "El piso está en la tercera planta.", [
+          "Está en la tercera planta.",
+          "El piso está en el tercer piso.",
+          "Está en el tercer piso.",
+          "El apartamento está en el tercer piso.",
+        ], "Stock: la planta (Spanien), el piso (Lateinamerika). Ordnungszahlen: primero, segundo, tercero – vor einem männlichen Wort: el primer piso, el tercer piso."),
+        unitItem("u09-p2-d8", "Sag, dass der Supermarkt neben der Bäckerei ist.", "El supermercado está al lado de la panadería.", [
+          "El supermercado está junto a la panadería.",
+          "El súper está al lado de la panadería.",
+        ]),
       ],
     },
     {
@@ -114,6 +144,20 @@ export const unit09: LearningUnit = {
           "¿Cuánto cuesta la renta?",
           "¿Cuánto es el arriendo?",
         ]),
+        unitItem("u09-p3-d4", "Frag, ob der Strom inklusive ist.", "¿Está incluida la luz?", [
+          "¿La luz está incluida?",
+          "¿Está incluida la electricidad?",
+          "¿La electricidad está incluida?",
+        ], "Im Alltag heißt Strom „la luz“ – weiblich → incluida."),
+        unitItem("u09-p3-d5", "Sag, dass die Miete 450 Euro beträgt.", "El alquiler es de cuatrocientos cincuenta euros.", [
+          "El alquiler son cuatrocientos cincuenta euros.",
+          "Son cuatrocientos cincuenta euros.",
+          "La renta es de cuatrocientos cincuenta euros.",
+        ], "Hunderter: doscientos, trescientos, cuatrocientos, quinientos (!), seiscientos, setecientos, ochocientos, novecientos."),
+        unitItem("u09-p3-d6", "Frag, ob das Wasser inklusive ist.", "¿Está incluida el agua?", ["¿El agua está incluida?"], "„El agua“ ist weiblich – „el“ steht nur wegen der Betonung auf dem ersten a. Darum: incluida."),
+        unitItem("u09-p3-d7", "Frag, ob die Möbel inklusive sind.", "¿Están incluidos los muebles?", ["¿Los muebles están incluidos?"]),
+        unitItem("u09-p3-d8", "Sag, dass die Nebenkosten nicht inklusive sind.", "Los gastos no están incluidos.", ["No están incluidos los gastos."]),
+        unitItem("u09-p3-d9", "Frag, ob die Heizung inklusive ist.", "¿Está incluida la calefacción?", ["¿La calefacción está incluida?"]),
       ],
     },
   ],
@@ -178,12 +222,25 @@ export const unit09: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
     noteDe:
-      "Regelmäßiges Verb auf -ir: wie die -er-Verben, nur nosotros -imos und vosotros -ís.",
+      "Regelmäßiges Verb auf -ir: wie die -er-Verben, nur nosotros -imos und vosotros -ís. Daneben alquilar (-ar) und compartir (-ir) – wichtig für jede WG.",
+    paradigms: [
+      { verb: "alquilar", meaningDe: "mieten, vermieten", forms: ["alquilo", "alquilas", "alquila", "alquilamos", "alquiláis", "alquilan"] },
+      { verb: "compartir", meaningDe: "teilen", forms: ["comparto", "compartes", "comparte", "compartimos", "compartís", "comparten"] },
+    ],
     drills: [
       formDrill("u09-f-d1", "vivir", "wir", "___ en un piso pequeño.", "Vivimos en un piso pequeño.", "vivimos", ["Vivimos en un apartamento pequeño.", "Nosotros vivimos en un piso pequeño."]),
       formDrill("u09-f-d2", "vivir", "ihr", "¿Dónde ___?", "¿Dónde vivís?", "vivís", ["¿Dónde viven?"], "In Lateinamerika sagt man „ustedes viven“ statt „vosotros vivís“ – beides zählt."),
       formDrill("u09-f-d3", "vivir", "sie (Mehrzahl)", "Mis amigos ___ en el centro.", "Mis amigos viven en el centro.", "viven"),
       formDrill("u09-f-d4", "vivir", "er/sie", "Mi hermano ___ solo.", "Mi hermano vive solo.", "vive"),
+      formDrill("u09-f-d5", "compartir", "wir", "___ la cocina y el baño.", "Compartimos la cocina y el baño.", "compartimos", ["Nosotros compartimos la cocina y el baño."]),
+      formDrill("u09-f-d6", "compartir", "ihr", "¿___ piso?", "¿Compartís piso?", "compartís", ["¿Vosotros compartís piso?", "¿Comparten piso?", "¿Comparten apartamento?", "¿Ustedes comparten apartamento?"], "In Lateinamerika: „ustedes comparten apartamento“ – beides zählt."),
+      formDrill("u09-f-d7", "alquilar", "sie (Mehrzahl)", "Mis vecinos ___ una habitación.", "Mis vecinos alquilan una habitación.", "alquilan", ["Mis vecinos alquilan un cuarto."]),
+      formDrill("u09-f-d8", "alquilar", "ich", "___ un piso en el centro.", "Alquilo un piso en el centro.", "alquilo", ["Yo alquilo un piso en el centro.", "Alquilo un apartamento en el centro."]),
+      formDrill("u09-f-d9", "vivir", "du", "¿___ cerca de aquí?", "¿Vives cerca de aquí?", "vives", ["¿Tú vives cerca de aquí?"]),
+      formDrill("u09-f-d10", "compartir", "sie (Mehrzahl)", "Ana y Luis ___ un piso de tres habitaciones.", "Ana y Luis comparten un piso de tres habitaciones.", "comparten", ["Ana y Luis comparten un apartamento de tres habitaciones."]),
+      formDrill("u09-f-d11", "alquilar", "wir", "___ el piso por un año.", "Alquilamos el piso por un año.", "alquilamos", ["Nosotros alquilamos el piso por un año.", "Alquilamos el apartamento por un año."]),
+      formDrill("u09-f-d12", "vivir", "ihr", "¿___ en el tercer piso?", "¿Vivís en el tercer piso?", "vivís", ["¿Vosotros vivís en el tercer piso?", "¿Vivís en la tercera planta?", "¿Viven en el tercer piso?", "¿Ustedes viven en el tercer piso?"], "In Lateinamerika: „ustedes viven“ – beides zählt."),
+      formDrill("u09-f-d13", "limpiar", "wir", "Los sábados ___ la casa.", "Los sábados limpiamos la casa.", "limpiamos", ["Los sábados nosotros limpiamos la casa."]),
     ],
   },
   freeSpeaking: {
@@ -193,5 +250,7 @@ export const unit09: LearningUnit = {
     modelDe:
       "Meine Wohnung ist klein, aber schön. Es gibt zwei Schlafzimmer, ein Wohnzimmer, eine Küche und ein Bad. Die Küche liegt neben dem Wohnzimmer. Das Wasser ist in der Miete inbegriffen, der Strom nicht.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u09-r1", "u09-r2", "u09-r3", "u09-r4", "u09-r5", "u09-p2-d1", "u09-p3-d2"],
 };

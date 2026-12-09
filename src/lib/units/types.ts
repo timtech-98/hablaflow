@@ -44,7 +44,10 @@ export interface UnitPattern {
   noteDe: string;
   /** Exact substrings of dialogue lines that use this pattern (for highlighting). */
   dialogueExamples: string[];
-  /** Build-step prompts: German cue → Spanish sentence using the pattern. */
+  /**
+   * Build-step prompts: German cue → Spanish sentence using the pattern.
+   * With `LearningUnit.drillsPerRun` this is a pool; a run asks a selection (ADR-013).
+   */
   drills: ReviewItem[];
   /** Repaso units only (REP-001): the unit this frame comes from. */
   sourceUnitId?: string;
@@ -69,6 +72,13 @@ export const PERSONS = [
   "ellos / ellas / ustedes",
 ] as const;
 
+/** A further verb shown next to the unit verb in the forms table (ADR-013). */
+export interface VerbParadigm {
+  verb: string;
+  meaningDe: string;
+  forms: readonly [string, string, string, string, string, string];
+}
+
 /** One verb of the unit in all six persons, drilled in sentences (FORM-001, ADR-012). */
 export interface VerbForms {
   /** Infinitive, e.g. "tener". */
@@ -81,7 +91,12 @@ export interface VerbForms {
   forms: readonly [string, string, string, string, string, string];
   /** Short German note on the pattern of the forms. */
   noteDe: string;
-  /** 4 gap-sentence drills, ids `uNN-f-dN`. */
+  /** More verbs of the same tense, shown side by side to make the rule visible (ADR-013). */
+  paradigms?: VerbParadigm[];
+  /**
+   * Gap-sentence drills, ids `uNN-f-dN`, tagged `verb:<infinitive>` and
+   * `person:<cue>`. 4 per unit, or a pool with `LearningUnit.drillsPerRun`.
+   */
   drills: ReviewItem[];
 }
 
@@ -128,6 +143,11 @@ export interface LearningUnit {
   };
   /** Forms in „Bemerken“ and „Bilden“ (FORM-001); absent for repaso units. */
   forms?: VerbForms;
+  /**
+   * Pools (ADR-013, VAR-003): how many pattern drills per pattern and form
+   * drills one run asks. Without it every drill is asked in authored order.
+   */
+  drillsPerRun?: { pattern: number; forms: number };
   /** Step „Frei sprechen“ (SPK-003). */
   freeSpeaking: FreeSpeakingTask;
   /**

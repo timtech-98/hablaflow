@@ -71,6 +71,31 @@ export const unit20: LearningUnit = {
         item("u20-p1-d3", "Sag einer Freundin (du), dass sie die Suppe probieren soll.", "Prueba la sopa.", [
           "Prueba la sopa, por favor.",
         ], "probar → pruebo → prueba (o → ue)."),
+        item("u20-p1-d4", "Sag einem Freund (du), dass er die Zwiebel klein schneiden soll.", "Pica la cebolla.", ["Corta la cebolla."], "„Picar“ = klein schneiden, hacken."),
+        item("u20-p1-d5", "Sag einer Freundin (du), dass sie 200 Gramm Mehl dazugeben soll.", "Añade doscientos gramos de harina.", [
+          "Agrega doscientos gramos de harina.",
+          "Echa doscientos gramos de harina.",
+        ]),
+        item("u20-p1-d6", "Sag einem Freund (du), dass er das Hähnchen 45 Minuten im Ofen backen soll.", "Hornea el pollo cuarenta y cinco minutos.", [
+          "Hornea el pollo durante cuarenta y cinco minutos.",
+          "Mete el pollo al horno cuarenta y cinco minutos.",
+          "Mete el pollo en el horno cuarenta y cinco minutos.",
+        ], "„Hornear“ = im Ofen backen (el horno = der Ofen)."),
+        item("u20-p1-d7", "Sag einer Freundin (du), dass sie Salz und Pfeffer dazugeben soll.", "Añade sal y pimienta.", [
+          "Agrega sal y pimienta.",
+          "Echa sal y pimienta.",
+        ]),
+        item("u20-p1-d8", "Sag einem Freund (du), dass er die Garnelen zwei Minuten braten soll.", "Fríe las gambas dos minutos.", [
+          "Fríe las gambas durante dos minutos.",
+          "Fríe los camarones dos minutos.",
+          "Fríe los camarones durante dos minutos.",
+        ], "freír → fríe (mit Akzent)."),
+        item("u20-p1-d9", "Sag einer Freundin (du), dass sie die Kartoffeln kochen soll.", "Cuece las patatas.", [
+          "Cuece las papas.",
+          "Hierve las patatas.",
+          "Hierve las papas.",
+          "Cocina las papas.",
+        ], "cocer → cuece (o → ue). In Lateinamerika eher „hervir“ oder „cocinar“."),
       ],
     },
     {
@@ -92,6 +117,16 @@ export const unit20: LearningUnit = {
           "Haz un café, por favor.",
           "Haz café.",
         ]),
+        item("u20-p2-d4", "Sag einem Freund (du), dass er um acht kommen soll.", "Ven a las ocho.", ["Ven a las ocho, por favor."]),
+        item("u20-p2-d5", "Sag einer Freundin (du), dass sie den Fisch in den Kühlschrank legen soll.", "Pon el pescado en la nevera.", [
+          "Pon el pescado en el frigorífico.",
+          "Pon el pescado en el refrigerador.",
+          "Pon el pescado en la heladera.",
+        ], "Kühlschrank: „la nevera“ (Spanien, Karibik), „el refrigerador“ (Mittelamerika), „la heladera“ (Argentinien)."),
+        item("u20-p2-d6", "Sag einem Freund (du), dass er einen Salat machen soll.", "Haz una ensalada.", ["Haz una ensalada, por favor."]),
+        item("u20-p2-d7", "Sag einer Freundin (du), dass sie herkommen soll.", "Ven aquí.", ["Ven acá."], "„Acá“ ist in Lateinamerika sehr üblich."),
+        item("u20-p2-d8", "Sag einem Freund (du), dass er den Ofen auf 180 Grad stellen soll.", "Pon el horno a ciento ochenta grados.", [], "100 = cien, aber 101 bis 199: ciento uno … ciento ochenta."),
+        item("u20-p2-d9", "Sag einer Freundin (du), dass sie mit ihrem Hund kommen soll.", "Ven con tu perro.", ["Ven con tu perra."]),
       ],
     },
     {
@@ -117,6 +152,11 @@ export const unit20: LearningUnit = {
           "¿Me mandas la receta?",
           "¿Me envías la receta?",
         ]),
+        item("u20-p3-d4", "Bitte eine Freundin (du) als Frage, dir das Salz zu geben.", "¿Me pasas la sal?"),
+        item("u20-p3-d5", "Bitte einen Freund (du) als Befehl, dir das Messer zu geben.", "Pásame el cuchillo.", ["Pásame el cuchillo, por favor."]),
+        item("u20-p3-d6", "Bitte einen Freund (du) als Befehl, dir zu helfen.", "Ayúdame.", ["Ayúdame, por favor."], "Hängt „me“ hinten an, bekommt der Befehl einen Akzent: ayuda → ayúdame."),
+        item("u20-p3-d7", "Bitte eine Freundin (du) als Frage, dir den Teller zu geben.", "¿Me pasas el plato?"),
+        item("u20-p3-d8", "Bitte einen Freund (du) als Befehl, dich um sieben anzurufen.", "Llámame a las siete.", ["Llámame a las siete, por favor."], "llama → llámame (mit Akzent)."),
       ],
     },
   ],
@@ -168,12 +208,25 @@ export const unit20: LearningUnit = {
     meaningDe: "kommen",
     tenseDe: "Präsens",
     forms: ["vengo", "vienes", "viene", "venimos", "venís", "vienen"],
-    noteDe: "yo: vengo (mit g). e → ie außer bei nosotros und vosotros. Imperativ: ¡ven!",
+    noteDe: "yo: vengo (mit g). e → ie außer bei nosotros und vosotros. Genauso mit g: pongo, digo. Imperativ: ¡ven!, ¡pon!, ¡di!",
+    paradigms: [
+      { verb: "poner", meaningDe: "stellen, legen", forms: ["pongo", "pones", "pone", "ponemos", "ponéis", "ponen"] },
+      { verb: "decir", meaningDe: "sagen", forms: ["digo", "dices", "dice", "decimos", "decís", "dicen"] },
+    ],
     drills: [
       formDrillA2("u20-f-d1", "venir", "ich", "Mañana ___ a la clase de cocina.", "Mañana vengo a la clase de cocina.", "vengo"),
       formDrillA2("u20-f-d2", "venir", "wir", "___ de Alemania.", "Venimos de Alemania.", "venimos"),
       formDrillA2("u20-f-d3", "venir", "ihr", "¿___ a cenar el sábado?", "¿Venís a cenar el sábado?", "venís", ["¿Vienen a cenar el sábado?"], "In Lateinamerika sagt man „ustedes vienen“ statt „vosotros venís“ – beides zählt."),
       formDrillA2("u20-f-d4", "venir", "sie (Mehrzahl)", "Mis padres ___ en julio.", "Mis padres vienen en julio.", "vienen"),
+      formDrillA2("u20-f-d5", "poner", "ich", "¿Dónde ___ el aceite?", "¿Dónde pongo el aceite?", "pongo"),
+      formDrillA2("u20-f-d6", "decir", "ihr", "¿Qué ___?", "¿Qué decís?", "decís", ["¿Vosotros qué decís?", "¿Qué dicen?", "¿Ustedes qué dicen?"], "In Lateinamerika: „ustedes dicen“ – beides zählt."),
+      formDrillA2("u20-f-d7", "decir", "sie (Mehrzahl)", "Mis amigos ___ que la paella está buenísima.", "Mis amigos dicen que la paella está buenísima.", "dicen"),
+      formDrillA2("u20-f-d8", "poner", "wir", "___ la mesa a las nueve.", "Ponemos la mesa a las nueve.", "ponemos", ["Nosotros ponemos la mesa a las nueve."]),
+      formDrillA2("u20-f-d9", "venir", "du", "¿___ a cenar?", "¿Vienes a cenar?", "vienes", ["¿Tú vienes a cenar?"]),
+      formDrillA2("u20-f-d10", "decir", "ich", "Siempre ___ la verdad.", "Siempre digo la verdad.", "digo", ["Yo siempre digo la verdad."]),
+      formDrillA2("u20-f-d11", "poner", "sie (Mehrzahl)", "En España ___ mucho aceite de oliva.", "En España ponen mucho aceite de oliva.", "ponen"),
+      formDrillA2("u20-f-d12", "venir", "er/sie", "Mi perro siempre ___ a la cocina.", "Mi perro siempre viene a la cocina.", "viene"),
+      formDrillA2("u20-f-d13", "decir", "er/sie", "La receta ___ cuarenta minutos.", "La receta dice cuarenta minutos.", "dice"),
     ],
   },
   freeSpeaking: {
@@ -183,5 +236,7 @@ export const unit20: LearningUnit = {
     modelDe:
       "Es ist ganz einfach. Schneide zuerst zwei Tomaten und eine Zwiebel. Dann gib ein bisschen Öl in die Pfanne. Gib die Eier und etwas Salz dazu. Zum Schluss misch alles und probier.",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u20-r1", "u20-r2", "u20-r3", "u20-r4", "u20-p1-d2", "u20-p2-d2", "u20-p3-d1"],
 };

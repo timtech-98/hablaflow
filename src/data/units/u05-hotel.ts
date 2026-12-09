@@ -67,6 +67,24 @@ export const unit05: LearningUnit = {
         unitItem("u05-p1-d3", "Sag, dass du ein Problem mit dem Zimmer hast.", "Tengo un problema con la habitación.", [
           "Tengo un problema con mi habitación.",
         ], "„Habitación“ = Zimmer. Wörter auf -ción sind weiblich: la habitación."),
+        unitItem("u05-p1-d4", "Sag, dass du eine Reservierung für zwei Nächte hast.", "Tengo una reserva para dos noches.", [
+          "Hola, tengo una reserva para dos noches.",
+          "Tengo una reservación para dos noches.",
+        ]),
+        unitItem("u05-p1-d5", "Sag, dass du keine Handtücher hast.", "No tengo toallas.", ["No tengo toalla.", "No tengo ninguna toalla."]),
+        unitItem("u05-p1-d6", "Sag, dass du ein Problem mit der Dusche hast.", "Tengo un problema con la ducha.", [
+          "Tengo un problema con la regadera.",
+        ], "„Ducha“ = Dusche; in Mexiko sagt man „regadera“."),
+        unitItem("u05-p1-d7", "Frag an der Rezeption (Sie-Form), ob sie ein Einzelzimmer haben.", "¿Tiene una habitación individual?", [
+          "¿Tienen una habitación individual?",
+          "¿Tiene una habitación sencilla?",
+          "¿Tienen una habitación sencilla?",
+        ], "Sie-Form: tiene. In Lateinamerika sagt man oft „habitación sencilla“."),
+        unitItem("u05-p1-d8", "Sag, dass du das WLAN-Passwort nicht hast.", "No tengo la contraseña del wifi.", [
+          "No tengo la contraseña de la wifi.",
+          "No tengo la clave del wifi.",
+          "No tengo la clave de la wifi.",
+        ]),
       ],
     },
     {
@@ -85,6 +103,18 @@ export const unit05: LearningUnit = {
         unitItem("u05-p2-d3", "Frag, ob du das Zimmer sehen kannst.", "¿Puedo ver la habitación?", [
           "¿Puedo ver la habitación, por favor?",
         ]),
+        unitItem("u05-p2-d4", "Frag, ob du hier frühstücken kannst.", "¿Puedo desayunar aquí?", ["¿Puedo desayunar aquí, por favor?"]),
+        unitItem("u05-p2-d5", "Frag, ob du ein Taxi bestellen kannst.", "¿Puedo pedir un taxi?", [
+          "¿Puedo pedir un taxi aquí?",
+          "¿Puedo llamar a un taxi?",
+        ]),
+        unitItem("u05-p2-d6", "Frag, ob du das WLAN benutzen kannst.", "¿Puedo usar el wifi?", ["¿Puedo usar la wifi?"],
+          "In Spanien sagt man „el wifi“ oder „la wifi“ – beides ist üblich."),
+        unitItem("u05-p2-d7", "Frag, ob du morgen bezahlen kannst.", "¿Puedo pagar mañana?", ["¿Puedo pagar la cuenta mañana?"]),
+        unitItem("u05-p2-d8", "Frag, ob du das Zimmer wechseln kannst.", "¿Puedo cambiar de habitación?", [
+          "¿Puedo cambiar la habitación?",
+          "¿Puedo tener otra habitación?",
+        ]),
       ],
     },
     {
@@ -98,6 +128,16 @@ export const unit05: LearningUnit = {
         unitItem("u05-p3-d1", "Frag, um wie viel Uhr das Abendessen ist.", "¿A qué hora es la cena?", []),
         unitItem("u05-p3-d2", "Frag, um wie viel Uhr der Ausflug ist.", "¿A qué hora es la excursión?", []),
         unitItem("u05-p3-d3", "Frag, um wie viel Uhr der Pool schließt.", "¿A qué hora cierra la piscina?", [], "„Cerrar“ (schließen): Das e wird zu ie – cierra. „Piscina“ versteht man überall; in Mexiko sagt man „alberca“, in Argentinien „pileta“."),
+        unitItem("u05-p3-d4", "Frag, um wie viel Uhr das Mittagessen ist.", "¿A qué hora es la comida?", ["¿A qué hora es el almuerzo?"],
+          "In Spanien heißt das Mittagessen „la comida“, in Lateinamerika „el almuerzo“."),
+        unitItem("u05-p3-d5", "Frag, um wie viel Uhr der Check-out ist.", "¿A qué hora es la salida?", [
+          "¿A qué hora es el check-out?",
+          "¿A qué hora hay que dejar la habitación?",
+        ]),
+        unitItem("u05-p3-d6", "Frag, um wie viel Uhr das Konzert ist.", "¿A qué hora es el concierto?", []),
+        unitItem("u05-p3-d7", "Frag, um wie viel Uhr die Rezeption öffnet.", "¿A qué hora abre la recepción?", [], "Öffnen: abrir → abre."),
+        unitItem("u05-p3-d8", "Frag, um wie viel Uhr der Bus abfährt.", "¿A qué hora sale el autobús?", ["¿A qué hora sale el bus?"],
+          "Abfahren: salir → sale."),
       ],
     },
   ],
@@ -151,12 +191,25 @@ export const unit05: LearningUnit = {
     tenseDe: "Präsens",
     forms: ["puedo", "puedes", "puede", "podemos", "podéis", "pueden"],
     noteDe:
-      "o → ue außer bei nosotros und vosotros. Danach folgt der Infinitiv: ¿Puedo pagar con tarjeta?",
+      "o → ue außer bei nosotros und vosotros – genauso bei dormir und volver. Nach „poder“ folgt der Infinitiv: ¿Puedo pagar con tarjeta?",
+    paradigms: [
+      { verb: "dormir", meaningDe: "schlafen", forms: ["duermo", "duermes", "duerme", "dormimos", "dormís", "duermen"] },
+      { verb: "volver", meaningDe: "zurückkommen", forms: ["vuelvo", "vuelves", "vuelve", "volvemos", "volvéis", "vuelven"] },
+    ],
     drills: [
       formDrill("u05-f-d1", "poder", "wir", "¿___ dejar las maletas aquí?", "¿Podemos dejar las maletas aquí?", "podemos", ["¿Nosotros podemos dejar las maletas aquí?"]),
       formDrill("u05-f-d2", "poder", "ihr", "___ desayunar hasta las diez.", "Podéis desayunar hasta las diez.", "podéis", ["Vosotros podéis desayunar hasta las diez.", "Pueden desayunar hasta las diez.", "Ustedes pueden desayunar hasta las diez."], "In Lateinamerika sagt man „ustedes pueden“ statt „vosotros podéis“ – beides zählt."),
       formDrill("u05-f-d3", "poder", "sie (Mehrzahl)", "Los clientes ___ usar la piscina.", "Los clientes pueden usar la piscina.", "pueden"),
       formDrill("u05-f-d4", "poder", "Sie", "¿___ repetir, por favor?", "¿Puede repetir, por favor?", "puede"),
+      formDrill("u05-f-d5", "dormir", "ich", "Esta noche ___ en el hotel.", "Esta noche duermo en el hotel.", "duermo"),
+      formDrill("u05-f-d6", "dormir", "ihr", "¿___ bien aquí?", "¿Dormís bien aquí?", "dormís", ["¿Vosotros dormís bien aquí?", "¿Duermen bien aquí?", "¿Ustedes duermen bien aquí?"], "In Lateinamerika: „ustedes duermen“ – beides zählt."),
+      formDrill("u05-f-d7", "volver", "wir", "___ a las diez.", "Volvemos a las diez.", "volvemos", ["Nosotros volvemos a las diez."]),
+      formDrill("u05-f-d8", "volver", "sie (Mehrzahl)", "Los clientes ___ mañana.", "Los clientes vuelven mañana.", "vuelven"),
+      formDrill("u05-f-d9", "poder", "du", "¿___ abrir la ventana?", "¿Puedes abrir la ventana?", "puedes", ["¿Tú puedes abrir la ventana?"]),
+      formDrill("u05-f-d10", "reservar", "wir", "___ una habitación doble.", "Reservamos una habitación doble.", "reservamos", ["Nosotros reservamos una habitación doble."]),
+      formDrill("u05-f-d11", "subir", "sie (Mehrzahl)", "Ellos ___ las maletas.", "Ellos suben las maletas.", "suben", [], "„Subir“ = hinaufbringen, hinaufgehen."),
+      formDrill("u05-f-d12", "desayunar", "ihr", "¿A qué hora ___?", "¿A qué hora desayunáis?", "desayunáis", ["¿A qué hora desayunáis vosotros?", "¿A qué hora desayunan?", "¿A qué hora desayunan ustedes?"], "In Lateinamerika: „ustedes desayunan“ – beides zählt."),
+      formDrill("u05-f-d13", "abrir", "er/sie", "La piscina ___ a las nueve.", "La piscina abre a las nueve.", "abre"),
     ],
   },
   freeSpeaking: {
@@ -166,5 +219,7 @@ export const unit05: LearningUnit = {
     modelDe:
       "Guten Tag. Ich habe eine Reservierung auf den Namen Weber, für drei Nächte. Um wie viel Uhr ist das Frühstück? Kann ich den Koffer hier lassen? Und noch eine Frage: Hat das Zimmer WLAN?",
   },
+  // VAR-003: each run asks 3 drills per pattern and 4 form drills.
+  drillsPerRun: { pattern: 3, forms: 4 },
   reviewItemIds: ["u05-r1", "u05-r2", "u05-r3", "u05-r4", "u05-p1-d3", "u05-p2-d3"],
 };
