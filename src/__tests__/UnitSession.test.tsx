@@ -275,9 +275,25 @@ describe("Forms (FORM-001)", () => {
     expect(groups).toHaveLength(6);
     const nosotros = groups.find((group) => within(group).queryByRole("rowheader", { name: "nosotros / nosotras" }))!;
     const cells = within(nosotros).getAllByRole("cell");
-    expect(cells.map((cell) => cell.textContent)).toEqual(["hablamos", "comemos", "vivimos"]);
+    // A soft hyphen sits before the ending so long forms can break there on narrow screens.
+    expect(cells.map((cell) => cell.textContent)).toEqual(["habl\u00ADamos", "com\u00ADemos", "viv\u00ADimos"]);
     expect(within(cells[2]).getByText("imos")).toHaveClass("text-fucsia");
     expect(screen.getByText(forms.noteDe)).toBeInTheDocument();
+  });
+
+  it("„Bemerken“ lets long forms without a coloured ending break after the infinitive part (320 px)", async () => {
+    const u24 = units.find((u) => u.id === "u24")!;
+    render(<UnitSession unit={u24} />);
+    await goToStep(2, u24);
+    const table = screen.getByRole("table", { name: "Formen von viajar, vivir, poder, Konditional" });
+    const nosotros = within(table)
+      .getAllByRole("rowgroup")
+      .find((group) => within(group).queryByRole("rowheader", { name: "nosotros / nosotras" }))!;
+    expect(within(nosotros).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+      "viajar\u00ADíamos",
+      "vivir\u00ADíamos",
+      "pod\u00ADríamos",
+    ]);
   });
 
   it("„Bemerken“ colours endings only for verbs with regular endings (estar/ser stay plain)", async () => {

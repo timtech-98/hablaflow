@@ -25,6 +25,7 @@ import { unit21 } from "./u21-pequeno";
 import { unit22 } from "./u22-paso";
 import { unit23 } from "./u23-correos";
 import { unit24 } from "./u24-gustaria";
+import { unit25 } from "./u25-hora";
 import { repaso01 } from "./r01-intercambio";
 import { repaso02 } from "./r02-primer-dia";
 import { repaso03 } from "./r03-habitacion";
@@ -40,6 +41,7 @@ export const units: readonly LearningUnit[] = [
   unit07, // ORD-001: family right after introductions (tener, mi/mis, numbers)
   unit02,
   repaso01, // REP-001: a repaso after every three units
+  unit25, // CONT-004: numbers and the time before the units that use them (u03, u04, u08, u05)
   unit03,
   unit04,
   unit08, // ORD-001: time of day before the hotel unit uses it

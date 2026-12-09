@@ -98,12 +98,27 @@ function hasRegularEndings(verb: string, forms: readonly string[]): boolean {
 
 function StemAndEnding({ verb, form, person }: { verb: string; form: string; person: number }) {
   const ending = ENDINGS[verb.slice(-2)][person];
+  // Soft hyphen: a long form that does not fit a narrow column breaks right before its ending.
   return (
     <>
       {form.slice(0, -ending.length)}
+      {"\u00AD"}
       <span className="text-fucsia">{ending}</span>
     </>
   );
+}
+
+/**
+ * A form without a coloured ending gets its soft hyphen after the part it
+ * shares with the infinitive (viajar|íamos, jug|ábamos), so a long form breaks
+ * there instead of before its last letter. Forms with spaces wrap at the space.
+ */
+function withBreakPoint(verb: string, form: string): string {
+  if (form.includes(" ")) return form;
+  let shared = 0;
+  while (shared < form.length && shared < verb.length && form[shared] === verb[shared]) shared++;
+  if (shared < 2 || form.length - shared < 2) return form;
+  return `${form.slice(0, shared)}\u00AD${form.slice(shared)}`;
 }
 
 function FormsTable({ forms }: { forms: VerbForms }) {
@@ -181,7 +196,7 @@ function ParadigmsTable({ forms }: { forms: VerbForms }) {
             ))}
           </tr>
         </thead>
-        {/* One row group per person: label above, three forms below – fits 320 px without breaking words. */}
+        {/* One row group per person: label above, the forms below. Long forms (compartimos, viajaríamos) break with a hyphen at 320–375 px instead of running into the next column. */}
         {PERSONS.map((person, index) => (
           <tbody key={person} className="border-b border-stone-200 last:border-b-0">
             <tr>
@@ -196,11 +211,11 @@ function ParadigmsTable({ forms }: { forms: VerbForms }) {
             </tr>
             <tr>
               {verbs.map((entry) => (
-                <td key={entry.verb} lang="es" className="pr-2 pb-2 align-top text-sm font-bold text-ink min-[360px]:text-base sm:text-lg">
+                <td key={entry.verb} lang="es" className="pr-2 pb-2 align-top text-sm font-bold text-ink hyphens-auto [overflow-wrap:anywhere] min-[360px]:text-base sm:text-lg">
                   {hasRegularEndings(entry.verb, entry.forms) ? (
                     <StemAndEnding verb={entry.verb} form={entry.forms[index]} person={index} />
                   ) : (
-                    entry.forms[index]
+                    withBreakPoint(entry.verb, entry.forms[index])
                   )}
                 </td>
               ))}

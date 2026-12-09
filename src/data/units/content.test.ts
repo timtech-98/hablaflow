@@ -52,13 +52,13 @@ describe("unit content integrity", () => {
 
   it("follows the recommended order (ORD-001)", () => {
     expect(regular.slice(0, 8).map((u) => u.id)).toEqual([
-      "u01", "u07", "u02", "u03", "u04", "u08", "u05", "u06",
+      "u01", "u07", "u02", "u25", "u03", "u04", "u08", "u05",
     ]);
   });
 
   it("ends with the A2 grammar core and its two repasos (CONT-003)", () => {
     expect(units.slice(-8).map((u) => u.id)).toEqual(["u19", "u20", "u21", "r07", "u22", "u23", "u24", "r08"]);
-    expect(regular).toHaveLength(24);
+    expect(regular).toHaveLength(25);
     expect(repasos).toHaveLength(8);
   });
 
