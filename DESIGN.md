@@ -119,7 +119,7 @@ components:
 
 **Creative North Star: "Cartel de la Movida"**
 
-HablaFlow sieht aus wie eine Wand mit spanischen Film- und Konzertplakaten der 80er. Jede Lerneinheit ist eine Szene mit eigenem, vollflächig gedrucktem Plakat. Fortschritt heißt hier nicht Punkte oder Serie, sondern eine Wand, die sich füllt: Plakate werden gedruckt, sobald die Szene dran ist, und gestempelt, sobald sie geschafft ist.
+HablaFlow sieht aus wie eine Wand mit spanischen Film- und Konzertplakaten der 80er. Jede Lerneinheit ist eine Szene mit eigenem, vollflächig gedrucktem Plakat. Fortschritt heißt hier nicht Punkte oder Serie, sondern ein Weg durch acht Kapitel: Stationen werden gedruckt, sobald die Szene dran ist, und gestempelt, sobald sie geschafft ist; die Linie dahinter ist durchgezogen, die vor dir gestrichelt (PATH-001).
 
 Die Plakatwelt endet dort, wo gelernt wird. Lerninhalte – Dialoge, Satzmuster, Eingaben, Rückmeldungen – stehen auf weißen Papierbögen mit Tintenkante, ruhig und gut lesbar. Laut ist nur das Plakat drumherum. Steuerelemente sind schwarze Tintenblöcke, nie farbig.
 
@@ -167,7 +167,7 @@ Sechs Plakatfarben in voller Stärke, getragen von Tinte, Papier und einem kühl
 **Character:** Eine Familie, zwei Stimmen: das schmale Plakat-Schwarz für Titel und Zahlen, die normale Breite für alles, was gelesen und gelernt wird. Self-hosted über `next/font`.
 
 ### Hierarchy
-- **Display** (900, clamp bis 8.5rem, Zeilenhöhe 0.93, Wortabstand 0.1em): spanische Szenentitel und Seitentitel. Feste Stufen: 11rem (Wasserzeichen-Nummer), 7rem (Tageszahl), 2.6rem (Panel- und Schritt-Titel), 1.65rem (Wortbild), 1.45rem (Plakatwand-Titel). Kleine mehrzeilige Plakattitel bekommen Zeilenhöhe 1, damit „¿“ und Akzente frei stehen.
+- **Display** (900, clamp bis 8.5rem, Zeilenhöhe 0.93, Wortabstand 0.1em): spanische Szenentitel und Seitentitel. Feste Stufen: 11rem (Wasserzeichen-Nummer), 7rem (Tageszahl), 2.6rem (Panel- und Schritt-Titel), 1.65rem (Wortbild, Stationsnummer ab lg), 1.45rem (Stationstitel und -nummer). Kleine mehrzeilige Plakattitel bekommen Zeilenhöhe 1, damit „¿“ und Akzente frei stehen.
 - **Headline** (700, 1.25–1.5rem): deutscher Untertitel einer Szene, Überschriften in Panels.
 - **Title / Prompt** (700, 1.5–1.875rem, leading-snug): Aufgabentexte in Übungen.
 - **Body** (400, 1rem, 1.625): Beschreibungen, Dialoge (spanische Zeilen 1.125rem).
@@ -180,7 +180,7 @@ Sechs Plakatfarben in voller Stärke, getragen von Tinte, Papier und einem kühl
 
 ## Layout
 
-Container `max-w-6xl` mit 16/24 px Rand. Die Startseite nutzt ein 12-Spalten-Raster ab `lg`: Plakat 8, Heute-Panel 4, darunter die Plakatwand (2 → 3 → 6 Spalten). Die Einheiten-Übersicht ist ein Raster mit 1/2/3 Spalten. In Lerneinheiten liegt ein Papierbogen (`max-w-2xl`) mit −40 px Versatz über dem farbigen Szenenkopf. Übungsseiten haben ein Farbband oben und einen zentrierten Bogen (`max-w-2xl`). Abstände: 16 / 24 / 40 / 64 px. Über Überschriften steht mehr Luft als darunter.
+Container `max-w-6xl` mit 16/24 px Rand. Die Startseite nutzt ein 12-Spalten-Raster ab `lg`: Plakat 8, Heute-Panel 4, darunter das aktuelle Kapitel (Titel 4, Weg 8). Der Lernweg `/units` ist eine Spalte (`max-w-4xl`): links eine Spur, in der die Stationen in einer Welle schwingen (Spur 7.75 / 8.75 / 13 / 21 rem), rechts eine ruhige Titelspalte. In Lerneinheiten liegt ein Papierbogen (`max-w-2xl`) mit −40 px Versatz über dem farbigen Szenenkopf. Übungsseiten haben ein Farbband oben und einen zentrierten Bogen (`max-w-2xl`). Abstände: 16 / 24 / 40 / 64 px. Über Überschriften steht mehr Luft als darunter.
 
 ## Elevation & Depth
 
@@ -210,11 +210,11 @@ Alle Ecken sind eckig (0 px). Rund sind nur der Stempel und echte Kreise, z. B. 
 ### Szenen-Plakat (Signature)
 Vollflächige Szenenfarbe, harter Klebeschatten, eine riesige Szenennummer als Wasserzeichen (10 % Deckkraft), spanischer Titel in Display, deutscher Untertitel, Ziel, Aktion, Druckvermerk unten rechts.
 
-### Plakatwand (Signature)
-Ein Plakat pro Einheit. Geschafft = gedruckt und gestempelt. Als Nächstes = gedruckt mit Etikett „Jetzt dran“. Später = weißer Bogen mit gestricheltem Rand und Farbstreifen. Darüber eine segmentierte Leiste in den Szenenfarben und „N von 6 Einheiten geschafft“.
+### Lernweg (Signature, PATH-001)
+Kapitel = Szenen bis einschließlich Repaso; Kopf mit 3px-Tintenlinie, spanischem Titel (Display), deutschem Untertitel, Druckvermerk „Kapitel n · A1 · x von y geschafft“ und Segmentleiste in den Szenenfarben. Stationen sind kleine Plakatkacheln mit Szenennummer, leicht verdreht: geschafft = Szenenfarbe, kleiner Klebeschatten, Stempel (46 px); als Nächstes = Szenenfarbe, 1,2× groß, voller Klebeschatten, Etikett „Als Nächstes“; später = Papier mit gestricheltem Rand und Farbstreifen. Repasos stehen als Raute (45°) mit Etikett „Repaso“. Die Linie zwischen Stationen ist SVG, nach einer geschafften Station 4px Tinte durchgezogen, sonst 2,5px Stone 500 gestrichelt; ihre Höhe wird gemessen, Zeilen wachsen mit dem Text. Auf `/units` klappt die nächste Station mit Ziel und „Starten“ auf; die Seite scrollt beim Öffnen dorthin. Nichts ist gesperrt. Heute zeigt nur das aktuelle Kapitel.
 
 ### Stempel „HECHO“ (Signature)
-SVG mit Doppelring, Tintenband und ausgesparter Plakatfarbe; Tintenstruktur über `feTurbulence` und `feDisplacementMap`, um −12° gedreht. Die große Version (148 px, mit Bogenschrift HABLAFLOW/ESCENA) landet beim Abschluss einer Einheit mit Expo-Ease-out. Die kleine Version (76 px) zeigt nur das Band.
+SVG mit Doppelring, Tintenband und ausgesparter Plakatfarbe; Tintenstruktur über `feTurbulence` und `feDisplacementMap`, um −12° gedreht. Die große Version (148 px, mit Bogenschrift HABLAFLOW/ESCENA) landet beim Abschluss einer Einheit mit Expo-Ease-out. Die kleine Version (76 px) und die Stations-Version (46 px) zeigen nur das Band.
 
 ### Szenenkopf & Schrittleiste
 Farbband in der Szenenfarbe mit Schließen-Quadrat (44px), spanischem Titel, deutschem h1, Schrittzeile und sechs Segmenten (erledigt und aktuell voll, kommend 25 %).
@@ -233,7 +233,7 @@ Partnerzeilen stehen frei, mit schwarzem Sprecher-Etikett. „Du“-Zeilen stehe
 ### Do:
 - **Do** jeder neuen Einheit die nächste Szenenfarbe aus `sceneColors(index)` geben (zyklisch), mit der gepaarten Textfarbe.
 - **Do** Lerninhalte immer auf Papier (`sheet`) setzen, nie direkt auf Plakatfarbe.
-- **Do** Erfolg mit dem Stempel zeigen und Fortschritt als Wand oder Segmentleiste, ehrlich aus echten Daten.
+- **Do** Erfolg mit dem Stempel zeigen und Fortschritt als Lernweg oder Segmentleiste, ehrlich aus echten Daten.
 - **Do** `prefers-reduced-motion` respektieren; Bewegung gibt es nur beim Aufkleben (paste) und Stempeln (stamp).
 
 ### Don't:

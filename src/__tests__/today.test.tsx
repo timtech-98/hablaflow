@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Home from "@/app/page";
 import { units } from "@/data/units";
+import { chapters } from "@/data/units/chapters";
 
 // Mock next/link to render a plain <a> in jsdom
 vi.mock("next/link", () => ({
@@ -103,12 +104,27 @@ describe("Today (FLOW-001)", () => {
     expect(screen.getByRole("link", { name: "Einheit starten" })).toHaveAttribute("href", "/units/u07");
   });
 
+  it("shows only the current chapter of the path, not every unit (PATH-001)", async () => {
+    localStorage.setItem(
+      UNIT_KEY,
+      JSON.stringify({ version: 1, completed: Object.fromEntries(chapters[0].units.map((u) => [u.id, { completedAt: 1 }])) }),
+    );
+    render(<Home />);
+    expect(await screen.findByRole("heading", { level: 2, name: chapters[1].titleEs })).toBeInTheDocument();
+    expect(screen.getByText(`Kapitel 2 von ${chapters.length} · A1 · 0 von ${chapters[1].units.length} geschafft`)).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(chapters[1].units.length);
+    expect(screen.getByRole("link", { name: "Ganzer Lernweg →" })).toHaveAttribute("href", "/units");
+  });
+
   it("all units completed: completion poster with one overview link", async () => {
     const completed = Object.fromEntries(units.map((u) => [u.id, { completedAt: 1 }]));
     localStorage.setItem(UNIT_KEY, JSON.stringify({ version: 1, completed }));
     render(<Home />);
     expect(await screen.findByText("Alle Einheiten erledigt")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Übersicht →" })).toHaveAttribute("href", "/units");
-    expect(screen.queryByRole("link", { name: "Alle Lerneinheiten →" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Ganzer Lernweg →" })).toHaveLength(1);
+    // The path ends in the last chapter, every station stamped (PATH-001).
+    const last = chapters[chapters.length - 1];
+    expect(screen.getByRole("heading", { level: 2, name: last.titleEs })).toBeInTheDocument();
+    expect(screen.getAllByText(/Erledigt/)).toHaveLength(last.units.length);
   });
 });

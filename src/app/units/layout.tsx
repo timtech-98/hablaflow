@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Lerneinheiten – HablaFlow",
+  title: "Lernweg – HablaFlow",
 };
 
 export default function UnitsLayout({

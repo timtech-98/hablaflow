@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { units } from "../src/data/units";
+import { chapters } from "../src/data/units/chapters";
 
 const REVIEW_KEY = "hablaflow:voc-001:v1";
 const UNIT_KEY = "hablaflow:units:v1";
@@ -13,9 +14,11 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
     await expect(page.getByText("Einheit 1: Sich vorstellen")).toBeVisible();
     await expect(page.getByText("Noch nichts zu wiederholen.")).toBeVisible();
 
-    await page.getByRole("link", { name: "Alle Lerneinheiten →" }).click();
+    await expect(page.getByRole("heading", { level: 2, name: chapters[0].titleEs })).toBeVisible();
+    await page.getByRole("link", { name: "Ganzer Lernweg →" }).click();
     await expect(page).toHaveURL(/\/units$/);
-    await expect(page.getByRole("heading", { name: "Lerneinheiten" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Dein Lernweg" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(chapters.length);
     await expect(page.getByRole("listitem")).toHaveCount(units.length);
     await expect(page.getByText("Repaso", { exact: true })).toHaveCount(units.filter((u) => u.kind === "repaso").length);
     await expect(page.getByText("Als Nächstes")).toHaveCount(1);
@@ -31,6 +34,12 @@ test.describe("UNIT-001-T1: /units list and Today unit section", () => {
     );
     await page.goto("/units");
     await expect(page.getByText(/Erledigt/)).toHaveCount(1);
+    // Line after the done station is solid ink, the rest of the chapter dashed (PATH-001).
+    const lines = page.locator("section").first().locator("[data-segment]");
+    await expect(lines).toHaveCount(chapters[0].units.length - 1);
+    await expect(lines.first()).toHaveAttribute("data-segment", "done");
+    await expect(lines.nth(1)).toHaveAttribute("data-segment", "ahead");
+    await expect(lines.nth(1)).toHaveAttribute("stroke-dasharray", "7 7");
     await page.goto("/");
     await expect(page.getByText("Einheit 2: Über die Familie sprechen")).toBeVisible();
   });

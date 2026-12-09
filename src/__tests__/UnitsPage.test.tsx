@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import UnitsPage from "@/app/units/page";
 import { units } from "@/data/units";
+import { chapters } from "@/data/units/chapters";
 
 vi.mock("next/link", () => ({
   default: ({
@@ -24,11 +25,14 @@ const UNIT_KEY = "hablaflow:units:v1";
 beforeEach(() => localStorage.clear());
 
 describe("/units list", () => {
-  it("lists all units in order with links, goals, back link and 'Als Nächstes' on the first", async () => {
+  it("shows the path: chapters in order, every unit linked, goal and start only on the next station", async () => {
     render(<UnitsPage />);
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Lerneinheiten" }),
+      await screen.findByRole("heading", { level: 1, name: "Dein Lernweg" }),
     ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(
+      chapters.map((c) => c.titleEs),
+    );
     expect(screen.getByRole("link", { name: "← Heute" })).toHaveAttribute("href", "/");
 
     const items = screen.getAllByRole("listitem");
@@ -37,9 +41,12 @@ describe("/units list", () => {
       const link = within(items[i]).getByRole("link");
       expect(link).toHaveAttribute("href", `/units/${unit.id}`);
       expect(link).toHaveTextContent(`Einheit ${i + 1}`);
-      expect(link).toHaveTextContent(unit.titleDe);
-      expect(link).toHaveTextContent(unit.goalDe);
+      expect(link).toHaveTextContent(unit.titleDe.replace(/^Wiederholung: /, ""));
+      if (i === 0) expect(link).toHaveTextContent(unit.goalDe);
+      else expect(link).not.toHaveTextContent(unit.goalDe);
     });
+    expect(within(items[0]).getByRole("link")).toHaveAttribute("aria-current", "step");
+    expect(screen.getAllByText("Starten")).toHaveLength(1);
     expect(screen.getAllByText("Als Nächstes")).toHaveLength(1);
     expect(within(items[0]).getByText("Als Nächstes")).toBeInTheDocument();
     expect(screen.queryByText(/Erledigt/)).not.toBeInTheDocument();

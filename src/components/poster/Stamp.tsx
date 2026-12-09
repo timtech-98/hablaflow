@@ -12,14 +12,14 @@ export default function Stamp({
   label,
   cut = "#ffffff",
 }: {
-  size?: "sm" | "lg";
+  size?: "xs" | "sm" | "lg";
   animate?: boolean;
   label?: string;
   /** Poster color knocked out of the ink band behind „HECHO“. */
   cut?: string;
 }) {
   const id = useId().replace(/:/g, "");
-  const px = size === "lg" ? 148 : 76;
+  const px = size === "lg" ? 148 : size === "xs" ? 46 : 76;
 
   return (
     <svg
