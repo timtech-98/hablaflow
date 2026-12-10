@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HablaFlow
 
-## Getting Started
+Eine Spanisch-App für Deutschsprachige, in der man von Anfang an selbst hört, schreibt und spricht.
 
-First, run the development server:
+![Startseite von HablaFlow mit der nächsten Einheit](docs/bilder/startseite.webp)
 
-```bash
+## Die Idee
+
+Ein spanisches Wort wiederzuerkennen ist leicht. Im Café selbst einen ganzen Satz herauszubekommen, ist etwas völlig anderes. Genau das übt HablaFlow: Jede Einheit ist eine Szene aus dem Alltag, und am Ende führt man das Gespräch selbst.
+
+Punkte, Streaks und Ranglisten gibt es bewusst nicht.
+
+## So läuft eine Einheit
+
+1. **Verstehen:** einen Dialog hören und Fragen dazu beantworten
+2. **Wörter und Muster:** entdecken, wie die Sätze gebaut sind
+3. **Bilden:** eigene Sätze schreiben, mit direkter Rückmeldung
+4. **Sprechen:** nachsprechen, im Rollenspiel antworten und frei erzählen
+
+Was noch nicht sitzt, kommt nach einem Tag wieder, danach in immer größeren Abständen.
+
+Insgesamt sind es **25 Einheiten und 8 Wiederholungen** auf den Niveaus A1 und A2, vom Vorstellen über Apotheke und Wohnungssuche bis zum Erzählen von früher. Gelernt wird europäisches Spanisch. Lateinamerikanische Varianten gelten auch als richtig und werden erklärt.
+
+![Lernweg mit Kapiteln](docs/bilder/lernweg.webp)
+
+## Selbst starten
+
+Du brauchst [Node.js](https://nodejs.org) 20.9 oder neuer.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Danach läuft die App unter <http://localhost:3000>. Zum Sprechen eignet sich Chrome oder Edge am besten, weil nicht jeder Browser Spracheingabe unterstützt.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Befehl | Was er macht |
+| --- | --- |
+| `npm test` | führt die automatischen Tests aus |
+| `npm run build` | baut die fertige Version |
+| `npm run lint` | prüft den Code-Stil |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Technik
 
-## Learn More
+Next.js 16, React 19, TypeScript und Tailwind CSS 4, getestet mit Vitest. Es gibt weder Konto noch Server: Der Lernfortschritt bleibt im eigenen Browser.
 
-To learn more about Next.js, take a look at the following resources:
+Ob eine Antwort stimmt, entscheidet keine KI, sondern ein Vergleich mit hinterlegten Lösungen. So kann die App nichts erfinden.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/         Seiten: Heute, Einheiten, Wiederholen
+  components/  Oberfläche und die Schritte einer Einheit
+  data/        alle Lerninhalte
+  lib/         Auswertung, Wiederholungsplan, Sprache
+docs/          Konzept, Entscheidungen und Recherche zum Lernen
+specs/         Beschreibung der einzelnen Funktionen
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Wie es entstanden ist
 
-## Deploy on Vercel
+Erst kam die [Recherche](docs/research/RES-001-lernforschung-und-konzept-check.md), wie man Sprachen gut lernt, dann das Konzept und erst danach der Code. Gebaut ist die App mit Coding-Agenten. Regeln, Aufgaben und [Entscheidungen](docs/decisions) liegen mit im Repo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+HablaFlow ist noch in Entwicklung.

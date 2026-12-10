@@ -2,6 +2,10 @@ import { notFound } from "next/navigation";
 import { units } from "@/data/units";
 import UnitSession from "@/components/UnitSession";
 
+export function generateStaticParams() {
+  return units.map((unit) => ({ unitId: unit.id }));
+}
+
 export default async function UnitPage({
   params,
 }: {

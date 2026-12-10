@@ -87,7 +87,7 @@ function NextScenePoster({
       </h2>
 
       <div className="relative mt-auto pt-4">
-        <p lang="es" className="font-display text-[clamp(2.25rem,10vw,8.5rem)] break-words hyphens-auto">
+        <p lang="es" className="font-display text-[clamp(2.25rem,10vw,7rem)] break-words hyphens-auto">
           {unit.titleEs}
         </p>
         <p className="mt-5 text-xl font-bold sm:text-2xl">
