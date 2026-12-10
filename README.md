@@ -1,5 +1,7 @@
 # HablaFlow
 
+> 🚧 **Noch in Entwicklung.** Du kannst die App schon ausprobieren, sie ist aber noch nicht fertig. Inhalte und Funktionen können sich noch ändern.
+
 Eine Spanisch-App für Deutschsprachige, in der man von Anfang an selbst hört, schreibt und spricht.
 
 **[Direkt im Browser ausprobieren](https://timtech-98.github.io/hablaflow/)**
@@ -21,7 +23,7 @@ Punkte, Streaks und Ranglisten gibt es bewusst nicht.
 
 Was noch nicht sitzt, kommt nach einem Tag wieder, danach in immer größeren Abständen.
 
-Insgesamt sind es **25 Einheiten und 8 Wiederholungen** auf den Niveaus A1 und A2, vom Vorstellen über Apotheke und Wohnungssuche bis zum Erzählen von früher. Gelernt wird europäisches Spanisch. Lateinamerikanische Varianten gelten auch als richtig und werden erklärt.
+Bisher gibt es **25 Einheiten und 8 Wiederholungen** auf den Niveaus A1 und A2, vom Vorstellen über Apotheke und Wohnungssuche bis zum Erzählen von früher. Gelernt wird europäisches Spanisch. Lateinamerikanische Varianten gelten auch als richtig und werden erklärt.
 
 ![Lernweg mit Kapiteln](docs/bilder/lernweg.webp)
 
@@ -61,5 +63,3 @@ specs/         Beschreibung der einzelnen Funktionen
 ## Wie es entstanden ist
 
 Erst kam die [Recherche](docs/research/RES-001-lernforschung-und-konzept-check.md), wie man Sprachen gut lernt, dann das Konzept und erst danach der Code. Gebaut ist die App mit Coding-Agenten. Regeln, Aufgaben und [Entscheidungen](docs/decisions) liegen mit im Repo.
-
-HablaFlow ist noch in Entwicklung.
