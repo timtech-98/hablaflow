@@ -2,6 +2,8 @@
 
 Eine Spanisch-App für Deutschsprachige, in der man von Anfang an selbst hört, schreibt und spricht.
 
+**[Direkt im Browser ausprobieren](https://timtech-98.github.io/hablaflow/)**
+
 ![Startseite von HablaFlow mit der nächsten Einheit](docs/bilder/startseite.webp)
 
 ## Die Idee
